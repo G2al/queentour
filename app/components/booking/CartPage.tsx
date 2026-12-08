@@ -1,4 +1,7 @@
 "use client";
+import { localize } from "@/lib/localize";
+import { useLocale as useRenderLocale } from "@/app/components/LanguageProvider";
+
 import Link from "next/link";
 import { FormEvent, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -17,6 +20,7 @@ import CartItemEditor from "./CartItemEditor";
 import styles from "./booking.module.css";
 
 export default function CartPage({ startCheckout = false }: { startCheckout?: boolean }) {
+  const renderLocale = useRenderLocale();
   const router = useRouter();
   const { cart, setCart, ready, storageError, agency } = useCart();
   const settings = useResource<Settings>("settings");
@@ -75,10 +79,10 @@ export default function CartPage({ startCheckout = false }: { startCheckout?: bo
       submitLock.current = false;
     } finally { setPending(false); }
   };
-  if (!ready) return <main className={styles.page}><p className={styles.loading}>Recupero del carrello…</p></main>;
-  if (created) return <main className={styles.page}><div className={styles.success}>Pratica {created.code} creata. <Link href={`/pratica/${created.code}${!created.isAgencyBooking && created.accessToken ? `?token=${encodeURIComponent(created.accessToken)}` : ""}`}>Apri la tua pratica →</Link></div></main>;
-  if (!cart.entries.length) return <main className={styles.page}><section className={styles.empty}><h1>Il tuo viaggio inizia qui.</h1><p>Non hai ancora aggiunto prodotti al carrello.</p>{storageError && <p className={styles.error}>{storageError}</p>}<Link href="/pacchetti" className={styles.primary}>Esplora le proposte</Link></section></main>;
-  return <main className={styles.page}>
+  if (!ready) return localize(<main className={styles.page}><p className={styles.loading}>Recupero del carrello…</p></main>, renderLocale);
+  if (created) return localize(<main className={styles.page}><div className={styles.success}>Pratica {created.code} creata. <Link href={`/pratica/${created.code}${!created.isAgencyBooking && created.accessToken ? `?token=${encodeURIComponent(created.accessToken)}` : ""}`}>Apri la tua pratica →</Link></div></main>, renderLocale);
+  if (!cart.entries.length) return localize(<main className={styles.page}><section className={styles.empty}><h1>Il tuo viaggio inizia qui.</h1><p>Non hai ancora aggiunto prodotti al carrello.</p>{storageError && <p className={styles.error}>{storageError}</p>}<Link href="/pacchetti" className={styles.primary}>Esplora le proposte</Link></section></main>, renderLocale);
+  return localize(<main className={styles.page}>
     <section className={styles.hero}><span className={styles.eyebrow}>Il tuo Egitto, insieme</span><h1>{step === 0 ? "Il tuo carrello" : "Completa la tua richiesta"}</h1><p>Un solo viaggio, più esperienze. Il carrello non blocca disponibilità e non prevede pagamenti online.</p></section>
     {storageError && <p className={styles.error}>{storageError}</p>}
     <nav className={styles.steps} aria-label="Procedura"><button type="button" onClick={() => setStep(0)} aria-current={step === 0 ? "step" : undefined}>1 · Servizi e opzioni</button><button type="button" onClick={() => setStep(1)} aria-current={step === 1 ? "step" : undefined}>2 · Dati e conferma</button></nav>
@@ -102,12 +106,12 @@ export default function CartPage({ startCheckout = false }: { startCheckout?: bo
         <section className={styles.panel}>{agency && <label className={styles.field}><span>Riferimento pratica agenzia · facoltativo</span><input value={reference} onChange={(event) => setReference(event.target.value)} /><FieldErrors path="agency_reference" errors={errors} /></label>}<label className={styles.field}><span>Note · facoltative</span><textarea value={notes} maxLength={2000} onChange={(event) => setNotes(event.target.value)} /><FieldErrors errors={errors} path="notes" /></label></section>
         <section className={styles.panel}>{legal.error ? <div className={styles.error}>{legal.error}<button type="button" onClick={legal.retry} className={styles.secondary}>Riprova</button></div> : legal.data ? <LegalAcceptance pages={legal.data} accepted={accepted} onChange={setAccepted} /> : <p className={styles.muted}>Caricamento condizioni…</p>}<FieldErrors errors={errors} path="terms_accepted" /></section>
         {message && <div className={styles.error} role="alert">{message}</div>}<ErrorSummary errors={allErrors} />
-        <section className={styles.panel}><h2>Come vuoi proseguire?</h2><p className={styles.muted}>Il preventivo non blocca nulla. L’opzione riserva camere e posti per il tempo indicato. La conferma crea una prenotazione; il pagamento sarà gestito da Queen Tour.</p><div className={styles.stack}>
+        <section className={styles.panel}><h2>Come vuoi proseguire?</h2><p className={styles.muted}>Il preventivo non blocca nulla. L’opzione riserva camere e posti per il tempo indicato. La conferma crea una prenotazione; il pagamento sarà gestito da Queen Travel.</p><div className={styles.stack}>
           <button type="submit" name="action" value="quote" disabled={pending || preview.loading || !preview.quote || !settings.data || !!preview.error} className={styles.secondary}>{pending ? "Invio in corso…" : "Richiedi preventivo"}</button>
           <button type="submit" name="action" value="option" disabled={pending || preview.loading || !preview.quote?.available || !settings.data || agency == null || !legal.data || !!preview.error} className={styles.secondary}>Blocca in opzione{settings.data && agency != null ? ` per ${agency ? settings.data.option_hours_agency : settings.data.option_hours_guest} ore` : ""}</button>
           <button type="submit" name="action" value="confirm" disabled={pending || preview.loading || !preview.quote?.available || !settings.data || !legal.data || !!preview.error} className={styles.primary}>Conferma prenotazione</button>
         </div></section>
       </form>}
     </div><aside className={`${styles.panel} ${styles.sidebar}`} aria-busy={preview.loading}><h2>Il riepilogo</h2><div className={styles.quoteStatus} role="status">{preview.loading ? "Aggiornamento del totale…" : preview.error ? "Totale da verificare" : "Prezzo e disponibilità aggiornati"}</div>{settings.error && <div className={styles.error}>{settings.error}<button type="button" onClick={settings.retry} className={styles.secondary}>Riprova</button></div>}{preview.error && <div className={styles.error}>{preview.error.message}<button type="button" onClick={preview.retry} className={styles.secondary}>Ricalcola</button><ErrorSummary errors={preview.error.errors} /></div>}{quote && <div className={styles.quoteContent} data-updating={preview.loading || !!preview.error}><PriceSummary totals={quote.totals} currency={quote.currency} insurances={quote.insurances} />{!quote.available && <div className={styles.error}>Disponibilità insufficiente. Puoi richiedere soltanto un preventivo.{Object.entries(quote.availabilityProblems).map(([key, value]) => <p key={key}>{value}</p>)}</div>}</div>}</aside></div>
-  </main>;
+  </main>, renderLocale);
 }

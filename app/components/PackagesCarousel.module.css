@@ -143,7 +143,7 @@
   height: clamp(190px, 16vw, 270px);
   overflow: hidden;
   border-radius: 19px;
-  background: #dceef7;
+  background: #dcf6f7;
 }
 
 .imageWrap img {
@@ -303,7 +303,7 @@
   position: relative;
   min-height: 610px;
   overflow: hidden;
-  background: #dceef7;
+  background: #dcf6f7;
 }
 
 .modalImage::after {

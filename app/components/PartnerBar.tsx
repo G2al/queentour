@@ -1,4 +1,7 @@
 "use client";
+import { localize } from "@/lib/localize";
+import { useLocale as useRenderLocale } from "@/app/components/LanguageProvider";
+
 
 import Image from "next/image";
 import { PointerEvent, useRef, useState } from "react";
@@ -14,16 +17,18 @@ const regions = [
 ];
 
 function Socials() {
-  return (
-    <div className={styles.socials} aria-label="Social Queen Tour">
-      <a href="#" aria-label="Queen Tour su Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 1-1h2.8V2.1L14.6 2C11.3 2 10 4 10 6.5v2H7v4h3V22h4v-9.5h3.3l.5-4H14Z" /></svg></a>
-      <a href="#" aria-label="Queen Tour su Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" /></svg></a>
-      <a href="#" aria-label="Queen Tour su TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.8 3c.4 2.3 1.7 3.7 4.2 3.9v3.2a8.5 8.5 0 0 1-4.2-1.3v6.4a6.2 6.2 0 1 1-5.3-6.1v3.2a3 3 0 1 0 2.1 2.9V3h3.2Z" /></svg></a>
+  const renderLocale = useRenderLocale();
+  return localize((
+    <div className={styles.socials} aria-label="Social Queen Travel">
+      <a href="#" aria-label="Queen Travel su Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 1-1h2.8V2.1L14.6 2C11.3 2 10 4 10 6.5v2H7v4h3V22h4v-9.5h3.3l.5-4H14Z" /></svg></a>
+      <a href="#" aria-label="Queen Travel su Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" /></svg></a>
+      <a href="#" aria-label="Queen Travel su TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.8 3c.4 2.3 1.7 3.7 4.2 3.9v3.2a8.5 8.5 0 0 1-4.2-1.3v6.4a6.2 6.2 0 1 1-5.3-6.1v3.2a3 3 0 1 0 2.1 2.9V3h3.2Z" /></svg></a>
     </div>
-  );
+  ), renderLocale);
 }
 
 export default function PartnerBar() {
+  const renderLocale = useRenderLocale();
   const [activeRegion, setActiveRegion] = useState<(typeof regions)[number] | null>(null);
   const previewRef = useRef<HTMLDivElement>(null);
 
@@ -35,10 +40,10 @@ export default function PartnerBar() {
     previewRef.current.style.transform = `translate3d(${x}px, ${y}px, 0) translateY(-50%)`;
   };
 
-  return (
-    <section className={styles.bar} aria-label="Le località Queen Tour in Egitto">
+  return localize((
+    <section className={styles.bar} aria-label="Le località Queen Travel in Egitto">
       <div className={styles.followBox}>
-        <div><span>Queen Tour</span><strong>Egitto, come lo vuoi tu.</strong></div>
+        <div><span>Queen Travel</span><strong>Egitto, come lo vuoi tu.</strong></div>
         <Socials />
       </div>
       <div className={styles.regions}>
@@ -77,5 +82,5 @@ export default function PartnerBar() {
         )}
       </div>
     </section>
-  );
+  ), renderLocale);
 }

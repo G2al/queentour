@@ -16,7 +16,7 @@
   background:
     radial-gradient(circle at 3% 5%, #fff, transparent 45%),
     radial-gradient(circle at 53% 108%, rgb(244 188 50 / 20%), transparent 33%),
-    linear-gradient(135deg, #eefaff, #d8f6fb 52%, #fff0c7);
+    linear-gradient(135deg, #eefeff, #d8f6fb 52%, #fff0c7);
   animation: heroEnter 720ms cubic-bezier(.22, 1, .36, 1) both;
 }
 
@@ -389,7 +389,7 @@
   margin: 0 auto;
   padding: clamp(60px, 7vw, 110px);
   border-radius: 34px;
-  background: #edf9ff;
+  background: #edfeff;
 }
 
 .sectionHeading {
@@ -631,8 +631,8 @@
   border-radius: 34px;
   color: #fff;
   background:
-    radial-gradient(circle at 82% 10%, rgb(34 197 214 / 50%), transparent 45%),
-    linear-gradient(135deg, #087fc4, #0877b7 65%, #076ba8);
+    radial-gradient(circle at 82% 10%, rgb(32 188 184 / 50%), transparent 45%),
+    linear-gradient(135deg, #009fa8, #08aeb7 65%, #07a0a8);
 }
 
 .valuesIntro {

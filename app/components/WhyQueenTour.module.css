@@ -14,7 +14,7 @@
   background:
     radial-gradient(circle at 4% 5%, rgb(255 255 255 / 75%), transparent 48%),
     radial-gradient(circle at 89% 93%, rgb(255 230 161 / 70%), transparent 38%),
-    linear-gradient(125deg, #e7faff, #96e8f0 65%, #67dce8);
+    linear-gradient(125deg, #e7feff, #96e8f0 65%, #67dce8);
   box-shadow: 0 25px 65px rgb(var(--brand-deep-rgb) / 10%);
 }
 
@@ -184,7 +184,7 @@
   place-items: center;
   border-radius: 12px;
   color: var(--brand-deep);
-  background: #e8f8ff;
+  background: #e8feff;
 }
 .card:nth-child(2) .icon { color:#95640a; background:#fff2ca; }
 .card:nth-child(3) .icon { color:#067b8b; background:#def9fc; }

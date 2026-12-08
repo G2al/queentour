@@ -8,7 +8,7 @@
   scroll-margin-top: 30px;
   border-radius: 28px;
   color: #fff;
-  background: radial-gradient(ellipse at 95% 0%, rgb(34 197 214 / 35%), transparent 48%), linear-gradient(120deg, #076fab, #087fc4);
+  background: radial-gradient(ellipse at 95% 0%, rgb(32 188 184 / 35%), transparent 48%), linear-gradient(120deg, #07a3ab, #009fa8);
 }
 .footer::before { position:absolute; z-index:-1; right:-150px; bottom:-380px; width:700px; height:700px; border:1px solid rgb(255 255 255 / 14%); border-radius:50%; box-shadow:0 0 0 60px rgb(255 255 255 / 3%),0 0 0 120px rgb(255 255 255 / 3%); content:""; }
 
@@ -65,14 +65,14 @@
 
 .socials > span:hover {
   color: #ffffff;
-  background: #075e94;
+  background: #078d94;
   box-shadow: 0 9px 20px rgb(184 121 44 / 24%);
   transform: translateY(-2px);
 }
 
 .socials .facebook {
   color: #ffffff;
-  background: #075e94;
+  background: #078d94;
   box-shadow: 0 7px 16px rgb(184 121 44 / 24%);
 }
 
@@ -257,3 +257,5 @@
     transition: none;
   }
 }
+
+.logo{width:260px;height:auto;object-fit:contain}.footer{background:linear-gradient(120deg,#00777e,#009fa8)}

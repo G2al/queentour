@@ -1,4 +1,7 @@
 "use client";
+import { localize } from "@/lib/localize";
+import { useLocale as useRenderLocale } from "@/app/components/LanguageProvider";
+
 
 import Image from "next/image";
 import Link from "next/link";
@@ -6,6 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import styles from "./JourneySteps.module.css";
 
 export default function JourneySteps() {
+  const renderLocale = useRenderLocale();
   const sectionRef = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -37,7 +41,7 @@ export default function JourneySteps() {
     };
   }, []);
 
-  return (
+  return localize((
     <section
       className={`${styles.section} ${styles.motionReady} ${visible ? styles.visible : ""}`}
       id="come-funziona"
@@ -114,5 +118,5 @@ export default function JourneySteps() {
         </article>
       </div>
     </section>
-  );
+  ), renderLocale);
 }

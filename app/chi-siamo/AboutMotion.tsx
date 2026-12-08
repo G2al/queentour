@@ -1,9 +1,13 @@
 "use client";
+import { localize } from "@/lib/localize";
+import { useLocale as useRenderLocale } from "@/app/components/LanguageProvider";
+
 
 import { useEffect, useRef, type ReactNode } from "react";
 import styles from "./page.module.css";
 
 export default function AboutMotion({ children }: { children: ReactNode }) {
+  const renderLocale = useRenderLocale();
   const pageRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -35,9 +39,9 @@ export default function AboutMotion({ children }: { children: ReactNode }) {
     return () => observer.disconnect();
   }, []);
 
-  return (
+  return localize((
     <main className={styles.page} ref={pageRef}>
       {children}
     </main>
-  );
+  ), renderLocale);
 }

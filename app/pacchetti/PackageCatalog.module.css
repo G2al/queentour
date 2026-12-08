@@ -283,7 +283,7 @@
   display: block;
   height: 285px;
   overflow: hidden;
-  background: #dcecf4;
+  background: #dcf3f4;
 }
 
 .imageWrap img {
@@ -578,3 +578,8 @@
   .imageWrap img,
   .mobileFilterToggle { animation: none; transition: none; }
 }
+.list{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+
+.catalog{padding-top:10px}.headingRow h2{font-size:clamp(25px,2.4vw,34px);line-height:1.15}.catalogLayout{grid-template-columns:250px minmax(0,1fr);gap:24px}
+@media(max-width:950px){.catalogLayout{grid-template-columns:220px minmax(0,1fr)}}
+@media(max-width:760px){.catalogLayout{grid-template-columns:minmax(0,1fr)}.headingRow{gap:15px;align-items:flex-start;flex-direction:column}}

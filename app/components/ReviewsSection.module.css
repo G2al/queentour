@@ -2,7 +2,7 @@
   width: 100%;
   padding: 62px 0 105px;
   overflow: hidden;
-  background: radial-gradient(ellipse at 10% 10%, #eafaff, transparent 55%), linear-gradient(180deg, #fffcf6, #fff);
+  background: radial-gradient(ellipse at 10% 10%, #eafeff, transparent 55%), linear-gradient(180deg, #fffcf6, #fff);
 }
 
 .heading {
@@ -86,7 +86,7 @@
 .peach { background: #ffd4a5; }
 .yellow { background: #ffe59d; }
 .mint { background: #b7edc5; }
-.sky { background: #acd9f7; }
+.sky { background: #acf3f7; }
 .lilac { background: #d4bcf4; }
 .pink { background: #f6bedc; }
 .aqua { background: #afe6df; }

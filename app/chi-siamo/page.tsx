@@ -1,3 +1,5 @@
+import { localize } from "@/lib/localize";
+import { getLocale } from "@/lib/server-locale";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,13 +10,13 @@ import AboutMotion from "./AboutMotion";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
-  title: "Chi siamo | Queen Tour",
+  title: "Chi siamo | Queen Travel",
   description:
-    "Conosci Queen Tour, specialista dell’Egitto e di Hurghada per hotel, trasferimenti ed escursioni Solo Land.",
+    "Conosci Queen Travel, specialista dell’Egitto e di Hurghada per hotel, trasferimenti ed escursioni Solo Land.",
 };
 
 const whatsappUrl =
-  "https://wa.me/393296430362?text=Ciao%20Queen%20Tour%2C%20vorrei%20organizzare%20il%20mio%20soggiorno%20in%20Egitto.";
+  "https://wa.me/3908119348460?text=Ciao%20Queen%20Tour%2C%20vorrei%20organizzare%20il%20mio%20soggiorno%20in%20Egitto.";
 
 const method = [
   {
@@ -54,8 +56,9 @@ const values = [
   },
 ];
 
-export default function AboutPage() {
-  return (
+export default async function AboutPage() {
+  const renderLocale = await getLocale();
+  return localize((
     <>
       <Header />
       <AboutMotion>
@@ -102,7 +105,7 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <a className={styles.scrollCue} href="#manifesto" aria-label="Scorri per conoscere Queen Tour">
+          <a className={styles.scrollCue} href="#manifesto" aria-label="Scorri per conoscere Queen Travel">
             <span>Conosciamoci</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" /></svg>
           </a>
@@ -121,7 +124,7 @@ export default function AboutPage() {
           </div>
           <div className={styles.manifestoCopy}>
             <p>
-              Queen Tour nasce ad Aversa e sceglie di concentrarsi sull’Egitto, in particolare Hurghada:
+              Queen Travel nasce ad Aversa e sceglie di concentrarsi sull’Egitto, in particolare Hurghada:
               una destinazione che vogliamo conoscere nelle sue zone, strutture e possibilità reali.
             </p>
             <p>
@@ -138,7 +141,7 @@ export default function AboutPage() {
         <section className={styles.methodSection} id="metodo">
           <div className={styles.sectionHeading} data-reveal>
             <div>
-              <span className={styles.eyebrow}>Il metodo Queen Tour</span>
+              <span className={styles.eyebrow}>Il metodo Queen Travel</span>
               <h2>Una destinazione sola.<br />Molta più competenza.</h2>
             </div>
             <p>Un metodo chiaro per costruire solo i servizi che ti servono davvero, senza pacchetti rigidi e senza voli imposti.</p>
@@ -232,5 +235,5 @@ export default function AboutPage() {
       <Footer />
       <FloatingWhatsApp />
     </>
-  );
+  ), renderLocale);
 }

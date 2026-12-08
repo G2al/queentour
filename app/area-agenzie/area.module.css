@@ -1,6 +1,6 @@
 .page { width:min(calc(100% - clamp(24px,5vw,88px)),1380px); margin:0 auto 100px; }
 .hero { position:relative; display:grid; grid-template-columns:.85fr 1.15fr; min-height:660px; overflow:hidden; border-radius:32px; background:var(--brand-deep); box-shadow:0 26px 70px rgb(20 48 54 / 16%); }
-.intro { position:relative; display:flex; flex-direction:column; justify-content:space-between; padding:clamp(42px,5vw,75px); overflow:hidden; color:#fff; background:radial-gradient(circle at 100% 0%,rgb(34 197 214 / 45%),transparent 50%),linear-gradient(145deg,#087fc4,#0769a3); }
+.intro { position:relative; display:flex; flex-direction:column; justify-content:space-between; padding:clamp(42px,5vw,75px); overflow:hidden; color:#fff; background:radial-gradient(circle at 100% 0%,rgb(32 188 184 / 45%),transparent 50%),linear-gradient(145deg,#009fa8,#079ba3); }
 .intro::after { position:absolute; right:-190px; bottom:-230px; width:520px; height:520px; border:1px solid rgb(212 166 80 / 18%); border-radius:50%; box-shadow:0 0 0 70px rgb(212 166 80 / 5%); content:""; }
 .eyebrow { position:relative; z-index:1; color:#e5c47f; font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
 .intro h1 { position:relative; z-index:1; max-width:520px; margin:18px 0 0; font-size:clamp(45px,5vw,72px); line-height:.94; letter-spacing:-.055em; }
@@ -35,7 +35,7 @@
 .switch { margin:4px 0 0; color:#768086; font-size:12px; text-align:center; }
 .switch a { color:var(--brand-bronze-dark); font-weight:750; }
 .profilePage { width:min(calc(100% - clamp(24px,5vw,88px)),1180px); margin:0 auto 100px; }
-.profileHero { display:flex; align-items:flex-end; justify-content:space-between; gap:30px; padding:55px clamp(28px,5vw,65px); border-radius:28px; color:#fff; background:linear-gradient(130deg,#087fc4,#0878b3); }
+.profileHero { display:flex; align-items:flex-end; justify-content:space-between; gap:30px; padding:55px clamp(28px,5vw,65px); border-radius:28px; color:#fff; background:linear-gradient(130deg,#009fa8,#08aab3); }
 .profileHero h1 { margin:12px 0 0; font-size:clamp(38px,5vw,62px); line-height:1; letter-spacing:-.05em; }
 .profileHero p { max-width:520px; margin:15px 0 0; color:rgb(255 255 255 / 68%); line-height:1.6; }
 .companyBadge { padding:12px 16px; border:1px solid rgb(212 166 80 / 35%); border-radius:999px; color:#e5c47f; background:rgb(255 255 255 / 7%); font-size:12px; font-weight:750; }

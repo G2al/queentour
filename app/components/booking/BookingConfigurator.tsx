@@ -1,9 +1,13 @@
 "use client";
+import { localize } from "@/lib/localize";
+import { useLocale as useRenderLocale } from "@/app/components/LanguageProvider";
+
 import Link from "next/link";
 import { FormEvent, useEffect, useRef, useState } from "react";
 import type { BookingMode, TravelPackage, ValidationErrors } from "@/app/data/travelPackages";
 import type { CartItem, CartRequest, Passenger, Settings, StoredItem } from "@/lib/booking-types";
 import { addDays, ageAt, italianDate, money, todayRome } from "@/lib/format";
+import { parseSearchRooms, roomOccupants } from "@/lib/search-guests";
 import { isStayOffer, offerModes } from "@/lib/offers";
 import { saveConfiguredItem } from "@/lib/cart";
 import { useCart } from "./CartProvider";
@@ -13,24 +17,27 @@ import { ErrorSummary, FieldErrors } from "./BookingFields";
 import styles from "./booking.module.css";
 import CustomSelect from "../CustomSelect";
 
-type PersonDraft = { uid: string; data: Passenger; existing: number | null };
+type PersonDraft = { uid: string; data: Passenger; existing: number | null; searchAge?: number; searchAdult?: boolean };
 type RoomDraft = { uid: string; type: number; people: PersonDraft[] };
 const newPerson = (): PersonDraft => ({ uid: crypto.randomUUID(), data: { birth_date: "" }, existing: null });
 const modeNames: Record<BookingMode, string> = { hotel_only: "Solo soggiorno", flight_hotel: "Volo + hotel", excursion: "Escursione", transfer: "Transfer" };
 
-export default function BookingConfigurator({ product, editing, onSaved }: { product: TravelPackage; editing?: StoredItem; onSaved?: () => void }) {
+export default function BookingConfigurator({ product, editing, onSaved, initial }: { product: TravelPackage; editing?: StoredItem; onSaved?: () => void; initial?: { check_in?: string; check_out?: string; room_type?: string; rooms?: string } }) {
+  const renderLocale = useRenderLocale();
   const { cart, setCart, ready, notifyCart } = useCart();
   const settings = useResource<Settings>("settings");
   const modes = offerModes(product);
   const [mode, setMode] = useState<BookingMode>(editing?.item.mode && modes.includes(editing.item.mode) ? editing.item.mode : modes[0]);
-  const [checkIn, setCheckIn] = useState(editing?.item.check_in ?? "");
-  const [checkOut, setCheckOut] = useState(editing?.item.check_out ?? "");
-  const [date, setDate] = useState(editing?.item.date ?? "");
+  const [checkIn, setCheckIn] = useState(editing?.item.check_in ?? initial?.check_in ?? "");
+  const [checkOut, setCheckOut] = useState(editing?.item.check_out ?? initial?.check_out ?? "");
+  const [date, setDate] = useState(editing?.item.date ?? initial?.check_in ?? "");
   const [flightId, setFlightId] = useState(editing?.item.flight_id ? String(editing.item.flight_id) : "");
   const initialFlight = product.flights?.find((flight) => flight.id === editing?.item.flight_id);
   const [airport, setAirport] = useState(initialFlight?.departureAirport ?? "");
-  const [rooms, setRooms] = useState<RoomDraft[]>(() => editing?.item.rooms?.map((room, index) => ({ uid: `room-${index}`, type: room.room_type_id, people: room.passengers.map((position) => ({ uid: `person-${position}`, data: cart.passengers[position], existing: position })) })) ?? []);
-  const [people, setPeople] = useState<PersonDraft[]>(() => editing?.item.passengers?.map((position) => ({ uid: `person-${position}`, data: cart.passengers[position], existing: position })) ?? []);
+  const searchGroups = (() => { try { return parseSearchRooms(initial?.rooms); } catch { return null; } })();
+  const seedPeople = (adults: number, children: (number | null)[], room: number): PersonDraft[] => [...Array.from({ length: adults }, (_, index) => ({ uid: `search-${room}-adult-${index}`, data: { birth_date: "" }, existing: null, searchAdult: true })), ...children.map((age, index) => ({ uid: `search-${room}-child-${index}`, data: { birth_date: "" }, existing: null, searchAge: age ?? undefined }))];
+  const [rooms, setRooms] = useState<RoomDraft[]>(() => editing?.item.rooms?.map((room, index) => ({ uid: `room-${index}`, type: room.room_type_id, people: room.passengers.map((position) => ({ uid: `person-${position}`, data: cart.passengers[position], existing: position })) })) ?? (isStayOffer(product) && searchGroups ? searchGroups.map((room, index) => ({ uid: `search-room-${index}`, type: (product.hotel?.roomTypes.find(type => String(type.id) === initial?.room_type && type.maxOccupancy >= roomOccupants(room)) || product.hotel?.roomTypes.find(type => type.maxOccupancy >= roomOccupants(room)))?.id || 0, people: seedPeople(room.adults, room.children, index) })) : product.hotel?.roomTypes.some(type => String(type.id) === initial?.room_type) ? [{ uid: "search-room", type: Number(initial!.room_type), people: [{ uid: "search-person", data: { birth_date: "" }, existing: null }] }] : []));
+  const [people, setPeople] = useState<PersonDraft[]>(() => editing?.item.passengers?.map((position) => ({ uid: `person-${position}`, data: cart.passengers[position], existing: position })) ?? (!isStayOffer(product) && searchGroups ? searchGroups.flatMap((room, index) => seedPeople(room.adults, room.children, index)) : []));
   const [message, setMessage] = useState("");
   const [saved, setSaved] = useState(false);
   const [newRoomId, setNewRoomId] = useState<string | null>(null);
@@ -88,7 +95,7 @@ export default function BookingConfigurator({ product, editing, onSaved }: { pro
     else setRooms((current) => current.map((room, index) => index === roomIndex ? { ...room, people: room.people.map((value, i) => i === personIndex ? person : value) } : room));
   };
   const personFields = (person: PersonDraft, index: number, roomIndex: number | null, globalIndex: number) => <div className={`${styles.passenger} ${styles.reveal}`} key={person.uid}>
-    <div className={styles.row}><strong>Persona {index + 1}</strong><button className={styles.danger} type="button" onClick={() => { setSaved(false); if (roomIndex === null) setPeople((current) => current.filter((_, i) => i !== index)); else setRooms((current) => current.map((room, i) => i === roomIndex ? { ...room, people: room.people.filter((_, p) => p !== index) } : room)); }}>Rimuovi</button></div>
+    <div className={styles.row}><strong>Persona {index + 1}{person.searchAdult && <small className={styles.searchGuestHint}> · Adulto</small>}{person.searchAge != null && <small className={styles.searchGuestHint}> · Bambino, {person.searchAge} anni nella ricerca</small>}</strong><button className={styles.danger} type="button" onClick={() => { setSaved(false); if (roomIndex === null) setPeople((current) => current.filter((_, i) => i !== index)); else setRooms((current) => current.map((room, i) => i === roomIndex ? { ...room, people: room.people.filter((_, p) => p !== index) } : room)); }}>Rimuovi</button></div>
     {cart.passengers.length > 0 && <label className={styles.field}><span>È un viaggiatore già nel carrello?</span><CustomSelect label="Viaggiatore" value={String(person.existing ?? "new")} onChange={(value) => { const existing = value === "new" ? null : Number(value); updatePerson(roomIndex, index, { ...person, existing, data: existing == null ? { birth_date: "" } : cart.passengers[existing] }); }} options={[{ value: "new", label: "Nuovo viaggiatore" }, ...cart.passengers.map((value, i) => ({ value: String(i), label: `${value.first_name || `Viaggiatore ${i + 1}`} · ${italianDate(value.birth_date)}` }))]} /></label>}
     <label className={styles.field}><span>Data di nascita *</span><input type="date" max={todayRome()} required readOnly={person.existing != null} value={person.data.birth_date} onChange={(event) => updatePerson(roomIndex, index, { ...person, data: { ...person.data, birth_date: event.target.value } })} /><FieldErrors errors={errors} path={`passengers.${globalIndex}.birth_date`} /></label>
   </div>;
@@ -98,10 +105,11 @@ export default function BookingConfigurator({ product, editing, onSaved }: { pro
     try { setCart(saveConfiguredItem(cart, product, payload, allPeople.map((person) => person.existing), editing?.key ?? crypto.randomUUID())); setSaved(true); notifyCart(product.title, !!editing); onSaved?.(); }
     catch (error) { setMessage(error instanceof Error ? error.message : "Impossibile salvare il prodotto."); }
   };
-  if (!ready) return <div className={styles.loading}>Caricamento configuratore…</div>;
-  if (!modes.length) return <div className={styles.notice}>Questa proposta non ha modalità prenotabili. Contattaci per informazioni.</div>;
-  return <form ref={formRef} className={`${styles.stack} ${styles.configurator}`} onSubmit={save}>
+  if (!ready) return localize(<div className={styles.loading}>Caricamento configuratore…</div>, renderLocale);
+  if (!modes.length) return localize(<div className={styles.notice}>Questa proposta non ha modalità prenotabili. Contattaci per informazioni.</div>, renderLocale);
+  return localize(<form ref={formRef} className={`${styles.stack} ${styles.configurator}`} onSubmit={save}>
     <div><span className={styles.eyebrow}>Il tuo viaggio</span><h2>Configura la proposta</h2><p className={styles.muted}>Il carrello non blocca camere o voli. La disponibilità è verificata dal preventivo.</p></div>
+    {searchGroups && !editing && <p className={styles.notice}>Ospiti riportati dalla ricerca. Completa le date di nascita per verificare il prezzo reale.</p>}
     {settings.error && <div className={styles.error}>{settings.error}<button type="button" className={styles.secondary} onClick={settings.retry}>Riprova</button></div>}
     {product.transferIncluded && <p className={styles.notice}>Transfer incluso nella proposta.</p>}
     {isStay && modes.length === 1 && <p className={styles.notice}>{mode === "flight_hotel" ? "Volo incluso: scegli una partenza abbinata a questa proposta." : "Solo soggiorno · volo escluso."}</p>}
@@ -115,5 +123,5 @@ export default function BookingConfigurator({ product, editing, onSaved }: { pro
     {preview.loading && <div className={styles.loading} role="status">Verifica prezzo e disponibilità…</div>}
     {preview.quote && <div className={styles.notice}><div className={styles.total}><span>Totale indicativo</span><strong>{money(preview.quote.totals.total, preview.quote.currency)}</strong></div>{!preview.quote.available && <p className={styles.error}>Disponibilità insufficiente: puoi aggiungere il prodotto per richiedere soltanto un preventivo.</p>}{Object.values(preview.quote.availabilityProblems).map((problem) => <p key={problem}>{problem}</p>)}</div>}
     {saved ? <div className={`${styles.success} ${styles.addedSuccess}`} role="status">✓ Prodotto {editing ? "aggiornato" : "aggiunto"}. <Link href="/carrello" className={styles.link}>Vai al carrello →</Link></div> : <button className={`${styles.primary} ${styles.wide}`} type="submit" disabled={(isStay && mode === "flight_hotel" && !flights.length) || !payload || !preview.quote || preview.loading || !!preview.error}>{editing ? "Salva le modifiche" : "Aggiungi al carrello"}</button>}
-  </form>;
+  </form>, renderLocale);
 }

@@ -3,9 +3,9 @@
 :root {
   --background: #fffcf6;
   --foreground: #18334d;
-  --brand-deep: #087fc4;
-  --brand-deep-dark: #075e94;
-  --brand-deep-soft: #119bc7;
+  --brand-deep: #009fa8;
+  --brand-deep-dark: #078d94;
+  --brand-deep-soft: #11bec7;
   --brand-bronze: #ae7211;
   --brand-bronze-dark: #895b12;
   --brand-gold: #f4bc32;
@@ -13,11 +13,11 @@
   --brand-cream: #fff3d7;
   --brand-cream-soft: #fffaf0;
   --brand-bronze-rgb: 174 114 17;
-  --brand-deep-rgb: 8 127 196;
+  --brand-deep-rgb: 0 159 168;
   --brand-aqua: #22c5d6;
-  --brand-sky: #edf9ff;
+  --brand-sky: #edfeff;
   --brand-ink: #18334d;
-  --brand-action: linear-gradient(135deg, #087fc4, #0568ac);
+  --brand-action: linear-gradient(135deg, #009fa8, #05a4ac);
 }
 
 * {
@@ -51,7 +51,7 @@ img {
 
 [data-ocean-card] { rotate:var(--ocean-axis-x, 0) var(--ocean-axis-y, 1) 0 var(--ocean-angle, 0deg); transition:rotate 350ms cubic-bezier(.22,1,.36,1),box-shadow 250ms ease; }
 [data-ocean-card]::after { position:absolute; z-index:2; inset:0; border-radius:inherit; background:radial-gradient(circle at var(--ocean-x, 50%) var(--ocean-y, 50%),rgb(255 255 255 / 30%),transparent 62%); content:""; opacity:var(--ocean-glow, 0); pointer-events:none; transition:opacity 250ms ease; }
-.oceanRipple { position:fixed; z-index:2500; width:12px; height:12px; border:2px solid rgb(34 197 214 / 70%); border-radius:50%; background:rgb(34 197 214 / 12%); pointer-events:none; animation:oceanRipple 650ms ease-out forwards; }
+.oceanRipple { position:fixed; z-index:2500; width:12px; height:12px; border:2px solid rgb(32 188 184 / 70%); border-radius:50%; background:rgb(32 188 184 / 12%); pointer-events:none; animation:oceanRipple 650ms ease-out forwards; }
 @keyframes oceanRipple { from{opacity:.75;transform:translate(-50%,-50%) scale(1)}to{opacity:0;transform:translate(-50%,-50%) scale(9)} }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}[data-ocean-card]{rotate:none;transition:none}.oceanRipple{display:none}}
 
@@ -64,3 +64,5 @@ img {
     font-size: 16px;
   }
 }
+
+:root{--brand-deep:#009FA8;--brand-deep-dark:#006b72;--brand-deep-soft:#31b6b9;--brand-deep-rgb:0 159 168;--brand-action:linear-gradient(135deg,#00858d,#006f77);--brand-aqua:#2fbab6;--brand-sky:#edf9f7}

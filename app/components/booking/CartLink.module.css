@@ -3,8 +3,8 @@
 .cartPulse { animation:cartBounce 650ms cubic-bezier(.22,1,.36,1); }
 .countPulse { animation:countBounce 550ms cubic-bezier(.22,1,.36,1); }
 .noticeRegion { position:fixed; z-index:1300; top:112px; right:24px; width:min(390px,calc(100vw - 32px)); pointer-events:none; }
-.toast { display:flex; align-items:flex-start; gap:13px; padding:18px; border:1px solid #b9e3d2; border-radius:20px; background:#fff; box-shadow:0 16px 55px rgb(20 70 80 / 19%); color:#254b5e; pointer-events:auto; animation:toastIn 450ms cubic-bezier(.22,1,.36,1) both; }
-.toast > div { min-width:0; flex:1; }.toast strong { display:block; font-size:15px; }.toast p { margin:6px 0 10px; font-size:13px; line-height:1.5; overflow-wrap:anywhere; }.toast a { color:#0876ab; font-size:13px; font-weight:750; text-decoration:underline; text-underline-offset:3px; }
+.toast { display:flex; align-items:flex-start; gap:13px; padding:18px; border:1px solid #b9e3d2; border-radius:20px; background:#fff; box-shadow:0 16px 55px rgb(20 70 80 / 19%); color:#255b5e; pointer-events:auto; animation:toastIn 450ms cubic-bezier(.22,1,.36,1) both; }
+.toast > div { min-width:0; flex:1; }.toast strong { display:block; font-size:15px; }.toast p { margin:6px 0 10px; font-size:13px; line-height:1.5; overflow-wrap:anywhere; }.toast a { color:#08a3ab; font-size:13px; font-weight:750; text-decoration:underline; text-underline-offset:3px; }
 .toast > button { display:grid; place-items:center; width:28px; height:28px; flex:0 0 28px; padding:0; border:0; border-radius:50%; color:#5b7680; background:#f0f6f7; font-size:22px; cursor:pointer; }
 .checkmark { display:grid; place-items:center; width:38px; height:38px; flex:0 0 38px; border-radius:50%; color:#16815e; background:#e8f8f0; }.checkmark svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }.checkmark path { stroke-dasharray:28; animation:drawCheck 500ms 100ms both; }
 @keyframes toastIn { from { opacity:0; transform:translateY(-15px) scale(.97); } to { opacity:1; transform:translateY(0) scale(1); } }

@@ -1,4 +1,7 @@
 "use client";
+import { localize } from "@/lib/localize";
+import { useLocale as useRenderLocale } from "@/app/components/LanguageProvider";
+
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { TravelPackage } from "@/app/data/travelPackages";
@@ -7,6 +10,7 @@ import styles from "./page.module.css";
 type ItineraryItem = TravelPackage["itinerary"][number];
 
 export default function ItinerarySteps({ items }: { items: ItineraryItem[] }) {
+  const renderLocale = useRenderLocale();
   const timelineRef = useRef<HTMLDivElement>(null);
   const [activeStep, setActiveStep] = useState<number | null>(null);
   const [hasStarted, setHasStarted] = useState(false);
@@ -43,7 +47,7 @@ export default function ItinerarySteps({ items }: { items: ItineraryItem[] }) {
     return () => timers.forEach(window.clearTimeout);
   }, [hasStarted, items]);
 
-  return (
+  return localize((
     <div
       className={`${styles.timeline} ${hasStarted ? styles.timelineStarted : ""}`}
       ref={timelineRef}
@@ -78,5 +82,5 @@ export default function ItinerarySteps({ items }: { items: ItineraryItem[] }) {
         );
       })}
     </div>
-  );
+  ), renderLocale);
 }

@@ -1,4 +1,6 @@
 "use client";
+import { localize } from "@/lib/localize";
+import { useLocale } from "./LanguageProvider";
 
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -21,6 +23,7 @@ const initialData = {
 };
 
 export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
+  const locale = useLocale();
   const [step, setStep] = useState(1);
   const [data, setData] = useState(initialData);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -62,7 +65,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
     event.preventDefault();
 
     const whatsappMessage = [
-      "Ciao Queen Tour, vorrei richiedere una proposta per l’Egitto.",
+      "Ciao Queen Travel, vorrei richiedere una proposta per l’Egitto.",
       "",
       `Nome: ${data.name}`,
       `Telefono: ${data.phone}`,
@@ -77,13 +80,13 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
       .join("\n");
 
     window.open(
-      `https://wa.me/393296430362?text=${encodeURIComponent(whatsappMessage)}`,
+      `https://wa.me/3908119348460?text=${encodeURIComponent(whatsappMessage)}`,
       "_blank",
       "noopener,noreferrer",
     );
   };
 
-  return createPortal(
+  return createPortal(localize(
     <div
       className={styles.backdrop}
       role="presentation"
@@ -322,7 +325,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
           )}
         </form>
       </section>
-    </div>,
+    </div>, locale),
     document.body,
   );
 }

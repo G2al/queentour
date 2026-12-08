@@ -1,4 +1,7 @@
 "use client";
+import { localize } from "@/lib/localize";
+import { useLocale as useRenderLocale } from "@/app/components/LanguageProvider";
+
 
 import Image from "next/image";
 import Link from "next/link";
@@ -6,6 +9,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import ContactModal from "./ContactModal";
 import styles from "./Header.module.css";
+import LanguagePicker from "./LanguagePicker";
 import CartLink from "./booking/CartLink";
 
 const navigation = [
@@ -21,6 +25,7 @@ function isActiveRoute(pathname: string, href: string) {
 }
 
 export default function HeaderClient({ agencyName, clearInvalidSession }: { agencyName: string | null; clearInvalidSession: boolean }) {
+  const renderLocale = useRenderLocale();
   const pathname = usePathname();
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -50,17 +55,19 @@ export default function HeaderClient({ agencyName, clearInvalidSession }: { agen
     return <Link key={item.label} href={item.href} className={`${styles.navLink} ${active ? styles.navLinkActive : ""}`} aria-current={active ? "page" : undefined}>{item.label}</Link>;
   });
 
-  return <>
+  return localize(<>
     <header className={styles.header}><div className={styles.inner}>
-      <Link className={styles.logoLink} href="/" aria-label="Queen Tour - Home"><Image className={styles.logo} src="/images/logo-queentour-new.png" alt="Queen Tour" width={2172} height={724} sizes="(max-width: 850px) 205px, 265px" priority /></Link>
+      <Link className={styles.logoLink} href="/" aria-label="Queen Travel - Home"><Image className={styles.logo} src="/images/queen-travel-horizontal.png" alt="Queen Travel" width={2172} height={724} sizes="(max-width: 1100px) 195px, 270px" priority /></Link>
       <nav className={styles.desktopNav} aria-label="Navigazione principale">{mainLinks}</nav>
       <div className={styles.headerActions}>
+        <LanguagePicker />
         <CartLink />
         {agencyName ? <div className={styles.agencyMenu}><Link href="/area-agenzie/profilo" className={styles.agencyLink}><span>{agencyName}</span><small>Profilo agenzia</small></Link><button type="button" onClick={logout} disabled={loggingOut} aria-label="Esci dall'area agenzie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H5v14h5M14 8l4 4-4 4M18 12H9" /></svg></button></div> : <Link className={styles.areaLink} href="/area-agenzie/accedi">Area agenzie</Link>}
         {agencyName && <Link href="/area-agenzie/pratiche" className={styles.areaLink}>Le mie pratiche</Link>}
-        <button className={styles.contactButton} type="button" onClick={openContactModal} aria-label="Apri il modulo di contatto Queen Tour"><svg className={styles.contactIcon} viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8Z" /><path d="M8 9h8M8 13h5" /></svg><span>Contattaci</span></button>
+        <button className={styles.contactButton} type="button" onClick={openContactModal} aria-label="Apri il modulo di contatto Queen Travel"><svg className={styles.contactIcon} viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8Z" /><path d="M8 9h8M8 13h5" /></svg><span>Contattaci</span></button>
       </div>
       <div className={styles.mobileMenu}>
+        <LanguagePicker />
         <CartLink />
         <button className={`${styles.menuButton} ${menuOpen ? styles.menuButtonOpen : ""}`} type="button" onClick={() => setMenuOpen((open) => !open)} aria-label={menuOpen ? "Chiudi il menu" : "Apri il menu"} aria-expanded={menuOpen} aria-controls="mobile-navigation"><span /><span /><span /></button>
         <nav className={`${styles.mobileNav} ${menuOpen ? styles.mobileNavOpen : ""}`} id="mobile-navigation" aria-label="Navigazione mobile" aria-hidden={!menuOpen}>
@@ -72,5 +79,5 @@ export default function HeaderClient({ agencyName, clearInvalidSession }: { agen
       </div>
     </div></header>
     <ContactModal isOpen={contactOpen} onClose={() => setContactOpen(false)} />
-  </>;
+  </>, renderLocale);
 }

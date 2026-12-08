@@ -1,4 +1,7 @@
 "use client";
+import { localize } from "@/lib/localize";
+import { useLocale as useRenderLocale } from "@/app/components/LanguageProvider";
+
 
 import { FormEvent, useMemo, useState } from "react";
 import styles from "./page.module.css";
@@ -33,6 +36,7 @@ const stepLabels = ["Tu", "L’Egitto", "I dettagli", "Riepilogo"];
 const travelStyles = ["Solo hotel", "Volo + hotel", "Transfer", "Escursioni", "Tutto a terra"];
 
 export default function ContactJourney() {
+  const renderLocale = useRenderLocale();
   const [step, setStep] = useState(1);
   const [data, setData] = useState(initialData);
   const [submitting, setSubmitting] = useState(false);
@@ -77,7 +81,7 @@ export default function ContactJourney() {
     setSent(false);
   };
 
-  return (
+  return localize((
     <section className={styles.formSection} id="richiesta" aria-labelledby="form-title">
       <div className={styles.formIntro}>
         <span className={styles.kickerLight}>Iniziamo da qui</span>
@@ -327,5 +331,5 @@ export default function ContactJourney() {
         )}
       </div>
     </section>
-  );
+  ), renderLocale);
 }

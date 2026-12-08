@@ -1,3 +1,5 @@
+import { localize } from "@/lib/localize";
+import { getLocale } from "@/lib/server-locale";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -25,24 +27,29 @@ export async function generateMetadata({ params }: PageProps<"/pacchetti/[slug]"
   const { slug } = await params;
   try {
     const item = await loadPackage(slug);
-    return { title: `${item.title} | Queen Tour`, description: item.description };
+    return { title: `${item.title} | Queen Travel`, description: item.description };
   } catch { return {}; }
 }
 
-function PeriodPrice({ label, amount, currency, fallback }: { label: string; amount: number | null; currency: string; fallback: string }) {
-  return <div className={styles.tariff}><span>{label}</span><strong>{amount == null ? fallback : formatPrice(amount, currency)}</strong></div>;
+async function PeriodPrice({ label, amount, currency, fallback }: { label: string; amount: number | null; currency: string; fallback: string }) {
+  const renderLocale = await getLocale();
+  return localize(<div className={styles.tariff}><span>{label}</span><strong>{amount == null ? fallback : formatPrice(amount, currency)}</strong></div>, renderLocale);
 }
 
-function PriceList({ periods, travelPackage }: { periods: PackagePeriod[]; travelPackage: TravelPackage }) {
-  return <section className={styles.block}><span className={styles.sectionEyebrow}>Listino al pubblico</span><h2>Periodi e quote disponibili</h2><p className={styles.priceListIntro}>{isStayOffer(travelPackage) ? "Quote a persona a notte. Il totale del soggiorno, con eventuali supplementi e volo, viene verificato nel configuratore." : travelPackage.priceUnit === "per_service" ? "Quota unica a servizio per il gruppo." : "Quote a persona per il servizio."}</p><div className={styles.periods}>{periods.map((period) => <article className={styles.periodCard} key={period.id}><header><div><span>{period.name}</span><strong>{formatDate(period.startDate)} — {formatDate(period.endDate)}</strong></div></header><div className={styles.tariffs}><PeriodPrice label={travelPackage.priceUnit === "per_service" ? "Servizio" : "Adulto"} amount={period.adultPrice} currency={travelPackage.currency} fallback="Su richiesta" />{travelPackage.priceUnit === "per_person" && <><PeriodPrice label="3°/4° letto adulto" amount={period.extraBedAdultPrice} currency={travelPackage.currency} fallback="Quota base" /><PeriodPrice label="Bambino" amount={period.childPrice} currency={travelPackage.currency} fallback="Quota base" /><PeriodPrice label="Infant" amount={period.infantPrice} currency={travelPackage.currency} fallback="Gratuito" /><PeriodPrice label="Supplemento singola" amount={period.singleSupplement} currency={travelPackage.currency} fallback="Non previsto" /></>}</div></article>)}</div></section>;
+async function PriceList({ periods, travelPackage }: { periods: PackagePeriod[]; travelPackage: TravelPackage }) {
+  const renderLocale = await getLocale();
+  return localize(<section className={styles.block}><span className={styles.sectionEyebrow}>Listino al pubblico</span><h2>Periodi e quote disponibili</h2><p className={styles.priceListIntro}>{isStayOffer(travelPackage) ? "Quote a persona a notte. Il totale del soggiorno, con eventuali supplementi e volo, viene verificato nel configuratore." : travelPackage.priceUnit === "per_service" ? "Quota unica a servizio per il gruppo." : "Quote a persona per il servizio."}</p><div className={styles.periods}>{periods.map((period) => <article className={styles.periodCard} key={period.id}><header><div><span>{period.name}</span><strong>{formatDate(period.startDate)} — {formatDate(period.endDate)}</strong></div></header><div className={styles.tariffs}><PeriodPrice label={travelPackage.priceUnit === "per_service" ? "Servizio" : "Adulto"} amount={period.adultPrice} currency={travelPackage.currency} fallback="Su richiesta" />{travelPackage.priceUnit === "per_person" && <><PeriodPrice label="3°/4° letto adulto" amount={period.extraBedAdultPrice} currency={travelPackage.currency} fallback="Quota base" /><PeriodPrice label="Bambino" amount={period.childPrice} currency={travelPackage.currency} fallback="Quota base" /><PeriodPrice label="Infant" amount={period.infantPrice} currency={travelPackage.currency} fallback="Gratuito" /><PeriodPrice label="Supplemento singola" amount={period.singleSupplement} currency={travelPackage.currency} fallback="Non previsto" /></>}</div></article>)}</div></section>, renderLocale);
 }
 
-export default async function PackageDetailPage({ params }: PageProps<"/pacchetti/[slug]">) {
+export default async function PackageDetailPage({ params, searchParams }: PageProps<"/pacchetti/[slug]">) {
+  const renderLocale = await getLocale();
+  const query = await searchParams;
+  const read = (key: string) => typeof query[key] === "string" ? query[key] as string : "";
   const { slug } = await params;
   const travelPackage = await loadPackage(slug);
   const descriptionParagraphs = travelPackage.longDescription.split(/\n\s*\n/).filter(Boolean);
 
-  return <main className={styles.pageEnter}>
+  return localize(<main className={styles.pageEnter}>
     <section className={styles.hero}>
       <div className={styles.imageWrap}><Image src={travelPackage.image} alt={travelPackage.title} fill priority sizes="(max-width: 760px) 92vw, 55vw" />{travelPackage.badge && <span className={styles.imageBadge}>{travelPackage.badge}</span>}</div>
       <div className={styles.heroContent}>
@@ -76,8 +83,8 @@ export default async function PackageDetailPage({ params }: PageProps<"/pacchett
         {(travelPackage.cancellationPolicy || travelPackage.notes) && <section className={styles.block}><span className={styles.sectionEyebrow}>Informazioni utili</span><h2>Prima di partire</h2><div className={styles.policy}>{travelPackage.cancellationPolicy && <div><h3>Politica di cancellazione</h3>{travelPackage.cancellationPolicy.split("\n").map((line) => <p key={line}>{line}</p>)}</div>}{travelPackage.notes && <div><h3>Note</h3><p>{travelPackage.notes}</p></div>}</div></section>}
       </div>
 
-      <aside className={styles.sidebar}><BookingConfigurator product={travelPackage} /></aside>
+      <aside className={styles.sidebar} id="prenota"><BookingConfigurator product={travelPackage} initial={{ check_in: read("check_in"), check_out: read("check_out"), room_type: read("room_type"), rooms: read("rooms") }} /></aside>
     </div>
     <section className={styles.morePackages}><div><span>Continua a esplorare</span><h2>Altre esperienze in Egitto</h2></div><Link href="/pacchetti">Torna a tutte le proposte <span>→</span></Link></section>
-  </main>;
+  </main>, renderLocale);
 }

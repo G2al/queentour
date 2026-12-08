@@ -11,7 +11,7 @@
   border-radius: 34px;
   background:
     radial-gradient(circle at 7% 6%, #fff, transparent 48%),
-    linear-gradient(135deg, #eafaff 0%, #c8f3fa 55%, #fff0c4 100%);
+    linear-gradient(135deg, #eafeff 0%, #c8f3fa 55%, #fff0c4 100%);
 }
 
 .hero::before {
@@ -159,7 +159,7 @@
   padding: 62px clamp(35px, 6vw, 90px);
   border-radius: 30px;
   color: #fff;
-  background: linear-gradient(120deg, #0874b7, #087fc4 60%, #078cae);
+  background: linear-gradient(120deg, #08aeb7, #009fa8 60%, #07a6ae);
 }
 
 .customTrip > div { max-width: 760px; }
@@ -206,3 +206,6 @@
   .heroCopy h1 { font-size: 40px; }
   .heroNote { max-width: 190px; padding: 14px 15px; }
 }
+.searchIntro{width:min(calc(100% - 32px),1400px);margin:35px auto 45px;padding:26px 30px;border:1px solid #dfeae7;border-radius:20px;background:linear-gradient(120deg,#f0faf8,#fff9ec)}
+.searchIntro h1{margin:8px 0;font-size:clamp(26px,3vw,36px);color:#224c50;letter-spacing:-.03em}.searchIntro p{margin:0 0 22px;color:#779193;font-size:14px}
+@media(max-width:750px){.searchIntro{width:calc(100% - 24px);padding:22px 14px;margin-top:18px}}

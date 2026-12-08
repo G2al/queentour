@@ -1,3 +1,5 @@
+import { localize } from "@/lib/localize";
+import { getLocale } from "@/lib/server-locale";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,16 +10,17 @@ import ContactJourney from "./ContactJourney";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
-  title: "Contatti | Queen Tour",
+  title: "Contatti | Queen Travel",
   description:
-    "Contatta Queen Tour per hotel, trasferimenti ed escursioni Solo Land a Hurghada e sul Mar Rosso.",
+    "Contatta Queen Travel per hotel, trasferimenti ed escursioni Solo Land a Hurghada e sul Mar Rosso.",
 };
 
 const whatsappUrl =
-  "https://wa.me/393296430362?text=Ciao%20Queen%20Tour%2C%20vorrei%20ricevere%20una%20proposta%20Solo%20Land%20per%20Hurghada.";
+  "https://wa.me/3908119348460?text=Ciao%20Queen%20Tour%2C%20vorrei%20ricevere%20una%20proposta%20Solo%20Land%20per%20Hurghada.";
 
-export default function ContactPage() {
-  return (
+export default async function ContactPage() {
+  const renderLocale = await getLocale();
+  return localize((
     <>
       <Header />
       <main className={styles.page}>
@@ -40,7 +43,7 @@ export default function ContactPage() {
           <div className={styles.heroCard}>
             <div className={styles.heroCardTop}>
               <span className={styles.onlineDot} />
-              <small>Queen Tour · Aversa</small>
+              <small>Queen Travel · Aversa</small>
               <span>QT</span>
             </div>
             <p>“Non una risposta generica. Uno specialista che conosce davvero Hurghada.”</p>
@@ -59,9 +62,9 @@ export default function ContactPage() {
         </section>
 
         <section className={styles.quickContacts} aria-label="Contatti rapidi">
-          <a href="tel:+393296430362">
+          <a href="tel:+3908119348460">
             <span className={styles.contactIcon}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 3.8 10 8l-2 2.3c1.2 2.5 3.1 4.4 5.7 5.7l2.3-2 4.2 2.8-.8 3.2c-.2.8-.9 1.3-1.7 1.3A15 15 0 0 1 2.7 6.3c0-.8.5-1.5 1.3-1.7l3.2-.8Z" /></svg></span>
-            <span><small>Chiamaci</small><strong>+39 329 643 0362</strong></span>
+            <span><small>Chiamaci</small><strong>+39 081 1934 8460</strong></span>
             <svg className={styles.arrowIcon} viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" /></svg>
           </a>
           <a href={whatsappUrl} target="_blank" rel="noreferrer">
@@ -95,14 +98,14 @@ export default function ContactPage() {
           <div className={styles.mapFrame}>
             <iframe
               src="https://www.google.com/maps?q=Via%20Roma%2C%20Aversa%2C%20CE&output=embed"
-              title="Queen Tour, Via Roma ad Aversa"
+              title="Queen Travel, Via Roma ad Aversa"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               allowFullScreen
             />
             <div className={styles.mapBadge}>
               <span>QT</span>
-              <p><strong>Queen Tour</strong>Via Roma · Aversa</p>
+              <p><strong>Queen Travel</strong>Via Roma · Aversa</p>
             </div>
           </div>
         </section>
@@ -115,5 +118,5 @@ export default function ContactPage() {
       <Footer />
       <FloatingWhatsApp />
     </>
-  );
+  ), renderLocale);
 }

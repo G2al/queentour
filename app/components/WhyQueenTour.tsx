@@ -1,3 +1,6 @@
+"use client";
+import { localize } from "@/lib/localize";
+import { useLocale as useRenderLocale } from "@/app/components/LanguageProvider";
 import Link from "next/link";
 import styles from "./WhyQueenTour.module.css";
 
@@ -25,39 +28,40 @@ const benefits = [
 ];
 
 function BenefitIcon({ name }: { name: string }) {
+  const renderLocale = useRenderLocale();
   if (name === "support") {
-    return (
+    return localize((
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M4 13v-2a8 8 0 0 1 16 0v2" />
         <path d="M4 12h2.5v6H5a2 2 0 0 1-2-2v-2a2 2 0 0 1 1-2ZM20 12h-2.5v6H19a2 2 0 0 0 2-2v-2a2 2 0 0 0-1-2ZM17.5 18c-.7 1.3-2 2-4 2" />
       </svg>
-    );
+    ), renderLocale);
   }
 
   if (name === "compass") {
-    return (
+    return localize((
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="12" cy="12" r="8.5" />
         <path d="m15.5 8.5-2.1 4.9-4.9 2.1 2.1-4.9 4.9-2.1Z" />
       </svg>
-    );
+    ), renderLocale);
   }
 
   if (name === "shield") {
-    return (
+    return localize((
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 3 5.5 5.8v5.4c0 4.2 2.6 7.7 6.5 9.8 3.9-2.1 6.5-5.6 6.5-9.8V5.8L12 3Z" />
         <path d="m8.8 12 2.1 2.1 4.5-4.5" />
       </svg>
-    );
+    ), renderLocale);
   }
 
-  return (
+  return localize((
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="m12 3 1.3 4.1L17 9l-3.7 1.9L12 15l-1.3-4.1L7 9l3.7-1.9L12 3Z" />
       <path d="m18.5 14 .7 2.3 2.3.7-2.3.7-.7 2.3-.7-2.3-2.3-.7 2.3-.7.7-2.3Z" />
     </svg>
-  );
+  ), renderLocale);
 }
 
 function BenefitCards() {
@@ -76,7 +80,8 @@ function BenefitCards() {
 }
 
 export default function WhyQueenTour() {
-  return (
+  const renderLocale = useRenderLocale();
+  return localize((
     <section className={styles.section} id="chi-siamo" aria-labelledby="why-queen-tour-title">
       <div className={styles.content}>
         <div className={styles.intro}>
@@ -96,7 +101,7 @@ export default function WhyQueenTour() {
           </Link>
         </div>
 
-        <div className={styles.cardsViewport} aria-label="I vantaggi di Queen Tour">
+        <div className={styles.cardsViewport} aria-label="I vantaggi di Queen Travel">
           <div className={styles.cardsTrack}>
             <div className={styles.cardsGroup}>
               <BenefitCards />
@@ -108,5 +113,5 @@ export default function WhyQueenTour() {
         </div>
       </div>
     </section>
-  );
+  ), renderLocale);
 }

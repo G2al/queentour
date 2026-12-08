@@ -18,8 +18,8 @@
   padding: 7px 26px;
   border: 1px solid rgb(255 255 255 / 70%);
   border-radius: 20px;
-  background: linear-gradient(110deg, #0877b7, #087fc4 55%, #0989bb);
-  box-shadow: 0 10px 30px rgb(8 127 196 / 16%);
+  background: linear-gradient(110deg, #08aeb7, #009fa8 55%, #09b2bb);
+  box-shadow: 0 10px 30px rgb(0 159 168 / 16%);
 }
 
 .logoLink {
@@ -222,7 +222,7 @@
   .agencyLink { max-width:100px; }
 }
 
-@media (max-width: 850px) {
+@media (max-width: 1100px) {
   .header {
     padding: 7px 0;
   }
@@ -264,7 +264,7 @@
     border: 0;
     border-radius: 50%;
     color: #ffffff;
-    background: #075e94;
+    background: #078d94;
     box-shadow: 0 8px 22px rgb(184 121 44 / 30%);
     cursor: pointer;
     transition: background 220ms ease, box-shadow 220ms ease, transform 220ms ease;
@@ -284,7 +284,7 @@
   }
 
   .menuButtonOpen {
-    background: #075e94;
+    background: #078d94;
     box-shadow: 0 8px 24px rgb(184 121 44 / 42%);
     transform: rotate(90deg);
   }
@@ -316,7 +316,7 @@
     padding: 12px;
     border: 1px solid rgb(212 166 80 / 28%);
     border-radius: 20px;
-    background: linear-gradient(145deg, #087fc4, #076dad);
+    background: linear-gradient(145deg, #009fa8, #07a5ad);
     box-shadow: 0 18px 45px rgb(17 45 51 / 28%);
     opacity: 0;
     pointer-events: none;
@@ -372,3 +372,16 @@
     width: 175px;
   }
 }
+
+.inner{min-height:100px;background:#009FA8;grid-template-columns:minmax(155px,1fr) auto minmax(330px,1fr)}
+.logoLink{width:270px;height:86px;overflow:visible}.logo{position:static;width:100%;height:100%;max-width:100%;object-fit:contain;transform:none}
+.navLink{color:#fff;font-weight:750;text-shadow:0 1px 5px rgb(0 70 76 / 18%)}
+.navLink:hover,.navLink:focus-visible,.navLinkActive{color:#fff7df}
+.navLink::after{background:#fff0c9}
+.areaLink,.agencyLink,.agencyLink small{color:#fff}
+.areaLink:hover,.areaLink:focus-visible,.agencyLink:hover{color:#fff0c9}
+.mobileNav{background:#008b93}
+@media(max-width:1100px){.inner{grid-template-columns:145px 1fr}.desktopNav{gap:20px}.headerActions{grid-column:2;grid-row:1}.desktopNav{display:none}}
+@media(max-width:1100px){.inner{display:flex;justify-content:space-between;min-height:88px;padding:4px 15px}.logoLink{width:clamp(130px,calc(100vw - 195px),195px);height:76px}.headerActions{display:none}.mobileMenu{display:flex;align-items:center;gap:12px}.menuButton{width:42px;height:42px}.mobileNav .mobileLink{color:#fff}}
+
+@media(max-width:1100px){.inner{padding-inline:12px}.mobileMenu{gap:8px}.mobileMenu label>svg{display:none}.mobileMenu select{width:35px}}

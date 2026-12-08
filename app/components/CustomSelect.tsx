@@ -1,4 +1,7 @@
 "use client";
+import { localize } from "@/lib/localize";
+import { useLocale as useRenderLocale } from "@/app/components/LanguageProvider";
+
 
 import { CSSProperties, KeyboardEvent, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -16,6 +19,7 @@ type Props = {
 };
 
 export default function CustomSelect({ label, name, options, value, defaultValue = "", onChange, variant = "filter" }: Props) {
+  const renderLocale = useRenderLocale();
   const id = useId();
   const triggerRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -123,7 +127,7 @@ export default function CustomSelect({ label, name, options, value, defaultValue
     }
   };
 
-  return <div className={`${styles.root} ${styles[variant]}`}>
+  return localize(<div className={`${styles.root} ${styles[variant]}`}>
     {name && <input type="hidden" name={name} value={currentValue} />}
     <button ref={triggerRef} type="button" role="combobox" aria-expanded={open} aria-controls={`${id}-options`} aria-haspopup="listbox" aria-labelledby={`${id}-label ${id}-value`} aria-activedescendant={open ? `${id}-option-${activeIndex}` : undefined} className={`${styles.trigger} ${open ? styles.open : ""}`} onClick={() => open ? setOpen(false) : openMenu()} onKeyDown={onKeyDown} disabled={!options.length}>
       <span className={styles.label} id={`${id}-label`}>{label}</span>
@@ -131,5 +135,5 @@ export default function CustomSelect({ label, name, options, value, defaultValue
       <svg className={styles.arrow} viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" /></svg>
     </button>
     {open && createPortal(<div ref={menuRef} id={`${id}-options`} role="listbox" aria-label={label} className={styles.menu} style={position} onMouseDown={(event) => event.preventDefault()}>{options.map((option, index) => <div role="option" id={`${id}-option-${index}`} key={option.value} aria-selected={option.value === currentValue} className={`${styles.option} ${index === activeIndex ? styles.highlighted : ""} ${option.value === currentValue ? styles.selected : ""}`} onPointerMove={() => setActiveIndex(index)} onClick={() => choose(option)}><span>{option.label}</span>{option.value === currentValue && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>}</div>)}</div>, document.body)}
-  </div>;
+  </div>, renderLocale);
 }

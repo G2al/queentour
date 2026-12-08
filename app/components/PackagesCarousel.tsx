@@ -1,4 +1,7 @@
 "use client";
+import { localize } from "@/lib/localize";
+import { useLocale as useRenderLocale } from "@/app/components/LanguageProvider";
+
 
 import Image from "next/image";
 import Link from "next/link";
@@ -10,6 +13,7 @@ import { money } from "@/lib/format";
 import styles from "./PackagesCarousel.module.css";
 
 export default function PackagesCarousel({ packages, loadError = false }: { packages: TravelPackage[]; loadError?: boolean }) {
+  const renderLocale = useRenderLocale();
   const trackRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const [activePackage, setActivePackage] = useState<TravelPackage | null>(null);
@@ -41,7 +45,7 @@ export default function PackagesCarousel({ packages, loadError = false }: { pack
     track.scrollBy({ left: direction * step, behavior: "smooth" });
   };
 
-  return (
+  return localize((
     <section className={styles.section} id="pacchetti" aria-labelledby="packages-title">
       <div className={styles.headingRow}>
         <div>
@@ -100,5 +104,5 @@ export default function PackagesCarousel({ packages, loadError = false }: { pack
         </div>
       )}
     </section>
-  );
+  ), renderLocale);
 }

@@ -1,3 +1,5 @@
+import { localize } from "@/lib/localize";
+import { getLocale } from "@/lib/server-locale";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./Footer.module.css";
@@ -6,20 +8,21 @@ import { getAgencyToken } from "@/lib/session";
 import type { LegalPage } from "@/lib/booking-types";
 
 const whatsappUrl =
-  "https://wa.me/393296430362?text=Ciao%20Queen%20Tour%2C%20vorrei%20ricevere%20maggiori%20informazioni.";
+  "https://wa.me/3908119348460?text=Ciao%20Queen%20Tour%2C%20vorrei%20ricevere%20maggiori%20informazioni.";
 
 export default async function Footer() {
+  const renderLocale = await getLocale();
   let legal: LegalPage[] = [];
   try { legal = await getLegalPages(await getAgencyToken()); } catch { /* I testi saranno comunque richiesti nel checkout. */ }
-  return (
+  return localize((
     <footer className={styles.footer} id="contatti">
       <div className={styles.content}>
         <div className={styles.brand}>
-          <Link href="/" className={styles.logoLink} aria-label="Queen Tour - Home">
+          <Link href="/" className={styles.logoLink} aria-label="Queen Travel - Home">
             <Image
               className={styles.logo}
-              src="/images/logo-queentour-new.png"
-              alt="Queen Tour"
+              src="/images/queen-travel-horizontal.png"
+              alt="Queen Travel"
               width={2172}
               height={724}
             />
@@ -29,7 +32,7 @@ export default async function Footer() {
             Hotel, voli, transfer ed escursioni.
           </p>
 
-          <div className={styles.socials} aria-label="Social Queen Tour">
+          <div className={styles.socials} aria-label="Social Queen Travel">
             <span aria-label="X" role="img">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m5 4 14 16M19 4 5 20" />
@@ -74,15 +77,16 @@ export default async function Footer() {
         <div className={styles.column}>
           <h2>Link utili</h2>
           <a href={whatsappUrl} target="_blank" rel="noreferrer">Assistenza WhatsApp</a>
+          <a href="tel:+3908119348460">+39 081 1934 8460</a>
           <a href="tel:+393296430362">+39 329 643 0362</a>
           {legal.map((page) => <Link href={`/condizioni/${page.slug}`} key={page.id}>{page.title}</Link>)}
         </div>
       </div>
 
       <div className={styles.bottom}>
-        <p>© {new Date().getFullYear()} Queen Tour. Tutti i diritti riservati.</p>
+        <p>© {new Date().getFullYear()} Queen Travel. Tutti i diritti riservati.</p>
         <span>Via Roma, Aversa (CE)</span>
       </div>
     </footer>
-  );
+  ), renderLocale);
 }

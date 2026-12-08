@@ -11,3 +11,6 @@
 @media(max-width:850px){.layout{display:block}.filters{height:55px;margin-bottom:20px}.hero{height:430px}}
 @media(max-width:700px){.loading{width:calc(100% - 24px)}.cards{grid-template-columns:1fr}.heading{width:75%}}
 @media(prefers-reduced-motion:reduce){.hero::after,.heading::after,.filters::after,.card::after{animation:none}}
+
+.hero{height:320px;margin-top:30px;border-radius:20px}.heading{height:42px;margin-top:45px}.layout{grid-template-columns:250px minmax(0,1fr);gap:24px}.cards{grid-template-columns:minmax(0,1fr);gap:22px}.card{height:380px;border-radius:16px}
+@media(max-width:750px){.hero{height:580px}.layout{display:block}.card{height:650px}}

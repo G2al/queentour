@@ -1,12 +1,16 @@
 "use client";
+import { localize } from "@/lib/localize";
+import { useLocale as useRenderLocale } from "@/app/components/LanguageProvider";
+
 
 import Image from "next/image";
 import { PointerEvent, useEffect, useRef, useState } from "react";
 import type { PackageFilters } from "@/app/data/travelPackages";
-import CustomSelect from "./CustomSelect";
+import TravelSearch from "./TravelSearch";
 import styles from "./Hero.module.css";
 
 export default function Hero({ filterOptions }: { filterOptions: PackageFilters | null }) {
+  const renderLocale = useRenderLocale();
   const heroRef = useRef<HTMLElement>(null);
   const [service, setService] = useState("");
 
@@ -39,7 +43,7 @@ export default function Hero({ filterOptions }: { filterOptions: PackageFilters 
     hero.style.setProperty("--glow-y", `${(y + .5) * 100}%`);
   };
 
-  return (
+  return localize((
     <section className={styles.hero} aria-labelledby="hero-title" ref={heroRef} onPointerMove={moveScene} onPointerLeave={() => {
       heroRef.current?.style.setProperty("--hero-x", "0px");
       heroRef.current?.style.setProperty("--hero-pointer-y", "0px");
@@ -56,21 +60,9 @@ export default function Hero({ filterOptions }: { filterOptions: PackageFilters 
       </svg>
 
       <div className={styles.searchCard}>
-        <div className={styles.heading}><span className={styles.eyebrow}>Queen Tour · Specialisti Egitto</span><h1 id="hero-title">Organizza il tuo Egitto.</h1><p>Scegli i servizi e trova la proposta per te.</p></div>
-        <form action="/pacchetti#catalogo" method="get" className={styles.form}>
-          <fieldset className={styles.services}><legend className={styles.srOnly}>Quale servizio cerchi?</legend>
-            <label className={service === "" ? styles.selected : ""}><input type="radio" name="type" value="" checked={service === ""} onChange={() => setService("")} /><span>Tutte le proposte</span></label>
-            {filterOptions?.types.map((type) => <label key={type.key} className={service === type.key ? styles.selected : ""}><input type="radio" name="type" value={type.key} checked={service === type.key} onChange={() => setService(type.key)} /><span>{type.label}</span></label>)}
-          </fieldset>
-          <div className={styles.fields}>
-            <CustomSelect variant="hero" label="Destinazione" name="destination" options={[{ value: "", label: "Dove vuoi andare?" }, ...(filterOptions?.destinations ?? []).map((item) => ({ value: item.slug, label: item.name }))]} />
-            <label className={styles.field}><span>Data di partenza</span><input type="date" name="date" aria-label="Data di partenza" /></label>
-            <CustomSelect variant="hero" label="Durata" name="days" options={[{ value: "", label: "Qualsiasi durata" }, ...(filterOptions?.days ?? []).map((days) => ({ value: String(days), label: days === 1 ? "1 giorno" : `${days} giorni` }))]} />
-            <CustomSelect variant="hero" label="Trattamento" name="board" options={[{ value: "", label: "Tutte le formule" }, ...(filterOptions?.boards ?? []).map((board) => ({ value: board, label: board }))]} />
-          </div>
-          <div className={styles.formFooter}><span>Soggiorni con o senza volo · Transfer ed escursioni</span><button type="submit">Cerca le proposte<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4 4" /></svg></button></div>
-        </form>
+        <div className={styles.heading}><span className={styles.eyebrow}>Queen Travel · Egitto</span><h1 id="hero-title">Il tuo prossimo viaggio, da qui.</h1></div>
+        <TravelSearch filterOptions={filterOptions} />
       </div>
     </section>
-  );
+  ), renderLocale);
 }

@@ -57,7 +57,7 @@ export default function HeaderClient({ agencyName, clearInvalidSession }: { agen
 
   return localize(<>
     <header className={styles.header}><div className={styles.inner}>
-      <Link className={styles.logoLink} href="/" aria-label="Queen Travel - Home"><Image className={styles.logo} src="/images/queen-travel-horizontal.png" alt="Queen Travel" width={2172} height={724} sizes="(max-width: 1100px) 195px, 270px" priority /></Link>
+      <Link className={styles.logoLink} href="/" aria-label="Queen Travel - Home"><Image className={styles.logo} src="/images/queen-travel-colori.png" alt="Queen Travel" width={1956} height={804} sizes="(max-width: 1100px) 195px, 270px" priority /></Link>
       <nav className={styles.desktopNav} aria-label="Navigazione principale">{mainLinks}</nav>
       <div className={styles.headerActions}>
         <LanguagePicker />

@@ -21,10 +21,10 @@ export default async function Footer() {
           <Link href="/" className={styles.logoLink} aria-label="Queen Travel - Home">
             <Image
               className={styles.logo}
-              src="/images/queen-travel-horizontal.png"
+              src="/images/queen-travel-bianco.png"
               alt="Queen Travel"
-              width={2172}
-              height={724}
+              width={1956}
+              height={804}
             />
           </Link>
           <p>

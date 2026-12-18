@@ -1,387 +1,44 @@
-.header {
-  position: sticky;
-  z-index: 100;
-  top: 0;
-  width: 100%;
-  padding: 9px 0;
-  background: rgb(255 252 246 / 90%);
-  backdrop-filter: blur(16px);
+.header { position:sticky;z-index:100;top:0;width:100%;padding:9px 0;background:rgb(255 250 245 / 92%);backdrop-filter:blur(16px); }
+.inner { display:grid;grid-template-columns:270px minmax(0,1fr) auto;align-items:center;gap:20px;width:min(calc(100% - 32px),1560px);min-height:100px;margin:auto;padding:7px 26px;border:1px solid #ecdfd5;border-radius:20px;background:#fff;box-shadow:0 10px 30px rgb(93 48 22 / 7%); }
+.logoLink { position:relative;display:block;width:270px;height:86px;overflow:hidden; }
+.logo { position:absolute;left:-6%;top:50%;display:block;width:112%;max-width:none;height:auto;transform:translateY(-50%); }
+.desktopNav { display:flex;align-items:center;justify-content:center;gap:clamp(18px,2vw,32px); }
+.navLink { position:relative;padding:12px 0;color:#43352e;font-size:14px;font-weight:650;line-height:1;text-decoration:none;white-space:nowrap;transition:color 180ms; }
+.navLink::after { position:absolute;right:0;bottom:4px;left:0;height:2px;border-radius:2px;background:var(--brand-deep);content:"";transform:scaleX(0);transform-origin:right;transition:transform 180ms; }
+.navLink:hover,.navLink:focus-visible,.navLinkActive { color:var(--brand-deep); }
+.navLink:hover::after,.navLink:focus-visible::after,.navLinkActive::after { transform:scaleX(1);transform-origin:left; }
+.headerActions { display:flex;align-items:center;justify-self:end;gap:11px; }
+.areaLink { padding:10px 2px;color:#684c3e;font-size:11px;font-weight:700;white-space:nowrap;text-decoration:none; }
+.areaLink:hover { color:var(--brand-deep); }
+.agencyMenu { display:flex;align-items:center;gap:7px; }
+.agencyLink { display:flex;max-width:125px;flex-direction:column;gap:3px;color:#49352b;text-align:right;text-decoration:none; }
+.agencyLink span { overflow:hidden;font-size:11px;font-weight:750;text-overflow:ellipsis;white-space:nowrap; }
+.agencyLink small { color:#8b7161;font-size:9px; }
+.agencyMenu button { display:grid;width:30px;height:30px;place-items:center;padding:0;border:1px solid #eedacf;border-radius:50%;color:var(--brand-deep);background:#fff7f0;cursor:pointer; }
+.agencyMenu button:hover { background:#ffe9db; }.agencyMenu button:disabled { opacity:.5; }
+.agencyMenu svg { width:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round; }
+.contactButton,.mobileContact { position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;overflow:hidden;border:0;color:#fff;background:var(--brand-action);box-shadow:0 6px 16px rgb(var(--brand-deep-rgb) / 18%);font:inherit;font-weight:700;text-decoration:none;cursor:pointer;transition:transform 180ms,box-shadow 180ms; }
+.contactButton { min-height:39px;padding:0 18px;border-radius:999px;font-size:12px; }
+.contactButton::before,.mobileContact::before { position:absolute;top:-70%;left:-45%;width:32%;height:240%;background:linear-gradient(90deg,transparent,rgb(255 255 255 / 28%),transparent);content:"";pointer-events:none;transform:rotate(20deg) translateX(-220%);animation:contactShine 5s ease-in-out infinite; }
+.contactButton:hover,.mobileContact:hover { transform:translateY(-1px);box-shadow:0 9px 22px rgb(var(--brand-deep-rgb) / 24%); }
+.contactButton>* ,.mobileContact>* { position:relative;z-index:1; }
+.contactIcon { width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round; }
+.contactButton:focus-visible,.navLink:focus-visible,.logoLink:focus-visible,.mobileLink:focus-visible,.mobileContact:focus-visible,.menuButton:focus-visible,.areaLink:focus-visible { outline:3px solid rgb(var(--brand-deep-rgb) / 30%);outline-offset:4px; }
+.mobileMenu { display:none; }
+@keyframes contactShine { 0%,65% { transform:rotate(20deg) translateX(-220%); } 85%,100% { transform:rotate(20deg) translateX(720%); } }
+@media(min-width:1101px) and (max-width:1280px) { .inner{grid-template-columns:245px minmax(0,1fr) auto;gap:14px;padding-inline:20px}.logoLink{width:245px}.desktopNav{gap:17px}.navLink{font-size:13px}.headerActions{gap:8px}.contactButton{padding-inline:13px}.agencyLink{max-width:95px} }
+@media(max-width:1100px) {
+ .header{padding:7px 0}.inner{display:flex;justify-content:space-between;width:calc(100% - 20px);min-height:88px;padding:4px 12px;border-radius:18px}
+ .logoLink{width:clamp(130px,calc(100vw - 195px),195px);height:76px}.desktopNav,.headerActions{display:none}
+ .mobileMenu{display:flex;align-items:center;gap:8px}.mobileMenu label>svg{display:none}.mobileMenu select{width:35px}
+ .menuButton{display:flex;flex-direction:column;align-items:center;justify-content:center;width:42px;height:42px;gap:5px;padding:0;border:1px solid #f1d6c5;border-radius:50%;background:#fff3ea;cursor:pointer;transition:background 220ms,transform 220ms}
+ .menuButton span{width:18px;height:1.5px;border-radius:2px;background:var(--brand-deep);transition:transform 220ms,opacity 160ms,width 220ms,background 220ms}
+ .menuButtonOpen{background:var(--brand-deep);transform:rotate(90deg)}.menuButtonOpen span{background:#fff}.menuButtonOpen span:first-child{transform:translateY(6.5px) rotate(45deg)}.menuButtonOpen span:nth-child(2){opacity:0;width:0}.menuButtonOpen span:last-child{transform:translateY(-6.5px) rotate(-45deg)}
+ .mobileNav{position:absolute;top:calc(100% - 2px);right:10px;left:10px;display:flex;flex-direction:column;padding:12px;border:1px solid #eddbce;border-radius:20px;background:#fffdfb;box-shadow:0 18px 45px rgb(74 42 23 / 14%);opacity:0;pointer-events:none;visibility:hidden;transform:translateY(-10px) scale(.985);transform-origin:top right;transition:opacity 180ms,transform 220ms,visibility 220ms}
+ .mobileNavOpen{opacity:1;pointer-events:auto;visibility:visible;transform:translateY(0) scale(1)}
+ .mobileLink{padding:14px 12px;border-radius:10px;color:#49372e;font-size:15px;font-weight:600;text-decoration:none}.mobileLink:hover,.mobileLinkActive{color:var(--brand-deep);background:#fff0e5}
+ .mobileContact{width:100%;min-height:46px;margin-top:8px;border-radius:12px;font-size:14px}
+ .mobileArea,.mobileLogout{display:flex;min-height:44px;align-items:center;justify-content:center;margin-top:7px;border:1px solid #eed8c8;border-radius:11px;color:var(--brand-deep-dark);background:#fff5ed;font:inherit;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer}.mobileLogout{width:100%}
+ .mobileAgency{display:flex;flex-direction:column;gap:3px;margin-top:8px;padding:13px 12px;border-radius:11px;color:#49372e;background:#fff3ea;text-decoration:none}.mobileAgency strong{font-size:14px}.mobileAgency span{color:#8e6550;font-size:11px}
 }
-
-.inner {
-  display: grid;
-  grid-template-columns: minmax(190px, 1fr) auto minmax(300px, 1fr);
-  align-items: center;
-  width: min(calc(100% - 32px), 1560px);
-  min-height: 82px;
-  margin: 0 auto;
-  padding: 7px 26px;
-  border: 1px solid rgb(255 255 255 / 70%);
-  border-radius: 20px;
-  background: linear-gradient(110deg, #08aeb7, #009fa8 55%, #09b2bb);
-  box-shadow: 0 10px 30px rgb(0 159 168 / 16%);
-}
-
-.logoLink {
-  position: relative;
-  display: inline-flex;
-  justify-self: start;
-  align-items: center;
-  width: 225px;
-  height: 56px;
-  overflow: hidden;
-}
-
-.logo {
-  display: block;
-  position: absolute;
-  left: -3%;
-  top: 50%;
-  width: 106%;
-  max-width: none;
-  height: auto;
-  transform: translateY(-50%);
-}
-
-.desktopNav {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(20px, 2.2vw, 36px);
-}
-
-.headerActions { display: flex; justify-self: end; align-items: center; gap: 10px; }
-.areaLink { padding: 10px 2px; color: #fff4cf; font-size: 11px; font-weight: 700; text-decoration: none; white-space: nowrap; }
-.areaLink:hover { color: #fff; }
-.agencyMenu { display: flex; align-items: center; gap: 7px; }
-.agencyLink { display: flex; max-width: 145px; flex-direction: column; gap: 2px; color: #fff; text-align: right; text-decoration: none; }
-.agencyLink span { overflow: hidden; font-size: 10px; font-weight: 750; text-overflow: ellipsis; white-space: nowrap; }
-.agencyLink small { color: #e5c47f; font-size: 8px; }
-.agencyMenu button { display: grid; width: 30px; height: 30px; padding: 0; place-items: center; border: 1px solid rgb(255 255 255 / 16%); border-radius: 50%; color: #fff; background: rgb(255 255 255 / 7%); cursor: pointer; }
-.agencyMenu button:hover { color: #e5c47f; background: rgb(255 255 255 / 12%); }
-.agencyMenu button:disabled { opacity: .5; }
-.agencyMenu svg { width: 15px; fill: none; stroke: currentcolor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
-
-.navLink {
-  position: relative;
-  padding: 12px 0;
-  color: rgb(255 255 255 / 82%);
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0.015em;
-  text-decoration: none;
-}
-
-.navLink::after {
-  position: absolute;
-  right: 0;
-  bottom: 5px;
-  left: 0;
-  height: 1.5px;
-  background: #d4a650;
-  content: "";
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 180ms ease;
-}
-
-.navLink:hover::after,
-.navLink:focus-visible::after,
-.navLinkActive::after {
-  transform: scaleX(1);
-  transform-origin: left;
-}
-
-.navLinkActive {
-  color: #fff1b7;
-}
-
-.contactButton,
-.mobileContact {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  overflow: hidden;
-  border: 1px solid rgb(255 255 255 / 18%);
-  color: #18334d;
-  background: linear-gradient(135deg, #ffe39a, #f4bc32);
-  box-shadow: 0 8px 22px rgb(184 121 44 / 30%);
-  cursor: pointer;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: 0.01em;
-  text-decoration: none;
-  animation: contactPulse 2.6s ease-in-out infinite;
-  transition: box-shadow 180ms ease, transform 180ms ease, filter 180ms ease;
-}
-
-.contactButton::before,
-.mobileContact::before {
-  position: absolute;
-  top: -70%;
-  left: -45%;
-  width: 32%;
-  height: 240%;
-  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 42%), transparent);
-  content: "";
-  pointer-events: none;
-  transform: rotate(20deg) translateX(-220%);
-  animation: contactShine 3.8s ease-in-out infinite;
-}
-
-.contactButton > *,
-.mobileContact > * {
-  position: relative;
-  z-index: 1;
-}
-
-.contactButton {
-  justify-self: end;
-  min-height: 38px;
-  padding: 0 18px;
-  border-radius: 999px;
-  font-size: 12px;
-}
-
-.contactButton:hover,
-.mobileContact:hover {
-  filter: saturate(1.12) brightness(1.02);
-  box-shadow: 0 12px 28px rgb(184 121 44 / 42%);
-  transform: translateY(-2px) scale(1.02);
-}
-
-.contactButton:focus-visible,
-.navLink:focus-visible,
-.logoLink:focus-visible,
-.mobileLink:focus-visible,
-.mobileContact:focus-visible,
-.menuButton:focus-visible {
-  outline: 3px solid rgb(212 166 80 / 48%);
-  outline-offset: 4px;
-}
-
-.contactIcon {
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: currentcolor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.8;
-}
-
-@keyframes contactPulse {
-  0%,
-  100% {
-    box-shadow: 0 8px 22px rgb(184 121 44 / 30%);
-  }
-
-  50% {
-    box-shadow: 0 8px 22px rgb(184 121 44 / 38%), 0 0 0 6px rgb(212 166 80 / 12%);
-  }
-}
-
-@keyframes contactShine {
-  0%,
-  58% {
-    transform: rotate(20deg) translateX(-220%);
-  }
-
-  78%,
-  100% {
-    transform: rotate(20deg) translateX(720%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .contactButton,
-  .mobileContact,
-  .contactButton::before,
-  .mobileContact::before {
-    animation: none;
-  }
-}
-
-.mobileMenu {
-  display: none;
-}
-
-@media (min-width: 851px) and (max-width: 1120px) {
-  .inner { grid-template-columns: 210px auto 1fr; padding-inline:20px; }
-  .logoLink { width:190px; height:52px; }
-  .desktopNav { gap:18px; }
-  .navLink { font-size:12px; }
-  .contactButton { padding-inline:12px; }
-  .contactIcon { display:none; }
-  .headerActions { gap:8px; }
-  .agencyLink { max-width:100px; }
-}
-
-@media (max-width: 1100px) {
-  .header {
-    padding: 7px 0;
-  }
-
-  .inner {
-    display: flex;
-    justify-content: space-between;
-    width: calc(100% - 20px);
-    min-height: 72px;
-    padding: 7px 16px;
-    border-radius: 18px;
-  }
-
-  .logoLink {
-    width: 180px;
-    height: 48px;
-  }
-
-  .desktopNav,
-  .headerActions {
-    display: none;
-  }
-
-  .mobileMenu {
-    display: flex;
-    align-items:center;
-    gap:12px;
-  }
-
-  .menuButton {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    gap: 5px;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    color: #ffffff;
-    background: #078d94;
-    box-shadow: 0 8px 22px rgb(184 121 44 / 30%);
-    cursor: pointer;
-    transition: background 220ms ease, box-shadow 220ms ease, transform 220ms ease;
-  }
-
-  .menuButton:hover {
-    box-shadow: 0 10px 26px rgb(184 121 44 / 40%);
-    transform: translateY(-1px);
-  }
-
-  .menuButton span {
-    width: 18px;
-    height: 1.5px;
-    border-radius: 2px;
-    background: #ffffff;
-    transition: transform 220ms ease, opacity 160ms ease, width 220ms ease;
-  }
-
-  .menuButtonOpen {
-    background: #078d94;
-    box-shadow: 0 8px 24px rgb(184 121 44 / 42%);
-    transform: rotate(90deg);
-  }
-
-  .menuButtonOpen:hover {
-    transform: rotate(90deg) translateX(-1px);
-  }
-
-  .menuButtonOpen span:first-child {
-    transform: translateY(6.5px) rotate(45deg);
-  }
-
-  .menuButtonOpen span:nth-child(2) {
-    opacity: 0;
-    width: 0;
-  }
-
-  .menuButtonOpen span:last-child {
-    transform: translateY(-6.5px) rotate(-45deg);
-  }
-
-  .mobileNav {
-    position: absolute;
-    top: calc(100% - 2px);
-    right: 10px;
-    left: 10px;
-    display: flex;
-    flex-direction: column;
-    padding: 12px;
-    border: 1px solid rgb(212 166 80 / 28%);
-    border-radius: 20px;
-    background: linear-gradient(145deg, #009fa8, #07a5ad);
-    box-shadow: 0 18px 45px rgb(17 45 51 / 28%);
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(-10px) scale(0.985);
-    transform-origin: top right;
-    visibility: hidden;
-    transition: opacity 180ms ease, transform 220ms ease, visibility 220ms ease;
-  }
-
-  .mobileNavOpen {
-    opacity: 1;
-    pointer-events: auto;
-    transform: translateY(0) scale(1);
-    visibility: visible;
-  }
-
-  .mobileLink {
-    padding: 14px 12px;
-    border-radius: 10px;
-    color: rgb(255 255 255 / 88%);
-    font-size: 15px;
-    font-weight: 600;
-    text-decoration: none;
-  }
-
-  .mobileLink:hover {
-    background: rgb(255 255 255 / 8%);
-  }
-
-  .mobileLinkActive {
-    color: #fff1b7;
-    background: rgb(212 166 80 / 13%);
-  }
-
-  .mobileContact {
-    width: 100%;
-    min-height: 46px;
-    margin-top: 8px;
-    border-radius: 12px;
-  }
-
-  .mobileArea,.mobileLogout { display:flex; min-height:44px; align-items:center; justify-content:center; margin-top:7px; border:1px solid rgb(212 166 80 / 35%); border-radius:11px; color:#e5c47f; background:rgb(212 166 80 / 9%); font:inherit; font-size:14px; font-weight:700; text-decoration:none; cursor:pointer; }
-  .mobileLogout { width:100%; }
-  .mobileAgency { display:flex; flex-direction:column; gap:3px; margin-top:8px; padding:13px 12px; border-radius:11px; color:#fff; background:rgb(255 255 255 / 7%); text-decoration:none; }
-  .mobileAgency strong { font-size:14px; }
-  .mobileAgency span { color:#e5c47f; font-size:11px; }
-}
-
-@media(min-width:851px) and (max-width:1280px){.logoLink{width:180px}.inner{grid-template-columns:180px auto 1fr;padding-inline:18px}.desktopNav{gap:18px}.headerActions{gap:9px}.headerActions .contactButton{display:none}.agencyLink{max-width:105px}}
-
-@media (max-width: 400px) {
-  .logoLink {
-    width: 175px;
-  }
-}
-
-.inner{min-height:100px;background:#009FA8;grid-template-columns:minmax(155px,1fr) auto minmax(330px,1fr)}
-.logoLink{width:270px;height:86px;overflow:visible}.logo{position:static;width:100%;height:100%;max-width:100%;object-fit:contain;transform:none}
-.navLink{color:#fff;font-weight:750;text-shadow:0 1px 5px rgb(0 70 76 / 18%)}
-.navLink:hover,.navLink:focus-visible,.navLinkActive{color:#fff7df}
-.navLink::after{background:#fff0c9}
-.areaLink,.agencyLink,.agencyLink small{color:#fff}
-.areaLink:hover,.areaLink:focus-visible,.agencyLink:hover{color:#fff0c9}
-.mobileNav{background:#008b93}
-@media(max-width:1100px){.inner{grid-template-columns:145px 1fr}.desktopNav{gap:20px}.headerActions{grid-column:2;grid-row:1}.desktopNav{display:none}}
-@media(max-width:1100px){.inner{display:flex;justify-content:space-between;min-height:88px;padding:4px 15px}.logoLink{width:clamp(130px,calc(100vw - 195px),195px);height:76px}.headerActions{display:none}.mobileMenu{display:flex;align-items:center;gap:12px}.menuButton{width:42px;height:42px}.mobileNav .mobileLink{color:#fff}}
-
-@media(max-width:1100px){.inner{padding-inline:12px}.mobileMenu{gap:8px}.mobileMenu label>svg{display:none}.mobileMenu select{width:35px}}
+@media(prefers-reduced-motion:reduce) { .contactButton::before,.mobileContact::before{animation:none}.navLink,.navLink::after,.contactButton,.mobileContact,.menuButton,.menuButton span,.mobileNav{transition:none} }

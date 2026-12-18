@@ -16,8 +16,8 @@
 .region i { color: var(--brand-gold); font-family: Arial,sans-serif; font-size: 9px; font-style: normal; }
 .region:hover { color: var(--brand-deep); transform: translateY(-2px); }
 .regions:hover .track { animation-play-state: paused; }
-.preview { position: fixed; z-index: 120; top: 0; left: 0; width: 272px; height: 172px; overflow: hidden; border: 4px solid rgb(255 255 255 / 84%); border-radius: 22px; background: var(--brand-deep); box-shadow: 0 24px 65px rgb(15 42 47 / 28%); opacity: 0; pointer-events: none; transform: translate3d(-400px,-400px,0); transition: width 280ms cubic-bezier(.22,1,.36,1),height 280ms cubic-bezier(.22,1,.36,1),opacity 180ms ease; }
-.preview::after { position: absolute; inset: 38% 0 0; background: linear-gradient(transparent,rgb(10 32 36 / 88%)); content: ""; }
+.preview { position: fixed; z-index: 120; top: 0; left: 0; width: 272px; height: 172px; overflow: hidden; border: 4px solid rgb(255 255 255 / 84%); border-radius: 22px; background: var(--brand-deep); box-shadow: 0 24px 65px rgb(40 27 22 / 28%); opacity: 0; pointer-events: none; transform: translate3d(-400px,-400px,0); transition: width 280ms cubic-bezier(.22,1,.36,1),height 280ms cubic-bezier(.22,1,.36,1),opacity 180ms ease; }
+.preview::after { position: absolute; inset: 38% 0 0; background: linear-gradient(transparent,rgb(29 20 17 / 88%)); content: ""; }
 .preview img { object-fit: cover; transform: scale(1.08); animation: previewDrift 5s ease-in-out infinite alternate; }
 .preview > div { position: absolute; z-index: 1; right: 17px; bottom: 14px; left: 17px; display: flex; flex-direction: column; gap: 3px; color: #fff; }
 .preview strong { font-size: 17px; letter-spacing: -.02em; }

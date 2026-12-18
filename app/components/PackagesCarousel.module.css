@@ -29,7 +29,7 @@
 
 .title {
   margin: 0;
-  color: #101316;
+  color: #161210;
   font-size: clamp(27px, 2vw, 34px);
   font-weight: 750;
   line-height: 1.1;
@@ -88,7 +88,7 @@
 
 .previous:hover {
   color: #111111;
-  background: #f4f6f7;
+  background: #f7f5f4;
 }
 
 .next:hover {
@@ -115,7 +115,7 @@
   display: none;
 }
 
-.catalogMessage { display:flex; min-height:220px; align-items:center; justify-content:center; gap:6px; border:1px dashed #dfe5e8; border-radius:20px; color:#7b858a; background:#fafbfb; font-size:14px; }
+.catalogMessage { display:flex; min-height:220px; align-items:center; justify-content:center; gap:6px; border:1px dashed #e8e1df; border-radius:20px; color:#7b858a; background:#fafbfb; font-size:14px; }
 .catalogMessage a { color:var(--brand-bronze-dark); font-weight:750; }
 
 .card {
@@ -143,7 +143,7 @@
   height: clamp(190px, 16vw, 270px);
   overflow: hidden;
   border-radius: 19px;
-  background: #dcf6f7;
+  background: #f7e3dc;
 }
 
 .imageWrap img {
@@ -188,7 +188,7 @@
 .cardText h3 {
   margin: 0;
   overflow: hidden;
-  color: #13171a;
+  color: #1a1513;
   font-size: 16px;
   font-weight: 750;
   line-height: 1.25;
@@ -242,7 +242,7 @@
   padding: 24px;
   place-items: center;
   overflow-y: auto;
-  background: rgb(3 14 22 / 68%);
+  background: rgb(16 11 9 / 68%);
   backdrop-filter: blur(9px);
   animation: backdropIn 180ms ease both;
 }
@@ -271,9 +271,9 @@
   height: 42px;
   padding: 0;
   place-items: center;
-  border: 1px solid #e9ecee;
+  border: 1px solid #eeeae9;
   border-radius: 50%;
-  color: #15191c;
+  color: #1c1715;
   background: rgb(255 255 255 / 92%);
   box-shadow: 0 7px 18px rgb(0 0 0 / 9%);
   cursor: pointer;
@@ -303,7 +303,7 @@
   position: relative;
   min-height: 610px;
   overflow: hidden;
-  background: #dcf6f7;
+  background: #f7e3dc;
 }
 
 .modalImage::after {
@@ -357,7 +357,7 @@
 .modalContent h2 {
   margin: 0;
   padding-right: 36px;
-  color: #101316;
+  color: #161210;
   font-size: clamp(30px, 3vw, 43px);
   font-weight: 780;
   line-height: 1.02;
@@ -400,9 +400,9 @@
   gap: 6px;
   min-height: 74px;
   padding: 14px 16px;
-  border: 1px solid #edf0f2;
+  border: 1px solid #f2eeed;
   border-radius: 14px;
-  background: #f8fafb;
+  background: #fbf9f8;
 }
 
 .packageFacts span,
@@ -415,7 +415,7 @@
 }
 
 .packageFacts strong {
-  color: #171b1e;
+  color: #1e1917;
   font-size: 12px;
   line-height: 1.3;
 }

@@ -16,7 +16,7 @@
   background:
     radial-gradient(circle at 3% 5%, #fff, transparent 45%),
     radial-gradient(circle at 53% 108%, rgb(244 188 50 / 20%), transparent 33%),
-    linear-gradient(135deg, #eefeff, #d8f6fb 52%, #fff0c7);
+    linear-gradient(135deg, #fff3ee, #fbe1d8 52%, #fff0c7);
   animation: heroEnter 720ms cubic-bezier(.22, 1, .36, 1) both;
 }
 
@@ -73,7 +73,7 @@
 .heroCopy h1 {
   max-width: 680px;
   margin: 24px 0 0;
-  color: #0b1217;
+  color: #160f0c;
   font-size: clamp(46px, 5vw, 74px);
   font-weight: 730;
   line-height: 1.04;
@@ -88,7 +88,7 @@
 .heroCopy > p {
   max-width: 550px;
   margin: 30px 0 0;
-  color: rgb(14 41 57 / 70%);
+  color: rgb(45 31 26 / 70%);
   font-size: 16px;
   line-height: 1.72;
 }
@@ -117,7 +117,7 @@
   padding: 0 20px 0 24px;
   color: #fff;
   background: var(--brand-deep);
-  box-shadow: 0 13px 28px rgb(16 54 77 / 20%);
+  box-shadow: 0 13px 28px rgb(60 40 33 / 20%);
 }
 
 .heroActions a:last-child {
@@ -132,7 +132,7 @@
 }
 
 .heroActions a:first-child:hover {
-  box-shadow: 0 18px 35px rgb(16 54 77 / 27%);
+  box-shadow: 0 18px 35px rgb(60 40 33 / 27%);
 }
 
 .heroActions a:last-child:hover {
@@ -167,7 +167,7 @@
   border-radius: 50%;
   color: var(--brand-bronze);
   background: rgb(255 255 255 / 72%);
-  box-shadow: 0 8px 20px rgb(26 100 144 / 10%);
+  box-shadow: 0 8px 20px rgb(144 57 26 / 10%);
 }
 
 .locationIcon svg {
@@ -184,7 +184,7 @@
 }
 
 .locationLine strong {
-  color: #1a252c;
+  color: #2c1f1a;
   font-size: 13px;
 }
 
@@ -299,7 +299,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #426375;
+  color: #755042;
   font-size: 10px;
   font-weight: 740;
   letter-spacing: .08em;
@@ -344,7 +344,7 @@
 
 .manifestoStatement h2 {
   margin: 0;
-  color: #10161a;
+  color: #1a1310;
   font-size: clamp(43px, 4.5vw, 68px);
   font-weight: 780;
   line-height: .99;
@@ -378,7 +378,7 @@
   align-items: center;
   gap: 18px;
   margin-top: 26px;
-  color: #10171b;
+  color: #1b1310;
   font-size: 12px;
   font-weight: 760;
   text-decoration: none;
@@ -389,7 +389,7 @@
   margin: 0 auto;
   padding: clamp(60px, 7vw, 110px);
   border-radius: 34px;
-  background: #edfeff;
+  background: #fff2ed;
 }
 
 .sectionHeading {
@@ -403,7 +403,7 @@
 .experienceCopy h2,
 .destinationHeading h2 {
   margin: 16px 0 0;
-  color: #10161a;
+  color: #1a1310;
   font-size: clamp(40px, 4.2vw, 64px);
   font-weight: 790;
   line-height: .98;
@@ -432,7 +432,7 @@
   flex-direction: column;
   padding: 27px;
   overflow: hidden;
-  border: 1px solid #e5ebef;
+  border: 1px solid #efe8e5;
   border-radius: 23px;
   background: #fff;
   transition: color 300ms ease, background-color 300ms ease, box-shadow 300ms ease, transform 300ms ease;
@@ -449,7 +449,7 @@
   color: #fff;
   border-color: var(--brand-deep);
   background: var(--brand-deep);
-  box-shadow: 0 22px 48px rgb(16 43 59 / 18%);
+  box-shadow: 0 22px 48px rgb(48 33 27 / 18%);
   transform: translateY(-8px);
 }
 
@@ -492,7 +492,7 @@
 .methodCard h3 {
   max-width: 220px;
   margin: auto 0 0;
-  color: #151c21;
+  color: #211815;
   font-size: 22px;
   line-height: 1.08;
   letter-spacing: -.035em;
@@ -550,7 +550,7 @@
   height: 42%;
   border: 8px solid #fff;
   border-radius: 30px;
-  box-shadow: 0 24px 55px rgb(20 65 92 / 18%);
+  box-shadow: 0 24px 55px rgb(72 49 40 / 18%);
 }
 
 .experienceVisual img {
@@ -566,9 +566,9 @@
   margin: 0;
   padding: 26px 29px;
   border-radius: 0 20px 20px 0;
-  color: #10171b;
+  color: #1b1310;
   background: rgb(255 255 255 / 94%);
-  box-shadow: 0 17px 42px rgb(22 68 95 / 14%);
+  box-shadow: 0 17px 42px rgb(75 51 42 / 14%);
   font-size: 20px;
   font-weight: 730;
   line-height: 1.25;
@@ -597,7 +597,7 @@
   grid-template-columns: 48px minmax(0, 1fr);
   gap: 16px;
   padding: 21px 0;
-  border-top: 1px solid #e7ecef;
+  border-top: 1px solid #efe9e7;
 }
 
 .experienceCopy li > span {
@@ -607,7 +607,7 @@
 }
 
 .experienceCopy li strong {
-  color: #161d21;
+  color: #211916;
   font-size: 16px;
 }
 
@@ -631,8 +631,8 @@
   border-radius: 34px;
   color: #fff;
   background:
-    radial-gradient(circle at 82% 10%, rgb(32 188 184 / 50%), transparent 45%),
-    linear-gradient(135deg, #009fa8, #08aeb7 65%, #07a0a8);
+    radial-gradient(circle at 82% 10%, rgb(188 74 32 / 50%), transparent 45%),
+    linear-gradient(135deg, #bb2b00, #b73708 65%, #a83207);
 }
 
 .valuesIntro {
@@ -781,7 +781,7 @@
 .destinationRail figure::after {
   position: absolute;
   inset: 45% 0 0;
-  background: linear-gradient(transparent, rgb(3 17 26 / 68%));
+  background: linear-gradient(transparent, rgb(19 13 10 / 68%));
   content: "";
 }
 
@@ -845,7 +845,7 @@
 
 .finalCtaContent h2 {
   margin: 20px 0 0;
-  color: #0b1217;
+  color: #160f0c;
   font-size: clamp(45px, 5vw, 76px);
   font-weight: 790;
   line-height: .95;
@@ -880,7 +880,7 @@
 
 .finalCtaContent a:last-child {
   padding: 0 23px;
-  color: #10171b;
+  color: #1b1310;
   background: rgb(255 255 255 / 72%);
 }
 

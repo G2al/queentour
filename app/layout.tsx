@@ -22,11 +22,11 @@ export const metadata: Metadata = {
     "Queen Travel, specialista Egitto: soggiorni, volo + hotel, trasferimenti ed escursioni a Hurghada e sul Mar Rosso.",
   icons: {
     icon: {
-      url: "/images/queen-travel.png",
+      url: "/images/queen-travel-colori.png",
       type: "image/png",
     },
-    shortcut: "/images/queen-travel.png",
-    apple: "/images/queen-travel.png",
+    shortcut: "/images/queen-travel-colori.png",
+    apple: "/images/queen-travel-colori.png",
   },
 };
 

@@ -23,7 +23,7 @@
 
 .headingRow h2 {
   margin: 10px 0 0;
-  color: #101419;
+  color: #191210;
   font-size: clamp(34px, 3.5vw, 52px);
   font-weight: 790;
   line-height: 1;
@@ -54,10 +54,10 @@
   flex-direction: column;
   gap: 18px;
   padding: 25px;
-  border: 1px solid #e7edf0;
+  border: 1px solid #f0e9e7;
   border-radius: 23px;
-  background: linear-gradient(180deg, #ffffff, #fbfcfd);
-  box-shadow: 0 18px 50px rgb(25 65 90 / 9%);
+  background: linear-gradient(180deg, #ffffff, #fdfcfb);
+  box-shadow: 0 18px 50px rgb(74 50 41 / 9%);
   animation: filtersIn 480ms cubic-bezier(.2,.75,.25,1) both;
 }
 
@@ -79,7 +79,7 @@
 
 .filterHeading h3 {
   margin: 7px 0 0;
-  color: #151b20;
+  color: #201815;
   font-size: 22px;
   line-height: 1.1;
   letter-spacing: -.035em;
@@ -118,10 +118,10 @@
 .inputWrap {
   width: 100%;
   height: 52px;
-  border: 1px solid #e3e9ed;
+  border: 1px solid #ede6e3;
   border-radius: 13px;
-  color: #182027;
-  background: #f8fafb;
+  color: #271c18;
+  background: #fbf9f8;
   font: inherit;
   font-size: 13px;
 }
@@ -137,7 +137,7 @@
 }
 
 .field select:hover { border-color:#cdae7c; box-shadow:0 4px 14px rgb(143 91 32 / 7%); }
-.field select option { color:#283341; background:#fffdf8; }
+.field select option { color:#412f28; background:#fffdf8; }
 
 .inputWrap {
   display: flex;
@@ -161,7 +161,7 @@
   padding: 0;
   border: 0;
   outline: 0;
-  color: #182027;
+  color: #271c18;
   background: transparent;
   font: inherit;
   font-size: 13px;
@@ -182,7 +182,7 @@
   gap: 9px;
   margin-top: 3px;
   padding: 0 15px;
-  border: 1px solid #e1e7ea;
+  border: 1px solid #eae3e1;
   border-radius: 13px;
   color: #596269;
   background: #fff;
@@ -198,7 +198,7 @@
 .resetButton:disabled { cursor: not-allowed; opacity: .42; }
 
 .resultsColumn { position: relative; min-width: 0; transition: opacity 180ms ease; }
-.dateInput { width:100%; min-width:0; height:52px; padding:0 13px; border:1px solid #e3e9ed; border-radius:13px; color:#182027; background:#f8fafb; font:inherit; font-size:16px; color-scheme:light; }
+.dateInput { width:100%; min-width:0; height:52px; padding:0 13px; border:1px solid #ede6e3; border-radius:13px; color:#271c18; background:#fbf9f8; font:inherit; font-size:16px; color-scheme:light; }
 .dateInput:focus { outline:2px solid var(--brand-bronze); outline-offset:2px; }
 .resultsLoading { opacity: .56; pointer-events: none; }
 
@@ -221,7 +221,7 @@
 }
 
 .resultsBar p strong {
-  color: #12171b;
+  color: #1b1412;
   font-size: 17px;
 }
 
@@ -236,10 +236,10 @@
 .resultsBar select {
   height: 38px;
   padding: 0 31px 0 12px;
-  border: 1px solid #e4e9ec;
+  border: 1px solid #ece6e4;
   border-radius: 10px;
   outline: none;
-  color: #2e363b;
+  color: #3b312e;
   background: #fff;
   font: inherit;
   font-size: 12px;
@@ -259,10 +259,10 @@
 .card {
   min-width: 0;
   overflow: hidden;
-  border: 1px solid #eaf0f3;
+  border: 1px solid #f3ecea;
   border-radius: 23px;
   background: #fff;
-  box-shadow: 0 15px 40px rgb(23 65 91 / 7%);
+  box-shadow: 0 15px 40px rgb(73 50 41 / 7%);
   animation: cardIn 450ms cubic-bezier(.2,.75,.25,1) both;
   transition: box-shadow 250ms ease, transform 250ms ease;
 }
@@ -274,7 +274,7 @@
 .card:nth-child(6) { animation-delay: 275ms; }
 
 .card:hover {
-  box-shadow: 0 24px 55px rgb(23 65 91 / 13%);
+  box-shadow: 0 24px 55px rgb(73 50 41 / 13%);
   transform: translateY(-5px);
 }
 
@@ -283,7 +283,7 @@
   display: block;
   height: 285px;
   overflow: hidden;
-  background: #dcf3f4;
+  background: #f4e2dc;
 }
 
 .imageWrap img {
@@ -358,7 +358,7 @@
 }
 
 .cardHeading h3 a {
-  color: #11161a;
+  color: #1a1311;
   text-decoration: none;
 }
 
@@ -383,8 +383,8 @@
   gap: 10px;
   margin-top: 19px;
   padding: 16px 0;
-  border-top: 1px solid #edf1f3;
-  border-bottom: 1px solid #edf1f3;
+  border-top: 1px solid #f3efed;
+  border-bottom: 1px solid #f3efed;
 }
 
 .facts span {
@@ -433,7 +433,7 @@
 }
 
 .price strong {
-  color: #11161a;
+  color: #1a1311;
   font-size: 24px;
   letter-spacing: -.03em;
 }
@@ -474,7 +474,7 @@
   padding: 50px 20px;
   place-items: center;
   align-content: center;
-  border: 1px dashed #dbe3e8;
+  border: 1px dashed #e8dedb;
   border-radius: 23px;
   text-align: center;
 }

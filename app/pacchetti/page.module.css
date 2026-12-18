@@ -11,7 +11,7 @@
   border-radius: 34px;
   background:
     radial-gradient(circle at 7% 6%, #fff, transparent 48%),
-    linear-gradient(135deg, #eafeff 0%, #c8f3fa 55%, #fff0c4 100%);
+    linear-gradient(135deg, #fff0ea 0%, #fad5c8 55%, #fff0c4 100%);
 }
 
 .hero::before {
@@ -50,7 +50,7 @@
 .heroCopy h1 {
   max-width: 680px;
   margin: 24px 0 0;
-  color: #0b1217;
+  color: #160f0c;
   font-size: clamp(46px, 5vw, 74px);
   font-weight: 730;
   line-height: 1.04;
@@ -66,7 +66,7 @@
 .heroCopy > p {
   max-width: 550px;
   margin: 30px 0 0;
-  color: rgb(14 41 57 / 70%);
+  color: rgb(45 31 26 / 70%);
   font-size: 16px;
   line-height: 1.72;
 }
@@ -86,16 +86,16 @@
   border-radius: 999px;
   color: #fff;
   background: var(--brand-deep);
-  box-shadow: 0 12px 26px rgb(9 43 64 / 19%);
+  box-shadow: 0 12px 26px rgb(47 32 26 / 19%);
   font-size: 13px;
   font-weight: 760;
   text-decoration: none;
   transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
-.heroActions a:hover { transform: translateY(-2px); box-shadow: 0 16px 32px rgb(9 43 64 / 26%); }
-.heroActions span { color: rgb(12 38 55 / 62%); font-size: 12px; }
-.heroActions strong { margin-right: 4px; color: #0b1217; font-size: 17px; }
+.heroActions a:hover { transform: translateY(-2px); box-shadow: 0 16px 32px rgb(47 32 26 / 26%); }
+.heroActions span { color: rgb(43 29 24 / 62%); font-size: 12px; }
+.heroActions strong { margin-right: 4px; color: #160f0c; font-size: 17px; }
 
 .heroVisual {
   position: relative;
@@ -111,7 +111,7 @@
   overflow: hidden;
   border: 7px solid rgb(255 255 255 / 38%);
   border-radius: 30px 30px 105px 30px;
-  box-shadow: 0 30px 60px rgb(27 96 139 / 22%);
+  box-shadow: 0 30px 60px rgb(139 57 27 / 22%);
 }
 
 .mainImage img,
@@ -127,7 +127,7 @@
   overflow: hidden;
   border: 7px solid rgb(255 255 255 / 86%);
   border-radius: 50%;
-  box-shadow: 0 20px 45px rgb(20 78 113 / 24%);
+  box-shadow: 0 20px 45px rgb(85 58 48 / 24%);
 }
 
 .heroNote {
@@ -142,12 +142,12 @@
   padding: 17px 20px;
   border-radius: 16px;
   background: rgb(255 255 255 / 92%);
-  box-shadow: 0 18px 35px rgb(20 78 113 / 15%);
+  box-shadow: 0 18px 35px rgb(85 58 48 / 15%);
   backdrop-filter: blur(10px);
 }
 
 .heroNote span { color: var(--brand-bronze); font-size: 9px; font-weight: 750; text-transform: uppercase; letter-spacing: .07em; }
-.heroNote strong { color: #1b2328; font-size: 12px; }
+.heroNote strong { color: #281e1b; font-size: 12px; }
 
 .customTrip {
   display: flex;
@@ -159,14 +159,14 @@
   padding: 62px clamp(35px, 6vw, 90px);
   border-radius: 30px;
   color: #fff;
-  background: linear-gradient(120deg, #08aeb7, #009fa8 60%, #07a6ae);
+  background: linear-gradient(120deg, #b73708, #bb2b00 60%, #ae3407);
 }
 
 .customTrip > div { max-width: 760px; }
 .customTrip span { font-size: 10px; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; }
 .customTrip h2 { margin: 12px 0 0; font-size: clamp(32px, 3.3vw, 50px); line-height: 1; letter-spacing: -.045em; }
 .customTrip p { margin: 17px 0 0; color: rgb(255 255 255 / 72%); font-size: 14px; line-height: 1.65; }
-.customTrip > a { display: flex; flex: 0 0 auto; align-items: center; gap: 18px; min-height: 50px; padding: 0 20px; border-radius: 999px; color: #12191e; background: #fff; font-size: 12px; font-weight: 750; text-decoration: none; }
+.customTrip > a { display: flex; flex: 0 0 auto; align-items: center; gap: 18px; min-height: 50px; padding: 0 20px; border-radius: 999px; color: #1e1512; background: #fff; font-size: 12px; font-weight: 750; text-decoration: none; }
 .customTrip svg { width: 17px; fill: none; stroke: currentcolor; stroke-linecap: round; stroke-width: 1.8; }
 
 @media (max-width: 1150px) {
@@ -206,6 +206,6 @@
   .heroCopy h1 { font-size: 40px; }
   .heroNote { max-width: 190px; padding: 14px 15px; }
 }
-.searchIntro{width:min(calc(100% - 32px),1400px);margin:35px auto 45px;padding:26px 30px;border:1px solid #dfeae7;border-radius:20px;background:linear-gradient(120deg,#f0faf8,#fff9ec)}
-.searchIntro h1{margin:8px 0;font-size:clamp(26px,3vw,36px);color:#224c50;letter-spacing:-.03em}.searchIntro p{margin:0 0 22px;color:#779193;font-size:14px}
+.searchIntro{width:min(calc(100% - 32px),1400px);margin:35px auto 45px;padding:26px 30px;border:1px solid #dfeae7;border-radius:20px;background:linear-gradient(120deg,#faf3f0,#fff9ec)}
+.searchIntro h1{margin:8px 0;font-size:clamp(26px,3vw,36px);color:#493229;letter-spacing:-.03em}.searchIntro p{margin:0 0 22px;color:#779193;font-size:14px}
 @media(max-width:750px){.searchIntro{width:calc(100% - 24px);padding:22px 14px;margin-top:18px}}

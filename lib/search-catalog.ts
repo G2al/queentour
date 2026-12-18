@@ -33,6 +33,6 @@ export async function searchCatalog(params: SearchQuery, token?: string | null) 
     const chunk = await Promise.all(result.data.slice(offset, offset + 6).map(item => getPackage(item.slug, token)));
     details.push(...chunk);
   }
-  const data = details.filter(product => matchesDates(product, check_in, check_out) && (!stars || product.hotel?.stars === Number(stars)) && (!rooms || product.category !== "stay" || fitsSearchRooms((product.hotel?.roomTypes || []).map(room => room.maxOccupancy), rooms)));
+  const data = details.filter(product => matchesDates(product, check_in, check_out) && (!stars || product.hotel?.stars === Number(stars)) && (!rooms || product.category !== "stay" || product.pricing === "rate_sheet" || fitsSearchRooms((product.hotel?.roomTypes || []).map(room => room.maxOccupancy), rooms)));
   return { ...result, data, meta: { ...result.meta, total: data.length, last_page: 1, current_page: 1, per_page: 100 } };
 }

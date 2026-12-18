@@ -7,6 +7,10 @@ import TravelSearch from "@/app/components/TravelSearch";
 import { searchCatalog } from "@/lib/search-catalog";
 import { getAgencyToken } from "@/lib/session";
 import styles from "./page.module.css";
+import StayResults from "@/app/components/StayResults";
+import { searchStayHotels } from "@/lib/stay-search";
+import { parseSearchRooms } from "@/lib/search-guests";
+import { canSearchStays } from "@/lib/stays";
 
 export const metadata: Metadata = {
   title: "Hurghada: hotel, transfer ed escursioni | Queen Travel",
@@ -22,18 +26,26 @@ export default async function PackagesPage({ searchParams }: PageProps<"/pacchet
     maxPrice: read("max_price"), days: read("days"), departure: read("departure"),
     board: read("board"), date: read("date"), airport: read("airport"), check_in: read("check_in"), check_out: read("check_out"), stars: read("stars"), rooms: read("rooms"),
   };
-  const [packages, filters] = await Promise.all([
+  const token = await getAgencyToken();
+  // Solo Land: con date e ospiti completi la ricerca hotel usa /stays/search (prezzi per le date). Le escursioni e i transfer non sono hotel.
+  const stayRooms = (() => { try { return parseSearchRooms(selectedFilters.rooms) ?? undefined; } catch { return undefined; } })();
+  const stayQuery = { destination: selectedFilters.destination || undefined, check_in: selectedFilters.check_in, check_out: selectedFilters.check_out, rooms: stayRooms };
+  const searchStaysNow = canSearchStays(stayQuery) && (!selectedFilters.type || selectedFilters.type === "hotel_only");
+  const [packages, filters, stays] = await Promise.all([
     searchCatalog({
       per_page: 100, sort: "recommended", search: selectedFilters.search,
       destination: selectedFilters.destination, type: selectedFilters.type, airport: selectedFilters.airport,
       days: selectedFilters.days, departure: selectedFilters.departure,
       board: selectedFilters.board, date: selectedFilters.date, max_price: selectedFilters.maxPrice, check_in: selectedFilters.check_in, check_out: selectedFilters.check_out, stars: selectedFilters.stars, rooms: selectedFilters.rooms,
-    }, await getAgencyToken()),
+    }, token),
     getServerPackageFilters(),
+    searchStaysNow ? searchStayHotels({ ...(stayQuery as Parameters<typeof searchStayHotels>[0]), stars: selectedFilters.stars, search: selectedFilters.search }, token) : null,
   ]);
   return localize((
     <main>
       <section className={styles.searchIntro}><div><span className={styles.eyebrow}>Queen Travel · Egitto</span><h1>Il viaggio che stavi cercando.</h1><p>Modifica la ricerca e scopri le proposte disponibili.</p></div><TravelSearch filterOptions={filters} initial={selectedFilters} compact /></section>
+
+      {stays && canSearchStays(stayQuery) && <StayResults outcome={stays} query={stayQuery} />}
 
       <PackageCatalog key={JSON.stringify(selectedFilters)} initialData={packages} filterOptions={filters} selectedFilters={selectedFilters} />
 

@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import type { CartQuote, CartRequest } from "@/lib/booking-types";
 import { RequestError, travelRequest } from "@/lib/client-api";
 import { useCart } from "./CartProvider";
+import { retryAfterSeconds } from "@/lib/stays";
 
 export function useCartQuote(payload: CartRequest | null) {
   const { agency, sessionVersion } = useCart();
@@ -21,5 +22,12 @@ export function useCartQuote(payload: CartRequest | null) {
     }, 350);
     return () => { controller.abort(); window.clearTimeout(timer); };
   }, [key, serialized, displayKey, attempt]);
+  // 429: rispetta Retry-After e ricalcola da solo (§8.1).
+  const throttled = state.key === key && state.error?.status === 429 ? retryAfterSeconds(state.error.retryAfter) : null;
+  useEffect(() => {
+    if (throttled == null) return;
+    const timer = window.setTimeout(() => { setState((previous) => ({ ...previous, key: "", error: undefined })); setAttempt((value) => value + 1); }, throttled * 1000);
+    return () => window.clearTimeout(timer);
+  }, [throttled, key]);
   return { quote: state.key === key && !state.error ? state.quote : undefined, previousQuote: state.displayKey === displayKey ? state.quote : undefined, error: state.key === key ? state.error : undefined, loading: !!serialized && state.key !== key, retry: () => { setState((previous) => ({ ...previous, key: "", error: undefined })); setAttempt((value) => value + 1); } };
 }

@@ -6,7 +6,7 @@ import { clearAgencyToken, getAgencyToken } from "@/lib/session";
 async function handle(request: NextRequest, context: { params: Promise<{ path: string[] }> }) {
   const { path } = await context.params;
   const route = path.join("/");
-  const read = /^(settings|insurances|legal-pages(?:\/[a-zA-Z0-9_-]+)?|packages\/[a-zA-Z0-9_-]+|bookings(?:\/[a-zA-Z0-9_-]+)?)$/;
+  const read = /^(stays\/(?:search|rules)|settings|insurances|legal-pages(?:\/[a-zA-Z0-9_-]+)?|packages\/[a-zA-Z0-9_-]+|bookings(?:\/[a-zA-Z0-9_-]+)?)$/;
   const write = /^(cart\/quote|bookings(?:\/[a-zA-Z0-9_-]+\/(option|confirm|cancel))?)$/;
   if (!(request.method === "GET" ? read : write).test(route)) return NextResponse.json({ message: "Risorsa non disponibile." }, { status: 404 });
   const origin = request.headers.get("origin");

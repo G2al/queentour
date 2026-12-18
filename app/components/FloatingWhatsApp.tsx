@@ -18,7 +18,7 @@ export default function FloatingWhatsApp() {
       aria-label="Scrivi a Queen Travel su WhatsApp"
     >
       <span>Scrivici su WhatsApp</span>
-      <Image src="/images/whatsapp.webp" alt="" width={1024} height={1024} />
+      <Image src="/images/whatsapp.webp" alt="" width={1024} height={1024} sizes="42px" />
     </a>
   ), renderLocale);
 }

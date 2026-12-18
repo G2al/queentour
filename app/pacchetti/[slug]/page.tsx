@@ -10,9 +10,10 @@ import { getServerPackage } from "@/lib/server-api";
 import ItinerarySteps from "./ItinerarySteps";
 import styles from "./page.module.css";
 import OfferFeatures from "@/app/components/booking/OfferFeatures";
-import { isStayOffer, offerDuration } from "@/lib/offers";
+import { isStayOffer, offerDuration, packageCover } from "@/lib/offers";
 import PackagePrice from "@/app/components/booking/PackagePrice";
 import BookingConfigurator from "@/app/components/booking/BookingConfigurator";
+import StayConfigurator from "@/app/components/booking/StayConfigurator";
 import { money, italianDate } from "@/lib/format";
 
 const formatPrice = money;
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: PageProps<"/pacchetti/[slug]"
   const { slug } = await params;
   try {
     const item = await loadPackage(slug);
-    return { title: `${item.title} | Queen Travel`, description: item.description };
+    return { title: `${item.title} | Queen Travel`, description: item.description || undefined };
   } catch { return {}; }
 }
 
@@ -47,18 +48,49 @@ export default async function PackageDetailPage({ params, searchParams }: PagePr
   const read = (key: string) => typeof query[key] === "string" ? query[key] as string : "";
   const { slug } = await params;
   const travelPackage = await loadPackage(slug);
-  const descriptionParagraphs = travelPackage.longDescription.split(/\n\s*\n/).filter(Boolean);
+  const descriptionParagraphs = (travelPackage.longDescription || travelPackage.description || "").split(/\n\s*\n/).map((paragraph) => paragraph.trim()).filter(Boolean);
+  const cover = packageCover(travelPackage);
+  const hotel = travelPackage.hotel;
+  const hotelDetails = !!hotel && (!!hotel.address || !!hotel.description || hotel.amenities.length > 0 || hotel.stars != null);
+
+  const rateSheet = travelPackage.pricing === "rate_sheet";
+  const policy = (travelPackage.cancellationPolicy || travelPackage.notes) && <section className={styles.block}><span className={styles.sectionEyebrow}>Informazioni utili</span><h2>Prima di partire</h2><div className={styles.policy}>{travelPackage.cancellationPolicy && <div><h3>{rateSheet ? "Politica di cancellazione dell’hotel" : "Politica di cancellazione"}</h3>{rateSheet && <p>Testo originale del listino. Le penali calcolate per le tue date compaiono nel riepilogo.</p>}{travelPackage.cancellationPolicy.split("\n").filter((line) => line.trim()).map((line, index) => <p key={index}>{line}</p>)}</div>}{travelPackage.notes && <div><h3>Note</h3><p>{travelPackage.notes}</p></div>}</div></section>;
+  const hotelBlock = hotel && hotelDetails && <section className={styles.block}><span className={styles.sectionEyebrow}>Il tuo hotel</span><h2>{hotel.name}</h2>{hotel.stars != null && hotel.stars > 0 && <p className={styles.hotelStars} aria-label={`${hotel.stars} stelle`}>{"★".repeat(Math.min(5, hotel.stars))}</p>}{hotel.address && <p className={styles.priceListIntro}>{hotel.address}</p>}{hotel.description && <p className={styles.priceListIntro}>{hotel.description}</p>}{hotel.amenities.length > 0 && <div className={styles.highlights}>{hotel.amenities.map((amenity) => <div key={amenity}><strong>{amenity}</strong></div>)}</div>}</section>;
+  const gallery = travelPackage.gallery && travelPackage.gallery.length > 0 && <section className={styles.block}><span className={styles.sectionEyebrow}>La proposta in immagini</span><div className={styles.gallery}>{travelPackage.gallery.map((src, index) => <a href={src} key={`${src}-${index}`} target="_blank" rel="noreferrer"><Image src={src} alt={`${travelPackage.title} · foto ${index + 1}`} width={500} height={340} sizes="(max-width: 700px) 50vw, 300px" /></a>)}</div></section>;
+
+  if (rateSheet) return localize(<main className={styles.pageEnter}>
+    <section className={`${styles.hero} ${styles.heroCompact}`}>
+      <div className={styles.imageWrap}>{cover ? <Image src={cover} alt={hotel?.name || travelPackage.title} fill priority sizes="(max-width: 760px) 92vw, 50vw" /> : <span className={styles.imagePlaceholder} aria-hidden="true">{(hotel?.name || travelPackage.title).slice(0, 1)}</span>}{travelPackage.badge && <span className={styles.imageBadge}>{travelPackage.badge}</span>}</div>
+      <div className={styles.heroContent}>
+        <nav className={styles.breadcrumb} aria-label="Percorso"><Link href="/">Home</Link><span>/</span><Link href="/pacchetti">Egitto</Link><span>/</span><span>{travelPackage.destination}</span></nav>
+        <span className={styles.eyebrow}>Solo hotel · {travelPackage.destination}</span>
+        <h1>{hotel?.name || travelPackage.title}</h1>
+        {hotel?.stars != null && hotel.stars > 0 && <p className={styles.hotelStars} aria-label={`${hotel.stars} stelle`}>{"★".repeat(Math.min(5, hotel.stars))}</p>}
+        <p className={styles.location}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6-5.1 6-11a6 6 0 1 0-12 0c0 5.9 6 11 6 11Z" /><circle cx="12" cy="10" r="2" /></svg>{hotel?.address || travelPackage.location}</p>
+        {descriptionParagraphs.length > 0 && <div className={styles.description}>{descriptionParagraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>}
+        <div className={styles.quickFacts}>
+          {travelPackage.board && <div><span>Trattamento</span><strong>{travelPackage.board}</strong></div>}
+          <div><span>Soggiorno</span><strong>Scegli tu le date</strong></div>
+        </div>
+        <div className={styles.packagePrice}><PackagePrice product={travelPackage} /></div>
+        <a href="#prenota" className={styles.heroCta}>Scegli date e camere<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg></a>
+      </div>
+    </section>
+    <section className={styles.stayBooking} id="prenota" aria-label="Prenota il soggiorno"><StayConfigurator product={travelPackage} initial={{ check_in: read("check_in"), check_out: read("check_out"), rooms: read("rooms") }} /></section>
+    {(gallery || hotelBlock || policy) && <div className={styles.stayInfo}>{gallery}{hotelBlock}{policy}</div>}
+    <section className={styles.morePackages}><div><span>Continua a esplorare</span><h2>Altre esperienze in Egitto</h2></div><Link href="/pacchetti">Torna a tutte le proposte <span>→</span></Link></section>
+  </main>, renderLocale);
 
   return localize(<main className={styles.pageEnter}>
     <section className={styles.hero}>
-      <div className={styles.imageWrap}><Image src={travelPackage.image} alt={travelPackage.title} fill priority sizes="(max-width: 760px) 92vw, 55vw" />{travelPackage.badge && <span className={styles.imageBadge}>{travelPackage.badge}</span>}</div>
+      <div className={styles.imageWrap}>{cover ? <Image src={cover} alt={travelPackage.title} fill priority sizes="(max-width: 760px) 92vw, 55vw" /> : <span className={styles.imagePlaceholder} aria-hidden="true">{(travelPackage.hotel?.name || travelPackage.title).slice(0, 1)}</span>}{travelPackage.badge && <span className={styles.imageBadge}>{travelPackage.badge}</span>}</div>
       <div className={styles.heroContent}>
         <nav className={styles.breadcrumb} aria-label="Percorso"><Link href="/">Home</Link><span>/</span><Link href="/pacchetti">Egitto</Link><span>/</span><span>{travelPackage.destination}</span></nav>
         <span className={styles.eyebrow}>{travelPackage.type} · {travelPackage.country}</span>
         <h1>{travelPackage.title}</h1>
         <OfferFeatures product={travelPackage} />
         <p className={styles.location}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6-5.1 6-11a6 6 0 1 0-12 0c0 5.9 6 11 6 11Z" /><circle cx="12" cy="10" r="2" /></svg>{travelPackage.location}</p>
-        <div className={styles.description}>{descriptionParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
+        {descriptionParagraphs.length > 0 && <div className={styles.description}>{descriptionParagraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>}
         <div className={styles.quickFacts}>
           <div><span>Durata</span><strong>{offerDuration(travelPackage)}</strong></div>
           {travelPackage.period && <div><span>Periodo</span><strong>{travelPackage.period}</strong></div>}
@@ -71,16 +103,16 @@ export default async function PackageDetailPage({ params, searchParams }: PagePr
 
     <div className={styles.pageGrid}>
       <div className={styles.mainContent}>
-        {travelPackage.gallery && travelPackage.gallery.length > 0 && <section className={styles.block}><span className={styles.sectionEyebrow}>La proposta in immagini</span><div className={styles.gallery}>{travelPackage.gallery.map((src, index) => <a href={src} key={`${src}-${index}`} target="_blank" rel="noreferrer"><Image src={src} alt={`${travelPackage.title} · foto ${index + 1}`} width={500} height={340} /></a>)}</div></section>}
-        {travelPackage.hotel && <section className={styles.block}><span className={styles.sectionEyebrow}>Il tuo hotel</span><h2>{travelPackage.hotel.name}</h2><p className={styles.priceListIntro}>{travelPackage.hotel.address}</p><p className={styles.priceListIntro}>{travelPackage.hotel.description}</p><div className={styles.highlights}>{travelPackage.hotel.amenities.map((amenity) => <div key={amenity}><strong>{amenity}</strong></div>)}</div></section>}
+        {gallery}
+        {hotelBlock}
         {travelPackage.highlights.length > 0 && <section className={styles.block}><span className={styles.sectionEyebrow}>I punti forti</span><h2>Il meglio dell’esperienza</h2><div className={styles.highlights}>{travelPackage.highlights.map((highlight, index) => <div key={highlight}><span>{String(index + 1).padStart(2, "0")}</span><strong>{highlight}</strong></div>)}</div></section>}
         {travelPackage.itinerary.length > 0 && <section className={styles.block}><span className={styles.sectionEyebrow}>Programma indicativo</span><h2>L’esperienza, passo dopo passo</h2><ItinerarySteps items={travelPackage.itinerary} /></section>}
         {travelPackage.periods && travelPackage.periods.length > 0 && <PriceList periods={travelPackage.periods} travelPackage={travelPackage} />}
         {(travelPackage.included.length > 0 || travelPackage.excluded.length > 0) && <section className={`${styles.block} ${styles.servicesBlock}`}>
-          {travelPackage.included.length > 0 && <div><span className={styles.sectionEyebrow}>Incluso</span><h2>Compreso nella proposta</h2><ul className={styles.included}>{travelPackage.included.map((item) => <li key={item}><span>✓</span>{item}</li>)}</ul></div>}
+          {travelPackage.included.length > 0 && <div><span className={styles.sectionEyebrow}>Incluso</span><h2>Compreso nella proposta</h2><ul className={styles.included}>{travelPackage.included.map((item) => <li key={item}><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg></span>{item}</li>)}</ul></div>}
           {travelPackage.excluded.length > 0 && <div><span className={styles.sectionEyebrow}>Non incluso</span><h2>Da considerare a parte</h2><ul className={styles.excluded}>{travelPackage.excluded.map((item) => <li key={item}><span>–</span>{item}</li>)}</ul></div>}
         </section>}
-        {(travelPackage.cancellationPolicy || travelPackage.notes) && <section className={styles.block}><span className={styles.sectionEyebrow}>Informazioni utili</span><h2>Prima di partire</h2><div className={styles.policy}>{travelPackage.cancellationPolicy && <div><h3>Politica di cancellazione</h3>{travelPackage.cancellationPolicy.split("\n").map((line) => <p key={line}>{line}</p>)}</div>}{travelPackage.notes && <div><h3>Note</h3><p>{travelPackage.notes}</p></div>}</div></section>}
+        {policy}
       </div>
 
       <aside className={styles.sidebar} id="prenota"><BookingConfigurator product={travelPackage} initial={{ check_in: read("check_in"), check_out: read("check_out"), room_type: read("room_type"), rooms: read("rooms") }} /></aside>

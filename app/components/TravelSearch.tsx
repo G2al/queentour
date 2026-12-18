@@ -9,6 +9,8 @@ import { defaultSearchRooms, parseSearchRooms } from "@/lib/search-guests";
 import CustomSelect from "./CustomSelect";
 import SearchAutocomplete from "./SearchAutocomplete";
 import { addDays, todayRome } from "@/lib/format";
+import { createPortal } from "react-dom";
+import PlaneLoader from "./PlaneLoader";
 import styles from "./TravelSearch.module.css";
 export type SearchValues = { destination?: string; type?: string; check_in?: string; check_out?: string; search?: string; stars?: string; rooms?: string };
 export default function TravelSearch({ filterOptions, initial = {}, compact = false }: { filterOptions: PackageFilters | null; initial?: SearchValues; compact?: boolean }) {
@@ -16,6 +18,7 @@ export default function TravelSearch({ filterOptions, initial = {}, compact = fa
   const [rooms, setRooms] = useState(() => parseSearchRooms(initial.rooms) || defaultSearchRooms());
   const [guestsOpen, setGuestsOpen] = useState(false);
   const [guestError, setGuestError] = useState(false);
+  const [searching, setSearching] = useState(false);
   const [destination, setDestination] = useState(initial.destination || "");
   const [arrival, setArrival] = useState(initial.check_in || ""); const [departure, setDeparture] = useState(initial.check_out || "");
   const [flexible, setFlexible] = useState(!initial.check_in); const [hotel, setHotel] = useState(initial.search || "");
@@ -29,7 +32,9 @@ export default function TravelSearch({ filterOptions, initial = {}, compact = fa
     }, 350);
     return () => { clearTimeout(timer); controller.abort(); };
   }, [destination, hotel]);
-  return localize(<form className={`${styles.search} ${compact ? styles.compact : ""}`} action="/pacchetti#catalogo" method="get" onSubmit={(event) => { if (rooms.some(room => room.children.includes(null))) { event.preventDefault(); setGuestError(true); setGuestsOpen(true); } }}>
+  // Tornando indietro il browser può ripristinare la pagina con l'attesa ancora aperta.
+  useEffect(() => { const reset = () => setSearching(false); window.addEventListener("pageshow", reset); return () => window.removeEventListener("pageshow", reset); }, []);
+  return localize(<form className={`${styles.search} ${compact ? styles.compact : ""}`} action="/pacchetti#catalogo" method="get" onSubmit={(event) => { if (rooms.some(room => room.children.includes(null))) { event.preventDefault(); setGuestError(true); setGuestsOpen(true); return; } setGuestsOpen(false); setSearching(true); }}>
     <div className={styles.topRow}>
       <SearchAutocomplete label="Destinazione" name="destination" options={destinations} value={destination} onChange={(next) => { setDestination(next); setHotel(""); }} />
       <label className={styles.date}><span>Data di arrivo</span><input type="date" name="check_in" aria-label="Data di arrivo" min={todayRome()} disabled={flexible} required={!flexible} value={arrival} onChange={(event) => { setArrival(event.target.value); if (departure <= event.target.value) setDeparture(""); }} /></label>
@@ -43,5 +48,6 @@ export default function TravelSearch({ filterOptions, initial = {}, compact = fa
       <SearchAutocomplete hideLabel label="Nome hotel" name="search" value={hotel} onChange={setHotel} options={hotels} loading={loading} freeText />
       <label className={styles.flexible}><input type="checkbox" checked={flexible} onChange={(event) => setFlexible(event.target.checked)} /><span>Non ho deciso le date</span></label>
     </div>
+    {searching && createPortal(<div className={styles.searching}><PlaneLoader title="Cerchiamo le soluzioni migliori per te" detail={arrival && departure ? "Controlliamo camere, prezzi e disponibilità di ogni hotel per le tue date." : "Prepariamo le proposte più adatte."} /></div>, document.body)}
   </form>, renderLocale);
 }

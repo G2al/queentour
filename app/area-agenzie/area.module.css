@@ -7,7 +7,7 @@
 .intro p { position:relative; z-index:1; max-width:490px; margin:24px 0 0; color:rgb(255 255 255 / 70%); font-size:15px; line-height:1.7; }
 .benefits { position:relative; z-index:1; display:grid; gap:13px; margin-top:45px; padding:0; list-style:none; }
 .benefits li { display:flex; align-items:center; gap:10px; color:rgb(255 255 255 / 86%); font-size:13px; }
-.benefits li span { display:grid; width:23px; height:23px; place-items:center; border-radius:50%; color:#30211b; background:#d9ae5b; font-size:11px; font-weight:900; }
+.benefits li span { display:grid; flex:none; width:23px; height:23px; place-items:center; border-radius:50%; color:#30211b; background:#d9ae5b; }.benefits li span svg { width:13px; height:13px; fill:none; stroke:currentColor; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; }
 .formPanel { padding:clamp(38px,5vw,70px); background:#fff; }
 .formHeading { margin-bottom:30px; }
 .formHeading span { color:var(--brand-bronze); font-size:10px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; }

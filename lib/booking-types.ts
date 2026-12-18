@@ -1,28 +1,32 @@
 import type { BookingMode, Flight, TravelPackage } from "@/app/data/travelPackages";
+import type { CancellationBand, StayStatus, StaySupplement } from "./stays";
 
 export type Passenger = {
-  birth_date: string; first_name?: string; last_name?: string; gender?: "M" | "F" | "";
+  /** Vuota finché il viaggiatore ha solo l'età (preventivo Solo Land, §9.1): obbligatoria per prenotare. */
+  birth_date: string; age?: number; first_name?: string; last_name?: string; gender?: "M" | "F" | "";
   tax_code?: string; nationality?: string; document_type?: "identity_card" | "passport" | "";
   document_number?: string; document_expiry?: string;
 };
 export type CartRoom = { room_type_id: number; passengers: number[] };
 export type CartItem = {
   package_id: number; mode?: BookingMode; check_in?: string; check_out?: string;
-  flight_id?: number; date?: string; rooms?: CartRoom[]; passengers?: number[];
+  flight_id?: number; date?: string; rooms?: CartRoom[]; passengers?: number[]; optional_supplements?: string[];
 };
 export type StoredItem = { key: string; item: CartItem; product: TravelPackage };
 export type CartState = { passengers: Passenger[]; entries: StoredItem[]; insurance_ids: number[]; price_lock: boolean };
 export type CartRequest = { passengers: Passenger[]; items: CartItem[]; insurance_ids?: number[]; price_lock?: boolean };
 export type QuoteLine = { passenger: number | null; label: string; amount: number };
-export type QuoteRoom = { index: number; roomTypeId: number; roomType: string; passengers: number[]; lines: QuoteLine[]; total: number };
+export type StayRules = { provisional?: boolean; adultFromAge?: number; [key: string]: unknown };
+// Campi Solo Land (pricing "rate_sheet") opzionali: i pacchetti manuali non li restituiscono.
+export type QuoteRoom = { index: number; roomTypeId: number; roomType: string; passengers: number[]; lines: QuoteLine[]; total: number; status?: StayStatus; reasons?: string[]; board?: string; releaseDate?: string | null; cancellation?: CancellationBand[]; mandatorySupplements?: StaySupplement[]; optionalSupplements?: StaySupplement[]; rules?: StayRules };
 export type QuotedItem = {
   index: number; packageId: number; packageSlug: string; title: string; type: string; mode: BookingMode;
   startDate: string; endDate: string; nights: number; hotel: { id: number; name: string } | null;
-  flight: Flight | null; rooms: QuoteRoom[]; passengers: number[]; lines: QuoteLine[]; total: number; available: boolean;
+  flight: Flight | null; rooms: QuoteRoom[]; passengers: number[]; lines: QuoteLine[]; total: number; available: boolean; status?: StayStatus;
 };
 export type Totals = { items: number; insurances: number; priceLock: number; total: number; feePercent: number | null; feeAmount: number; amountDue: number; depositPercent: number; depositAmount: number };
 export type QuotedInsurance = { id?: number; insuranceId?: number; name: string; type?: string; unitPrice: number; quantity: number; total: number };
-export type CartQuote = { currency: string; passengers: { position: number; birthDate: string; age: number; ageCategory: string }[]; items: QuotedItem[]; insurances: QuotedInsurance[]; priceLock: { selected: boolean; amount: number }; totals: Totals; available: boolean; availabilityProblems: Record<string, string> };
+export type CartQuote = { currency: string; passengers: { position: number; birthDate: string; age: number; ageCategory: string }[]; items: QuotedItem[]; insurances: QuotedInsurance[]; priceLock: { selected: boolean; amount: number }; totals: Totals; available: boolean; status?: StayStatus; availabilityProblems: Record<string, string> | unknown[] };
 export type Insurance = { id: number; name: string; type: string; typeLabel: string; description: string | null; pricePerPerson: number };
 export type LegalPage = { id: number; title: string; slug: string; content: string; requiresAcceptance: boolean; updatedAt: string };
 export type Settings = {

@@ -649,3 +649,6 @@
   }
 }
 .priceCaption { margin: 8px; color: #687983; font-size: 13px; line-height: 1.5; }
+
+/* Pacchetti senza foto (es. Solo Land da listino): iniziale al posto dell'immagine. */
+.imagePlaceholder { position: absolute; inset: 0; display: grid; place-items: center; background: linear-gradient(135deg, #fff1e8, #fde2cf); color: rgb(var(--brand-deep-rgb) / 30%); font-size: 88px; font-weight: 800; }

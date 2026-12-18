@@ -25,6 +25,7 @@ export default async function Footer() {
               alt="Queen Travel"
               width={1956}
               height={804}
+              sizes="(max-width: 650px) 225px, 250px"
             />
           </Link>
           <p>

@@ -1,4 +1,5 @@
 import type { AgencyUser, AuthResponse, PackageFilters, PaginatedPackages, TravelPackage, ValidationErrors } from "@/app/data/travelPackages";
+import { normalizePackage } from "./offers";
 import type { Booking, BookingList, BookingRequest, CartQuote, CartRequest, Insurance, LegalPage, Passenger, Settings } from "./booking-types";
 
 export type PackageQuery = {
@@ -71,14 +72,19 @@ export async function getBooking(code: string, token?: string | null, bookingTok
 export function getBookings(params: { page?: number; status?: string } = {}, token?: string | null) { const query = new URLSearchParams(); if (params.page) query.set("page", String(params.page)); if (params.status) query.set("status", params.status); return apiRequest<BookingList>(`/bookings?${query}`, { token, cache: "no-store" }); }
 export async function changeBooking(code: string, action: "option" | "confirm" | "cancel", payload: { terms_accepted?: boolean; passengers?: Passenger[] }, token?: string | null, bookingToken?: string) { return (await apiRequest<{ data: Booking }>(`/bookings/${encodeURIComponent(code)}/${action}`, { method: "POST", body: JSON.stringify(payload), token, headers: bookingToken ? { "X-Booking-Token": bookingToken } : undefined, cache: "no-store" })).data; }
 
-export function getPackages(params: PackageQuery = {}, token?: string | null) {
-  return apiRequest<PaginatedPackages>(`/packages${queryString(params)}`, { token, cache: "no-store" });
+export async function searchStays(query: string, token?: string | null) {
+  return apiRequest<import("./stays").StaySearchResponse>(`/stays/search?${query}`, { token, cache: "no-store" });
+}
+
+export async function getPackages(params: PackageQuery = {}, token?: string | null) {
+  const page = await apiRequest<PaginatedPackages>(`/packages${queryString(params)}`, { token, cache: "no-store" });
+  return { ...page, data: (page.data || []).map(normalizePackage) };
 }
 export async function getPackageFilters(token?: string | null) {
   return (await apiRequest<{ data: PackageFilters }>("/packages/filters", { token, cache: "no-store" })).data;
 }
 export async function getPackage(slug: string, token?: string | null) {
-  return (await apiRequest<{ data: TravelPackage }>(`/packages/${encodeURIComponent(slug)}`, { token, cache: "no-store" })).data;
+  return normalizePackage((await apiRequest<{ data: TravelPackage }>(`/packages/${encodeURIComponent(slug)}`, { token, cache: "no-store" })).data);
 }
 export function loginAgency(payload: { email: string; password: string }) {
   return apiRequest<AuthResponse>("/auth/login", { method: "POST", body: JSON.stringify(payload), cache: "no-store" });

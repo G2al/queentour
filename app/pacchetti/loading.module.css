@@ -14,3 +14,7 @@
 
 .hero{height:320px;margin-top:30px;border-radius:20px}.heading{height:42px;margin-top:45px}.layout{grid-template-columns:250px minmax(0,1fr);gap:24px}.cards{grid-template-columns:minmax(0,1fr);gap:22px}.card{height:380px;border-radius:16px}
 @media(max-width:750px){.hero{height:580px}.layout{display:block}.card{height:650px}}
+
+/* L'aereo resta al centro dello schermo mentre lo scheletro occupa la pagina. */
+.searching { position: fixed; z-index: 50; inset: 0; display: grid; place-items: center; padding: 20px; pointer-events: none; }
+.searching > div { width: min(440px, 100%); box-shadow: 0 24px 60px rgb(66 34 22 / 14%); }

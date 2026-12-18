@@ -59,7 +59,7 @@ export type TravelPackage = {
   destinationSlug: string;
   country: string;
   location: string;
-  image: string;
+  image: string | null;
   gallery?: string[];
   type: PackageType;
   typeKey: OfferKey;
@@ -85,8 +85,8 @@ export type TravelPackage = {
   board: string | null;
   stay: string | null;
   badge: string | null;
-  description: string;
-  longDescription: string;
+  description: string | null;
+  longDescription: string | null;
   highlights: string[];
   included: string[];
   excluded: string[];
@@ -98,6 +98,10 @@ export type TravelPackage = {
   registrationFee?: number | null;
   ageRanges?: Record<string, { min: number; max: number | null }>;
   cancellationPolicy?: string | null;
+  /** "rate_sheet" = Solo Land da listino hotel: prezzi solo da /stays/search e /cart/quote. */
+  pricing?: "periods" | "rate_sheet";
+  /** Regole d'età e combinazioni di ospiti per camera del listino (§9.3); null per i pacchetti manuali. */
+  rateSheet?: import("@/lib/stays").RateSheetInfo | null;
   notes?: string | null;
   periods?: PackagePeriod[];
   excursions?: PackageExtra[];

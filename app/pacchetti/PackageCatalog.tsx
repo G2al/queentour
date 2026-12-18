@@ -74,7 +74,7 @@ export default function PackageCatalog({ initialData, filterOptions, selectedFil
           {error && <div className={styles.error} role="alert">{error}<button type="button" onClick={() => setFilters((current) => ({ ...current }))}>Riprova</button></div>}
           {packages.length > 0 ? <div className={styles.list}>{packages.map((item) => (
             <HotelResultCard key={item.slug} product={item} arrival={filters.check_in || filters.date} departure={filters.check_out} guests={filters.rooms} />
-          ))}</div> : !error && <div className={styles.empty}><span>✦</span><h3>Nessun servizio corrisponde ai filtri</h3><p>Modifica la ricerca oppure ripristina tutti i filtri.</p><button type="button" onClick={() => setFilters({ ...initialFilters })}>Mostra tutte le proposte</button></div>}
+          ))}</div> : !error && <div className={styles.empty}><span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4 4" /></svg></span>{activeFilters > 0 ? <><h3>Nessun servizio corrisponde ai filtri</h3><p>Modifica la ricerca oppure ripristina tutti i filtri.</p><button type="button" onClick={() => setFilters({ ...initialFilters })}>Mostra tutte le proposte</button></> : <><h3>Nessuna proposta disponibile al momento</h3><p>Scrivici: prepariamo insieme il tuo viaggio su misura.</p></>}</div>}
         </div>
       </div>
     </section>

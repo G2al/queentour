@@ -63,3 +63,7 @@
 @media(max-width:1100px){.main{grid-template-columns:200px minmax(0,1fr)}.price{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;text-align:left;border-left:0;border-top:1px solid #f1e7e3;padding:15px 0 0}.room{gap:12px;grid-template-columns:1.2fr 1fr 1fr auto}}
 @media(max-width:650px){.main{grid-template-columns:1fr;padding:14px;gap:16px}.photo{min-height:230px}.info h2{font-size:21px}.room{grid-template-columns:1fr 1fr;padding:17px 15px;gap:14px}.roomPrice{text-align:left}.roomBook{justify-self:end}.price{gap:12px}.note{padding:10px 15px}.dialog{padding:12px}.largePhoto{height:55svh}}
 @media(prefers-reduced-motion:reduce){.card,.openPhoto img,.book,.book svg,.roomBook,.arrow,.expand svg{transition:none}.dialog[open]{animation:none}}
+/* Finestra foto: sempre al centro dello schermo (il reset globale toglie il margin:auto del <dialog>). */
+.dialog { position: fixed; inset: 0; margin: auto; height: fit-content; padding: 18px; overflow: hidden; }
+.dialog[open] { display: grid; gap: 4px; }
+.largePhoto { background: #1d1512; border-radius: 12px; }

@@ -1,4 +1,10 @@
 export const english: Record<string, string> = {
+  "Gratuita": "Free",
+  "Con penale": "With penalty",
+  "Penale totale": "Full penalty",
+  "Condizione": "Condition",
+  "Come cambiano le penali man mano che si avvicina l’arrivo. Le penali calcolate per le tue date le trovi nel riepilogo, alla voce «Penali di cancellazione».": "How penalties change as arrival gets closer. The penalties calculated for your dates are in the summary, under “Cancellation penalties”.",
+  "Testo originale del listino dell’hotel.": "Original text of the hotel's rate sheet.",
   "Dove": "Where",
   "Quando": "When",
   "Ospiti": "Guests",

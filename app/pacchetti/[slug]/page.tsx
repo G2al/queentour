@@ -8,6 +8,7 @@ import type { PackagePeriod, TravelPackage } from "@/app/data/travelPackages";
 import { ApiError } from "@/lib/api";
 import { getServerPackage } from "@/lib/server-api";
 import ItinerarySteps from "./ItinerarySteps";
+import CancellationTimeline from "./CancellationTimeline";
 import styles from "./page.module.css";
 import OfferFeatures from "@/app/components/booking/OfferFeatures";
 import { isStayOffer, offerDuration, packageCover } from "@/lib/offers";
@@ -63,7 +64,7 @@ export default async function PackageDetailPage({ params, searchParams }: PagePr
   // Date già scelte nella ricerca: in alto si mostrano quelle, non il prezzo "da … a notte".
   const stayDates = rateSheet && read("check_in") && read("check_out") && checkSearchDates(read("check_in"), read("check_out"), todayRome()).ok ? { checkIn: read("check_in"), checkOut: read("check_out") } : null;
   const stayNights = stayDates ? nightsBetween(stayDates.checkIn, stayDates.checkOut) : 0;
-  const ratePolicy = rateSheet && (travelPackage.cancellationPolicy || travelPackage.notes) && <section className={styles.block}><span className={styles.sectionEyebrow}>Informazioni utili</span><h2>Prima di partire</h2>{travelPackage.cancellationPolicy && <details className={styles.policyDetails}><summary>Politica di cancellazione dell’hotel</summary><p className={styles.policyIntro}>Testo originale del listino. Le penali calcolate per le tue date compaiono nel riepilogo, alla voce «Penali di cancellazione».</p>{travelPackage.cancellationPolicy.split("\n").filter((line) => line.trim()).map((line, index) => <p key={index}>{line}</p>)}</details>}{travelPackage.notes && <details className={styles.policyDetails}><summary>Note</summary><p>{travelPackage.notes}</p></details>}</section>;
+  const ratePolicy = rateSheet && (travelPackage.cancellationPolicy || travelPackage.notes) && <section className={`${styles.block} ${styles.policyBlock}`}><span className={styles.sectionEyebrow}>Informazioni utili</span><h2>Prima di partire</h2><CancellationTimeline policy={travelPackage.cancellationPolicy} notes={travelPackage.notes} /></section>;
 
   if (rateSheet) return localize(<main className={styles.pageEnter}>
     <section className={`${styles.hero} ${styles.heroCompact}`}>

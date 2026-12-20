@@ -136,7 +136,7 @@ export type Agency = {
   id: number;
   fee_percent: number;
   company_name: string;
-  vat_number: string;
+  vat_number: string | null;
   tax_code: string | null;
   address: string;
   city: string;
@@ -149,6 +149,9 @@ export type Agency = {
   sdi_code: string | null;
   contact_person: string | null;
   license_number: string | null;
+  deposit_percent?: number;
+  max_daily_bookings?: number | null;
+  coins?: { balance: number; image_url: string | null };
 };
 
 export type AgencyUser = {

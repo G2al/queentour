@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 const whatsappUrl =
-  "https://wa.me/3908119348460?text=Ciao%20Queen%20Tour%2C%20vorrei%20organizzare%20il%20mio%20soggiorno%20in%20Egitto.";
+  "https://wa.me/3908119348460?text=Ciao%20Queen%20Travel%2C%20vorrei%20organizzare%20il%20mio%20soggiorno%20in%20Egitto.";
 
 const method = [
   {

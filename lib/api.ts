@@ -98,6 +98,10 @@ export async function getAgencyProfile(token: string) {
 export async function updateAgencyProfile(payload: Record<string, unknown>, token: string) {
   return (await apiRequest<{ data: AgencyUser }>("/auth/me", { method: "PUT", body: JSON.stringify(payload), token, cache: "no-store" })).data;
 }
+/** Wallet Queen Coins dell'agenzia: saldo e movimenti (solo con il token dell'agenzia). */
+export async function getAgencyCoins(token: string) {
+  return (await apiRequest<{ data: import("./booking-types").CoinWallet }>("/agency/coins", { token, cache: "no-store" })).data;
+}
 export function logoutAgency(token: string) {
   return apiRequest<void>("/auth/logout", { method: "POST", token, cache: "no-store" });
 }

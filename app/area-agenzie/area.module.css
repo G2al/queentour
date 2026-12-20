@@ -44,3 +44,10 @@
 .profileActions .submit { min-width:190px; }
 @media(max-width:900px){.hero{grid-template-columns:1fr}.intro{min-height:470px}.profileHero{align-items:flex-start;flex-direction:column}}
 @media(max-width:620px){.page,.profilePage{width:calc(100% - 24px);margin-bottom:70px}.hero{border-radius:24px}.intro,.formPanel{padding:35px 24px}.intro h1{font-size:44px}.grid{grid-template-columns:1fr}.full{grid-column:auto}.field input{font-size:16px}.profileHero{padding:38px 25px}.profileForm{padding:28px 20px}.profileActions{align-items:stretch;flex-direction:column}.profileActions .submit{width:100%}}
+.passwordWrap { position: relative; display: block; }
+.passwordWrap input { padding-right: 52px; }
+.passwordToggle { position: absolute; top: 50%; right: 5px; display: grid; width: 40px; height: 40px; place-items: center; border: 0; border-radius: 9px; color: #7a6a64; background: transparent; cursor: pointer; transform: translateY(-50%); transition: background-color 150ms ease, color 150ms ease; }
+.passwordToggle:focus-visible { outline: 2px solid var(--brand-bronze); outline-offset: 1px; }
+@media (hover: hover) and (pointer: fine) { .passwordToggle:hover { color: #3a2a24; background: #f3ece9; } }
+.passwordToggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.fieldHint { color: #7d8589; font-size: 11px; line-height: 1.4; }

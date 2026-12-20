@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 const whatsappUrl =
-  "https://wa.me/3908119348460?text=Ciao%20Queen%20Tour%2C%20vorrei%20ricevere%20una%20proposta%20Solo%20Land%20per%20Hurghada.";
+  "https://wa.me/3908119348460?text=Ciao%20Queen%20Travel%2C%20vorrei%20ricevere%20una%20proposta%20Solo%20Land%20per%20Hurghada.";
 
 export default async function ContactPage() {
   const renderLocale = await getLocale();

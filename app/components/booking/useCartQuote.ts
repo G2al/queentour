@@ -19,7 +19,7 @@ export function useCartQuote(payload: CartRequest | null) {
       travelRequest<{ data: CartQuote }>("cart/quote", { method: "POST", body: serialized, signal: controller.signal }).then((result) => { if (!controller.signal.aborted) setState({ key, displayKey, quote: result.data }); }).catch((error) => {
         if (!controller.signal.aborted) setState((previous) => ({ ...previous, key, error: error instanceof RequestError ? error : new RequestError(503, "Il preventivo non è raggiungibile. Riprova.") }));
       });
-    }, 350);
+    }, 400);
     return () => { controller.abort(); window.clearTimeout(timer); };
   }, [key, serialized, displayKey, attempt]);
   // 429: rispetta Retry-After e ricalcola da solo (§8.1).

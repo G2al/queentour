@@ -1,4 +1,5 @@
 "use client";
+import { STAR_OPTIONS } from "@/lib/search-options";
 import { localize } from "@/lib/localize";
 import { useLocale as useRenderLocale } from "@/app/components/LanguageProvider";
 
@@ -59,7 +60,7 @@ export default function PackageCatalog({ initialData, filterOptions, selectedFil
           <div className={styles.filterHeading}><div><span>La tua vacanza in Egitto</span><h3>Filtra i servizi</h3></div>{activeFilters > 0 && <span className={styles.activeCount}>{activeFilters}</span>}</div>
           <label className={styles.field}><span>Cerca</span><div className={styles.inputWrap}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4 4" /></svg><input value={filters.search} onChange={(event) => updateFilter("search", event.target.value)} placeholder="Hurghada, hotel, escursione..." type="search" /></div></label>
           <div className={styles.field}><span>Destinazione</span><CustomSelect label="Destinazione" value={filters.destination} onChange={(value) => updateFilter("destination", value)} options={[{ value: "", label: "Tutte" }, ...filterOptions.destinations.map((item) => ({ value: item.slug, label: item.name }))]} /></div>
-          <div className={styles.field}><span>Numero di stelle</span><CustomSelect label="Numero di stelle" value={filters.stars} onChange={value => updateFilter("stars", value)} options={[{ value: "", label: "Tutte le stelle" }, ...[5, 4, 3, 2, 1].map(stars => ({ value: String(stars), label: `${stars} ${stars === 1 ? "stella" : "stelle"}` }))]} /></div>
+          <div className={styles.field}><span>Categoria hotel</span><CustomSelect label="Categoria hotel" value={filters.stars} onChange={value => updateFilter("stars", value)} options={STAR_OPTIONS} /></div>
           <div className={styles.field}><span>Tipologia</span><CustomSelect label="Tipologia" value={filters.type} onChange={(value) => updateFilter("type", value)} options={[{ value: "", label: "Tutte" }, ...filterOptions.types.map((type) => ({ value: type.key, label: type.label }))]} /></div>
           <div className={styles.field}><span>Partenza da</span><CustomSelect label="Partenza da" value={filters.airport} onChange={(value) => updateFilter("airport", value)} options={[{ value: "", label: "Tutti gli aeroporti" }, ...(filterOptions.airports ?? []).map((airport) => ({ value: airport.code, label: `${airport.city} (${airport.code})` }))]} /></div>
           <div className={styles.field}><span>Budget massimo</span><CustomSelect label="Budget massimo" value={filters.maxPrice} onChange={(value) => updateFilter("maxPrice", value)} options={[{ value: "", label: "Qualsiasi" }, ...budgetOptions.map((price) => ({ value: String(price), label: `Fino a ${formatPrice(price)}` }))]} /></div>

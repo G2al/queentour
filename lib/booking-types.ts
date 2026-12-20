@@ -2,11 +2,17 @@ import type { BookingMode, Flight, TravelPackage } from "@/app/data/travelPackag
 import type { CancellationBand, StayStatus, StaySupplement } from "./stays";
 
 export type Passenger = {
-  /** Vuota finché il viaggiatore ha solo l'età (preventivo Solo Land, §9.1): obbligatoria per prenotare. */
-  birth_date: string; age?: number; first_name?: string; last_name?: string; gender?: "M" | "F" | "";
+  /** Vuota per Solo Land (adulti senza data, minori con `age`). Obbligatoria per tutti nei pacchetti con volo. */
+  birth_date: string; age?: number | null; first_name?: string; last_name?: string; gender?: "M" | "F" | "";
   tax_code?: string; nationality?: string; document_type?: "identity_card" | "passport" | "";
   document_number?: string; document_expiry?: string;
+  /** 1° adulto dei pacchetti con volo: codice catastale del luogo di nascita (GET /birth-places) e residenza. */
+  birth_place_code?: string; residence_address?: string; residence_city?: string; residence_zip?: string;
+  /** Solo per mostrarlo nel modulo ("Napoli (NA)"): non viene inviato. */
+  birth_place?: string;
 };
+export type PaymentInfo = { type: "deposit" | "full"; method: "bank_transfer" };
+export type BirthPlace = { code: string; name: string; province: string | null; type: "municipality" | "country" };
 export type CartRoom = { room_type_id: number; passengers: number[] };
 export type CartItem = {
   package_id: number; mode?: BookingMode; check_in?: string; check_out?: string;
@@ -26,7 +32,7 @@ export type QuotedItem = {
 };
 export type Totals = { items: number; insurances: number; priceLock: number; total: number; feePercent: number | null; feeAmount: number; amountDue: number; depositPercent: number; depositAmount: number };
 export type QuotedInsurance = { id?: number; insuranceId?: number; name: string; type?: string; unitPrice: number; quantity: number; total: number };
-export type CartQuote = { currency: string; passengers: { position: number; birthDate: string; age: number; ageCategory: string }[]; items: QuotedItem[]; insurances: QuotedInsurance[]; priceLock: { selected: boolean; amount: number }; totals: Totals; available: boolean; status?: StayStatus; availabilityProblems: Record<string, string> | unknown[] };
+export type CartQuote = { currency: string; passengers: { position: number; birthDate: string; age: number; ageCategory: string }[]; items: QuotedItem[]; insurances: QuotedInsurance[]; priceLock: { selected: boolean; amount: number }; totals: Totals; available: boolean; status?: StayStatus; availabilityProblems: Record<string, string> | unknown[]; payment?: PaymentInfo };
 export type Insurance = { id: number; name: string; type: string; typeLabel: string; description: string | null; pricePerPerson: number };
 export type LegalPage = { id: number; title: string; slug: string; content: string; requiresAcceptance: boolean; updatedAt: string };
 export type Settings = {
@@ -35,7 +41,7 @@ export type Settings = {
   company_name?: string; whatsapp_number?: string; contact_email?: string; contact_phone?: string; address?: string;
 };
 export type BookingStatus = "quote" | "option" | "confirmed" | "proforma_sent" | "proforma_viewed" | "deposit_received" | "paid" | "expired" | "cancelled";
-export type BookingPassenger = { position: number; isLead: boolean; firstName: string | null; lastName: string | null; birthDate: string; gender: "M" | "F" | null; taxCode?: string | null; nationality?: string | null; documentType?: string | null; documentNumber?: string | null; documentExpiry?: string | null; ageCategory: string };
+export type BookingPassenger = { position: number; isLead: boolean; firstName: string | null; lastName: string | null; birthDate: string | null; age: number | null; birthPlace: string | null; birthPlaceCode: string | null; residenceAddress: string | null; residenceCity: string | null; residenceZip: string | null; gender: "M" | "F" | null; taxCode?: string | null; nationality?: string | null; documentType?: string | null; documentNumber?: string | null; documentExpiry?: string | null; ageCategory: string };
 export type BookingItem = Omit<QuotedItem, "index" | "lines" | "available" | "rooms"> & {
   id: number; modeLabel: string; seats?: number; breakdown?: QuotedItem;
   rooms: { roomTypeId: number; roomType: string; checkIn: string; checkOut: string; passengers: number[]; total: number }[];
@@ -47,8 +53,13 @@ export type Booking = {
   totals: Totals; currency: string; quoteValidUntil: string | null; optionExpiresAt: string | null;
   confirmedAt: string | null; proformaSentAt: string | null; proformaViewedAt: string | null; cancelledAt: string | null; termsAcceptedAt: string | null;
   actions: { canOption: boolean; canConfirm: boolean; canCancel: boolean };
-  documents: { quotePdfUrl: string | null; proformaUrl: string | null }; createdAt: string;
+  payment?: PaymentInfo;
+  /** Un pulsante per ogni URL non null; `title` è il nome del PDF principale (Preventivo, Opzione, Conferma di prenotazione…). */
+  documents: { title?: string; quotePdfUrl: string | null; proformaUrl: string | null; voucherUrl?: string | null }; createdAt: string;
 };
 export type BookingAction = "quote" | "option" | "confirm";
 export type BookingRequest = CartRequest & { action: BookingAction; contact: { first_name: string; last_name: string; email: string; phone: string }; terms_accepted: boolean; notes?: string; agency_reference?: string };
 export type BookingList = { data: Booking[]; meta: { current_page: number; last_page: number; total: number; per_page: number }; links?: Record<string, string | null> };
+export type CoinTransaction = { id: number; amount: number; reason: string; bookingCode: string | null; createdAt: string };
+/** Wallet Queen Coins dell'agenzia (GET /agency/coins): 1 coin = `valuePerCoin` €, per ora non spendibili. */
+export type CoinWallet = { name: string; balance: number; valuePerCoin: number; currency: string; canSpend: boolean; imageUrl: string | null; iconUrl: string | null; transactions: CoinTransaction[] };

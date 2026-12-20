@@ -1,5 +1,5 @@
 import "server-only";
-import { ApiError, getAgencyProfile, getPackage, getPackageFilters, getPackages, type PackageQuery } from "@/lib/api";
+import { ApiError, getAgencyCoins, getAgencyProfile, getPackage, getPackageFilters, getPackages, type PackageQuery } from "@/lib/api";
 import { getAgencyToken } from "@/lib/session";
 
 export async function getServerPackages(params: PackageQuery = {}) {
@@ -26,4 +26,11 @@ export async function getAgencySession() {
   if (!token) return { user: null, invalid: false };
   try { return { user: await getAgencyProfile(token), invalid: false }; }
   catch (error) { return { user: null, invalid: error instanceof ApiError && error.status === 401 }; }
+}
+
+/** Wallet dell'agenzia collegata, oppure null (non agenzia, sessione scaduta o servizio non raggiungibile). */
+export async function getServerCoins() {
+  const token = await getAgencyToken();
+  if (!token) return null;
+  try { return await getAgencyCoins(token); } catch { return null; }
 }

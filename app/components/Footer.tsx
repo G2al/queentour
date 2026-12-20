@@ -8,7 +8,7 @@ import { getAgencyToken } from "@/lib/session";
 import type { LegalPage } from "@/lib/booking-types";
 
 const whatsappUrl =
-  "https://wa.me/3908119348460?text=Ciao%20Queen%20Tour%2C%20vorrei%20ricevere%20maggiori%20informazioni.";
+  "https://wa.me/3908119348460?text=Ciao%20Queen%20Travel%2C%20vorrei%20ricevere%20maggiori%20informazioni.";
 
 export default async function Footer() {
   const renderLocale = await getLocale();
@@ -79,7 +79,6 @@ export default async function Footer() {
           <h2>Link utili</h2>
           <a href={whatsappUrl} target="_blank" rel="noreferrer">Assistenza WhatsApp</a>
           <a href="tel:+3908119348460">+39 081 1934 8460</a>
-          <a href="tel:+393296430362">+39 329 643 0362</a>
           {legal.map((page) => <Link href={`/condizioni/${page.slug}`} key={page.id}>{page.title}</Link>)}
         </div>
       </div>

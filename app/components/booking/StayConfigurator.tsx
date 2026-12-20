@@ -1,4 +1,5 @@
 "use client";
+import { friendlySearchErrors } from "@/lib/search-validation";
 import { localize } from "@/lib/localize";
 import { useLocale as useRenderLocale } from "@/app/components/LanguageProvider";
 
@@ -192,7 +193,7 @@ export default function StayConfigurator({ product, initial, editing, onSaved }:
         {dateError && <p className={styles.errorText} role="alert">{dateError}</p>}
         {missingAge && <p className={styles.errorText}>Indica l’età di ogni bambino per vedere i prezzi.</p>}
         {hotelRules && <AgeRules rules={hotelRules} rooms={rooms} />}
-        <FieldErrors errors={search.error?.errors} path="check_in" /><FieldErrors errors={search.error?.errors} path="check_out" />
+        
       </section>
 
       <section className={ui.card} aria-labelledby="stay-step-2" aria-busy={search.loading}>
@@ -201,7 +202,7 @@ export default function StayConfigurator({ product, initial, editing, onSaved }:
           : missingAge ? <p className={ui.placeholder}>Indica l’età di ogni bambino per vedere le camere adatte.</p>
           : search.retryIn != null ? <div className={styles.notice} role="status">Molte ricerche ravvicinate: riproviamo automaticamente tra {search.retryIn} secondi.</div>
           : search.loading ? <PlaneLoader compact title="Cerchiamo le camere libere" detail="Controlliamo disponibilità e prezzi per le tue date." />
-          : search.error ? <div className={styles.error} role="alert">{search.error.message}{search.error.status !== 422 && <> <button type="button" className={styles.secondary} onClick={search.retry}>Riprova</button></>}<ErrorSummary errors={search.error.errors ?? {}} /></div>
+          : search.error ? <div className={styles.error} role="alert">{search.error.status === 422 ? friendlySearchErrors(search.error.errors).join(" ") || "Controlla date e ospiti e riprova." : search.error.message}{search.error.status !== 422 && <> <button type="button" className={styles.secondary} onClick={search.retry}>Riprova</button></>}<ErrorSummary errors={search.error.errors ?? {}} /></div>
           : !hit ? <p className={styles.notice}>Questo hotel non risulta disponibile per le date e gli ospiti indicati. Prova a cambiare le date.</p>
           : <div className={ui.rooms}>
             {hit.status === "unavailable" && hit.reasons.length > 0 && <StayStatusNotice status="unavailable" reasons={hit.reasons} />}

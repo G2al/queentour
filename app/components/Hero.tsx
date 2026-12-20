@@ -4,15 +4,14 @@ import { useLocale as useRenderLocale } from "@/app/components/LanguageProvider"
 
 
 import Image from "next/image";
-import { PointerEvent, useEffect, useRef, useState } from "react";
+import { PointerEvent, useEffect, useRef } from "react";
 import type { PackageFilters } from "@/app/data/travelPackages";
-import TravelSearch from "./TravelSearch";
+import SearchTabs from "./search/SearchTabs";
 import styles from "./Hero.module.css";
 
 export default function Hero({ filterOptions }: { filterOptions: PackageFilters | null }) {
   const renderLocale = useRenderLocale();
   const heroRef = useRef<HTMLElement>(null);
-  const [service, setService] = useState("");
 
   useEffect(() => {
     const hero = heroRef.current;
@@ -61,7 +60,7 @@ export default function Hero({ filterOptions }: { filterOptions: PackageFilters 
 
       <div className={styles.searchCard}>
         <div className={styles.heading}><span className={styles.eyebrow}>Queen Travel · Egitto</span><h1 id="hero-title">Il tuo prossimo viaggio, da qui.</h1></div>
-        <TravelSearch filterOptions={filterOptions} />
+        <SearchTabs filterOptions={filterOptions} />
       </div>
     </section>
   ), renderLocale);

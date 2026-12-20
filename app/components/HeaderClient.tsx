@@ -24,7 +24,17 @@ function isActiveRoute(pathname: string, href: string) {
   return pathname.startsWith(href);
 }
 
-export default function HeaderClient({ agencyName, clearInvalidSession }: { agencyName: string | null; clearInvalidSession: boolean }) {
+type Coins = { balance: number; icon: string | null } | null;
+
+/** Saldo Queen Coins dell'agenzia: porta alla pagina Wallet. */
+function CoinsLink({ coins, className, onClick, tabIndex }: { coins: NonNullable<Coins>; className: string; onClick?: () => void; tabIndex?: number }) {
+  return <Link href="/area-agenzie/wallet" className={className} onClick={onClick} tabIndex={tabIndex} aria-label={`Wallet Queen Coins: ${coins.balance} coins`}>
+    {coins.icon ? <Image src={coins.icon} alt="" width={20} height={20} unoptimized /> : <span className={styles.coinFallback} aria-hidden="true">Q</span>}
+    <span>{new Intl.NumberFormat("it-IT").format(coins.balance)}</span>
+  </Link>;
+}
+
+export default function HeaderClient({ agencyName, coins = null, clearInvalidSession }: { agencyName: string | null; coins?: Coins; clearInvalidSession: boolean }) {
   const renderLocale = useRenderLocale();
   const pathname = usePathname();
   const router = useRouter();
@@ -63,6 +73,7 @@ export default function HeaderClient({ agencyName, clearInvalidSession }: { agen
         <LanguagePicker />
         <CartLink />
         {agencyName ? <div className={styles.agencyMenu}><Link href="/area-agenzie/profilo" className={styles.agencyLink}><span>{agencyName}</span><small>Profilo agenzia</small></Link><button type="button" onClick={logout} disabled={loggingOut} aria-label="Esci dall'area agenzie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H5v14h5M14 8l4 4-4 4M18 12H9" /></svg></button></div> : <Link className={styles.areaLink} href="/area-agenzie/accedi">Area agenzie</Link>}
+        {agencyName && coins && <CoinsLink coins={coins} className={styles.coins} />}
         {agencyName && <Link href="/area-agenzie/pratiche" className={styles.areaLink}>Le mie pratiche</Link>}
         <button className={styles.contactButton} type="button" onClick={openContactModal} aria-label="Apri il modulo di contatto Queen Travel"><svg className={styles.contactIcon} viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8Z" /><path d="M8 9h8M8 13h5" /></svg><span>Contattaci</span></button>
       </div>
@@ -73,6 +84,7 @@ export default function HeaderClient({ agencyName, clearInvalidSession }: { agen
         <nav className={`${styles.mobileNav} ${menuOpen ? styles.mobileNavOpen : ""}`} id="mobile-navigation" aria-label="Navigazione mobile" aria-hidden={!menuOpen}>
           {navigation.map((item) => { const active = isActiveRoute(pathname, item.href); return <Link key={item.label} href={item.href} className={`${styles.mobileLink} ${active ? styles.mobileLinkActive : ""}`} onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1} aria-current={active ? "page" : undefined}>{item.label}</Link>; })}
           {agencyName && <Link href="/area-agenzie/pratiche" className={styles.mobileLink} tabIndex={menuOpen ? 0 : -1} onClick={() => setMenuOpen(false)}>Le mie pratiche</Link>}
+          {agencyName && coins && <CoinsLink coins={coins} className={`${styles.mobileLink} ${styles.mobileCoins}`} onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1} />}
           {agencyName ? <><Link href="/area-agenzie/profilo" className={styles.mobileAgency} onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}><strong>{agencyName}</strong><span>Gestisci il profilo</span></Link><button className={styles.mobileLogout} type="button" onClick={logout} disabled={loggingOut} tabIndex={menuOpen ? 0 : -1}>Esci dall’area agenzie</button></> : <Link href="/area-agenzie/accedi" className={styles.mobileArea} onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>Area agenzie</Link>}
           <button className={styles.mobileContact} type="button" onClick={openContactModal} tabIndex={menuOpen ? 0 : -1}><svg className={styles.contactIcon} viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8Z" /><path d="M8 9h8M8 13h5" /></svg><span>Contattaci</span></button>
         </nav>

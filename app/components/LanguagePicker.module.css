@@ -1,1 +1,14 @@
-.picker{display:flex;align-items:center;gap:4px;color:#63493b}.picker svg{width:17px;fill:none;stroke:currentColor;stroke-width:1.5}.picker select{width:45px;min-height:42px;padding:8px 0;border-radius:8px;border:0;color:#63493b;background:transparent;font:inherit;font-size:12px;font-weight:700;cursor:pointer}.picker select:focus-visible{outline:3px solid rgb(var(--brand-deep-rgb) / 30%);outline-offset:2px}.picker option{color:#3a2720;background:#fff}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.picker { position: relative; }
+.trigger { display: flex; align-items: center; gap: 6px; min-height: 42px; padding: 0 8px; border: 0; border-radius: 8px; color: #63493b; background: transparent; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; transition: background-color 150ms ease; }
+.trigger:disabled { opacity: .6; cursor: progress; }
+.trigger:focus-visible, .menu button:focus-visible { outline: 3px solid rgb(var(--brand-deep-rgb) / 30%); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .trigger:hover { background: #f8f1ee; } .menu button:hover { background: #fbf3ef; } }
+.flag { flex: none; width: 21px; height: 14px; border-radius: 2px; box-shadow: 0 0 0 1px rgb(0 0 0 / 10%); }
+.arrow { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 160ms ease; }
+.trigger[aria-expanded=true] .arrow { transform: rotate(180deg); }
+.menu { position: absolute; z-index: 1200; top: calc(100% + 6px); right: 0; min-width: 156px; margin: 0; padding: 6px; border: 1px solid #ecdfd9; border-radius: 12px; background: #fff; box-shadow: 0 16px 36px rgb(66 34 22 / 14%); list-style: none; transform-origin: top right; animation: open 160ms cubic-bezier(.23, 1, .32, 1); }
+.menu button { display: flex; width: 100%; min-height: 42px; align-items: center; gap: 10px; padding: 0 10px; border: 0; border-radius: 8px; color: #3a2720; background: transparent; font: inherit; font-size: 14px; font-weight: 600; text-align: left; cursor: pointer; }
+.menu button[aria-current=true] { color: var(--brand-deep-dark); background: #fff1e8; }
+.check { width: 16px; height: 16px; margin-left: auto; fill: none; stroke: var(--brand-deep); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes open { from { opacity: 0; transform: translateY(-4px) scale(.97); } }
+@media (prefers-reduced-motion: reduce) { .menu { animation: none; } .arrow, .trigger { transition: none; } }

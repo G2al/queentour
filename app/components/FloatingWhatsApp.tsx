@@ -5,7 +5,7 @@ import Image from "next/image";
 import styles from "./FloatingWhatsApp.module.css";
 
 const whatsappUrl =
-  "https://wa.me/3908119348460?text=Ciao%20Queen%20Tour%2C%20vorrei%20ricevere%20maggiori%20informazioni.";
+  "https://wa.me/3908119348460?text=Ciao%20Queen%20Travel%2C%20vorrei%20ricevere%20maggiori%20informazioni.";
 
 export default function FloatingWhatsApp() {
   const renderLocale = useRenderLocale();

@@ -3,7 +3,14 @@ import { ApiError, getPackage, getPackages, type PackageQuery } from "./api";
 import type { TravelPackage } from "@/app/data/travelPackages";
 import { parseSearchRooms, fitsSearchRooms } from "./search-guests";
 import { addDays } from "./format";
-export type SearchQuery = PackageQuery & { check_in?: string; check_out?: string; stars?: string; rooms?: string };
+export type SearchQuery = PackageQuery & { check_in?: string; check_out?: string; stars?: string; rooms?: string; mode?: string; month?: string };
+/** Scheda "Pacchetti volo + hotel": partenza nel mese scelto (YYYY-MM), dal volo o dai periodi del pacchetto. */
+function departsInMonth(product: TravelPackage, month?: string) {
+  if (!month) return true;
+  const start = `${month}-01`; const end = `${month}-31`;
+  if (product.flights?.length) return product.flights.some((flight) => flight.seatsAvailable > 0 && flight.outboundDate >= start && flight.outboundDate <= end);
+  return (product.periods || []).some((period) => period.startDate <= end && period.endDate >= start);
+}
 export function validSearchDates(start?: string, end?: string) {
   const iso = (value: string) => /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
   return !!start && !!end && iso(start) && iso(end) && end > start;
@@ -20,7 +27,8 @@ function matchesDates(product: TravelPackage, start?: string, end?: string) {
   return true;
 }
 export async function searchCatalog(params: SearchQuery, token?: string | null) {
-  const { check_in, check_out, stars, rooms: roomQuery, ...query } = params;
+  const { check_in, check_out, stars, rooms: roomQuery, mode, month, ...query } = params;
+  if (month && !/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) throw new ApiError(422, { message: "Scegli un mese di partenza valido." });
   if (stars && !/^[1-5]$/.test(stars)) throw new ApiError(422, { message: "Seleziona un numero di stelle valido." });
   let rooms;
   try { rooms = parseSearchRooms(roomQuery); } catch { throw new ApiError(422, { message: "Controlla camere, ospiti ed età dei bambini.", errors: { rooms: ["Scegli da 1 a 4 camere, almeno un adulto e massimo 4 ospiti per camera."] } }); }
@@ -33,6 +41,6 @@ export async function searchCatalog(params: SearchQuery, token?: string | null) 
     const chunk = await Promise.all(result.data.slice(offset, offset + 6).map(item => getPackage(item.slug, token)));
     details.push(...chunk);
   }
-  const data = details.filter(product => matchesDates(product, check_in, check_out) && (!stars || product.hotel?.stars === Number(stars)) && (!rooms || product.category !== "stay" || product.pricing === "rate_sheet" || fitsSearchRooms((product.hotel?.roomTypes || []).map(room => room.maxOccupancy), rooms)));
+  const data = details.filter(product => (mode !== "flight_hotel" || product.bookingModes?.includes("flight_hotel")) && departsInMonth(product, month) && matchesDates(product, check_in, check_out) && (!stars || (product.hotel?.stars ?? 0) >= Number(stars)) && (!rooms || product.category !== "stay" || product.pricing === "rate_sheet" || fitsSearchRooms((product.hotel?.roomTypes || []).map(room => room.maxOccupancy), rooms)));
   return { ...result, data, meta: { ...result.meta, total: data.length, last_page: 1, current_page: 1, per_page: 100 } };
 }

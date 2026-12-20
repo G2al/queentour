@@ -4,11 +4,30 @@ import type { TravelPackage } from "@/app/data/travelPackages";
 export const EMPTY_CART: CartState = { passengers: [], entries: [], insurance_ids: [], price_lock: false };
 export const CART_KEY = "queentour-cart-v2";
 export function itemPassengers(item: CartItem) { return [...new Set(item.rooms ? item.rooms.flatMap((room) => room.passengers) : item.passengers ?? [])]; }
-/** Il backend vuole `age` oppure `birth_date` (§9.1): con la data di nascita l'età non serve più. */
-export function requestPassenger({ age, birth_date, ...rest }: Passenger): Passenger {
-  return birth_date ? { ...rest, birth_date } : { ...rest, age } as Passenger;
+/** Un pacchetto volo + hotel cambia le regole: date di nascita e sesso per tutti, dati completi del 1° adulto, blocca prezzo. */
+export function hasFlightPackage(cart: Pick<CartState, "entries">) { return cart.entries.some((entry) => entry.item.mode === "flight_hotel"); }
+const ADULT_AGE = 18;
+/**
+ * Il backend vuole la data di nascita oppure l'età; senza nessuna delle due il viaggiatore è un adulto.
+ * Solo Land: gli adulti partono con `age: null` (adulto, senza data), i minori con l'età. `birth_place` serve solo al modulo.
+ * Un passeggero senza nessun campo sparirebbe dai dati validati del backend ("Passeggero 1 inesistente"): per questo `age: null`.
+ */
+export function requestPassenger({ age, birth_date, birth_place: ignoredPlace, ...rest }: Passenger): Passenger {
+  void ignoredPlace;
+  if (birth_date) return { ...rest, birth_date };
+  return { ...rest, age: age != null && age < ADULT_AGE ? age : null } as Passenger;
 }
-export function cartRequest(cart: CartState): CartRequest { return { passengers: cart.passengers.map(requestPassenger), items: cart.entries.map((entry) => entry.item), insurance_ids: cart.insurance_ids, price_lock: cart.price_lock }; }
+export function cartRequest(cart: CartState): CartRequest {
+  return { passengers: cart.passengers.map(requestPassenger), items: cart.entries.map((entry) => entry.item), insurance_ids: cart.insurance_ids, price_lock: cart.price_lock && hasFlightPackage(cart) };
+}
+/**
+ * Solo ciò che cambia il prezzo: date, camere, prodotti, età o date di nascita, assicurazioni e blocca prezzo.
+ * Nomi e dati anagrafici restano fuori, così scriverli non fa ripartire il preventivo.
+ */
+export function pricingRequest(cart: CartState): CartRequest {
+  const full = cartRequest(cart);
+  return { ...full, passengers: full.passengers.map(({ birth_date, age }) => (birth_date ? { birth_date } : { age: age ?? null }) as Passenger) };
+}
 /** Primo check-in tra i prodotti del carrello che includono il viaggiatore: è la data a cui si riferisce la sua età. */
 export function passengerCheckIn(cart: CartState, position: number) {
   return cart.entries.filter((entry) => itemPassengers(entry.item).includes(position)).map((entry) => entry.item.check_in ?? entry.item.date ?? "").filter(Boolean).sort()[0] ?? "";
@@ -41,7 +60,7 @@ export function readCart(raw: string | null): CartState {
   if (!raw) return EMPTY_CART;
   const value = JSON.parse(raw) as CartState;
   if (!Array.isArray(value.passengers) || !Array.isArray(value.entries) || value.entries.length > 10 || value.passengers.length > 16) throw new Error("Carrello non valido.");
-  if (!value.passengers.every((person: Passenger) => typeof person.birth_date === "string" && (person.birth_date !== "" || (Number.isInteger(person.age) && person.age! >= 0)))) throw new Error("Viaggiatori non validi.");
+  if (!value.passengers.every((person: Passenger) => typeof person.birth_date === "string" && (person.age == null || (Number.isInteger(person.age) && person.age >= 0)))) throw new Error("Viaggiatori non validi.");
   for (const entry of value.entries) {
     if (!entry?.item || typeof entry.key !== "string" || !entry.product?.slug || !Number.isFinite(entry.item.package_id)) throw new Error("Prodotto non valido.");
     if (itemPassengers(entry.item).some((index) => !Number.isInteger(index) || index < 0 || index >= value.passengers.length)) throw new Error("Assegnazione persone non valida.");

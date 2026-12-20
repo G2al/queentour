@@ -209,3 +209,7 @@
 .searchIntro{width:min(calc(100% - 32px),1400px);margin:35px auto 45px;padding:26px 30px;border:1px solid #dfeae7;border-radius:20px;background:linear-gradient(120deg,#faf3f0,#fff9ec)}
 .searchIntro h1{margin:8px 0;font-size:clamp(26px,3vw,36px);color:#493229;letter-spacing:-.03em}.searchIntro p{margin:0 0 22px;color:#779193;font-size:14px}
 @media(max-width:750px){.searchIntro{width:calc(100% - 24px);padding:22px 14px;margin-top:18px}}
+.searchIssue{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:14px 16px;border:1px solid #f1cdb9;border-radius:12px;background:#fff6f0;color:#5a3a2e}
+.searchIssue svg{flex:none;width:20px;height:20px;margin-top:1px;fill:none;stroke:#c2541f;stroke-width:1.8;stroke-linecap:round}
+.searchIssue strong{display:block;margin-bottom:3px;font-size:14px}
+.searchIssue p{margin:0;color:#6d4c40;font-size:13.5px;line-height:1.5}

@@ -7,7 +7,8 @@ import { CSSProperties, KeyboardEvent, useEffect, useId, useRef, useState } from
 import { createPortal } from "react-dom";
 import styles from "./CustomSelect.module.css";
 
-type Option = { value: string; label: string };
+/** `stars`: numero di stelle disegnate prima dell'etichetta (filtro hotel). */
+type Option = { value: string; label: string; stars?: number };
 type Props = {
   label: string;
   name?: string;
@@ -131,9 +132,9 @@ export default function CustomSelect({ label, name, options, value, defaultValue
     {name && <input type="hidden" name={name} value={currentValue} />}
     <button ref={triggerRef} type="button" role="combobox" aria-expanded={open} aria-controls={`${id}-options`} aria-haspopup="listbox" aria-labelledby={`${id}-label ${id}-value`} aria-activedescendant={open ? `${id}-option-${activeIndex}` : undefined} className={`${styles.trigger} ${open ? styles.open : ""}`} onClick={() => open ? setOpen(false) : openMenu()} onKeyDown={onKeyDown} disabled={!options.length}>
       <span className={styles.label} id={`${id}-label`}>{label}</span>
-      <span className={styles.value} id={`${id}-value`}>{selected?.label ?? "Nessuna opzione"}</span>
+      <span className={styles.value} id={`${id}-value`}>{selected?.stars ? <span className={styles.stars} aria-hidden="true">{"★".repeat(selected.stars)} </span> : null}{selected?.label ?? "Nessuna opzione"}</span>
       <svg className={styles.arrow} viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" /></svg>
     </button>
-    {open && createPortal(<div ref={menuRef} id={`${id}-options`} role="listbox" aria-label={label} className={styles.menu} style={position} onMouseDown={(event) => event.preventDefault()}>{options.map((option, index) => <div role="option" id={`${id}-option-${index}`} key={option.value} aria-selected={option.value === currentValue} className={`${styles.option} ${index === activeIndex ? styles.highlighted : ""} ${option.value === currentValue ? styles.selected : ""}`} onPointerMove={() => setActiveIndex(index)} onClick={() => choose(option)}><span>{option.label}</span>{option.value === currentValue && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>}</div>)}</div>, document.body)}
+    {open && createPortal(<div ref={menuRef} id={`${id}-options`} role="listbox" aria-label={label} className={styles.menu} style={position} onMouseDown={(event) => event.preventDefault()}>{options.map((option, index) => <div role="option" id={`${id}-option-${index}`} key={option.value} aria-selected={option.value === currentValue} className={`${styles.option} ${index === activeIndex ? styles.highlighted : ""} ${option.value === currentValue ? styles.selected : ""}`} onPointerMove={() => setActiveIndex(index)} onClick={() => choose(option)}><span className={styles.optionLabel}>{option.stars ? <span className={styles.stars} aria-hidden="true">{"★".repeat(option.stars)}<span>{"★".repeat(5 - option.stars)}</span></span> : null}<span>{option.label}</span></span>{option.value === currentValue && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>}</div>)}</div>, document.body)}
   </div>, renderLocale);
 }

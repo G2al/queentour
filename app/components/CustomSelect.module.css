@@ -26,3 +26,6 @@
 @media(max-width:720px){.hero .trigger{min-height:82px}.hero .value,.filter .value{font-size:16px}.option{min-height:47px;font-size:16px}.compact .value{font-size:14px}}
 @media(max-width:420px){.hero .trigger{min-height:76px;padding-top:12px;padding-bottom:12px}}
 @media(prefers-reduced-motion:reduce){.menu{animation:none}.trigger,.arrow,.option{transition:none}}
+.optionLabel { display:flex; align-items:center; gap:10px; }
+.stars { flex:none; color:#d9971c; font-size:13px; letter-spacing:1px; }
+.stars span { color:#eadfd8; }

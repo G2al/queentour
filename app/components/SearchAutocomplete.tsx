@@ -5,7 +5,7 @@ import { useLocale } from "./LanguageProvider";
 import { translate } from "@/lib/localize";
 import styles from "./TravelSearch.module.css";
 type Option = { value: string; label: string; detail?: string };
-export default function SearchAutocomplete({ label, name, options, value, onChange, loading = false, freeText = false, hideLabel = false }: { label: string; name: string; options: Option[]; value: string; onChange: (value: string) => void; loading?: boolean; freeText?: boolean; hideLabel?: boolean }) {
+export default function SearchAutocomplete({ label, name, options, value, onChange, loading = false, freeText = false, hideLabel = false, placeholder }: { label: string; name: string; options: Option[]; value: string; onChange: (value: string) => void; loading?: boolean; freeText?: boolean; hideLabel?: boolean; placeholder?: string }) {
   const locale = useLocale(); const t = (text: string) => translate(text, locale);
   const id = useId(); const root = useRef<HTMLDivElement>(null); const input = useRef<HTMLInputElement>(null); const menu = useRef<HTMLDivElement>(null);
   const [typed, setQuery] = useState<string | null>(null);
@@ -22,7 +22,7 @@ export default function SearchAutocomplete({ label, name, options, value, onChan
     return () => { document.removeEventListener("pointerdown", outside); window.removeEventListener("scroll", measure, true); window.removeEventListener("resize", measure); };
   }, [open]);
   const choose = (option: Option) => { choosing.current = true; onChange(option.value); setQuery(null); setOpen(false); input.current?.focus(); choosing.current = false; };
-  return <div ref={root} className={styles.autocomplete}><label className={hideLabel ? styles.hiddenLabel : undefined} htmlFor={id}>{t(label)}</label><input ref={input} id={id} role="combobox" aria-expanded={open} aria-controls={`${id}-options`} aria-autocomplete="list" aria-activedescendant={open && matches[index] ? `${id}-${index}` : undefined} autoComplete="off" placeholder={t(label === "Destinazione" ? "Dove vuoi andare?" : "Nome hotel")} value={query} onFocus={() => { if (!choosing.current) setOpen(true); }} onClick={() => setOpen(true)} onChange={(event) => { setQuery(event.target.value); setOpen(true); setIndex(0); onChange(freeText ? event.target.value : ""); }} onKeyDown={(event) => {
+  return <div ref={root} className={styles.autocomplete}><label className={hideLabel ? styles.hiddenLabel : undefined} htmlFor={id}>{t(label)}</label><input ref={input} id={id} role="combobox" aria-expanded={open} aria-controls={`${id}-options`} aria-autocomplete="list" aria-activedescendant={open && matches[index] ? `${id}-${index}` : undefined} autoComplete="off" placeholder={t(placeholder ?? (label === "Destinazione" ? "Dove vuoi andare?" : "Nome hotel"))} value={query} onFocus={() => { if (!choosing.current) setOpen(true); }} onClick={() => setOpen(true)} onChange={(event) => { setQuery(event.target.value); setOpen(true); setIndex(0); onChange(freeText ? event.target.value : ""); }} onKeyDown={(event) => {
       if (event.key === "ArrowDown" || event.key === "ArrowUp") { event.preventDefault(); setOpen(true); setIndex(current => Math.max(0, Math.min(matches.length - 1, current + (event.key === "ArrowDown" ? 1 : -1)))); }
       else if (event.key === "Enter" && open && matches[index]) { event.preventDefault(); choose(matches[index]); }
       else if (event.key === "Escape" || event.key === "Tab") setOpen(false);

@@ -1,4 +1,5 @@
 import "server-only";
+import { friendlySearchErrors } from "./search-validation";
 import type { TravelPackage, ValidationErrors } from "@/app/data/travelPackages";
 import { ApiError, getPackage, searchStays } from "./api";
 import { sortStayResults, staySearchQuery, type StayResult, type StaySearchParams } from "./stays";
@@ -29,7 +30,7 @@ export async function searchStayHotels(params: StaySearchParams & { stars?: stri
   } catch (error) {
     if (error instanceof ApiError) {
       if (error.status === 429) return { ok: false, status: 429, message: "Hai effettuato molte ricerche ravvicinate. Attendi qualche istante e riprova.", errors: {}, retryAfter: error.retryAfter };
-      if (error.status === 422) return { ok: false, status: 422, message: error.payload.message || "Controlla i dati della ricerca.", errors: error.payload.errors ?? {} };
+      if (error.status === 422) { const [first, ...rest] = friendlySearchErrors(error.payload.errors); return { ok: false, status: 422, message: first ?? "Controlla i dati della ricerca e riprova.", errors: rest.length ? { search: rest } : {} }; }
       return { ok: false, status: error.status, message: error.status >= 500 ? "La ricerca degli hotel non è momentaneamente disponibile. Riprova tra poco." : error.payload.message || "Ricerca non riuscita.", errors: {} };
     }
     console.error(error);

@@ -29,7 +29,7 @@ type Coins = { balance: number; icon: string | null } | null;
 /** Saldo Queen Coins dell'agenzia: porta alla pagina Wallet. */
 function CoinsLink({ coins, className, onClick, tabIndex }: { coins: NonNullable<Coins>; className: string; onClick?: () => void; tabIndex?: number }) {
   return <Link href="/area-agenzie/wallet" className={className} onClick={onClick} tabIndex={tabIndex} aria-label={`Wallet Queen Coins: ${coins.balance} coins`}>
-    {coins.icon ? <Image src={coins.icon} alt="" width={20} height={20} unoptimized /> : <span className={styles.coinFallback} aria-hidden="true">Q</span>}
+    {coins.icon ? <span className={styles.coinIcon} aria-hidden="true"><Image src={coins.icon} alt="" width={16} height={16} unoptimized /></span> : <span className={styles.coinFallback} aria-hidden="true">Q</span>}
     <span>{new Intl.NumberFormat("it-IT").format(coins.balance)}</span>
   </Link>;
 }

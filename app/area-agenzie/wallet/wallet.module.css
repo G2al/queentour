@@ -19,11 +19,3 @@
   .list li { grid-template-columns: 1fr auto; gap: 4px 12px; }
   .reason { grid-column: 1 / -1; grid-row: 2; }
 }
-
-/* Riquadro del saldo in verde: la grafica del coin risalta sul fondo scuro. */
-.balanceCard { border-color: #1f7a4d; background: radial-gradient(circle at 12% 20%, rgb(255 255 255 / 14%), transparent 45%), linear-gradient(135deg, #1f8a55 0%, #146b41 55%, #0f5232 100%); box-shadow: 0 18px 50px rgb(15 82 50 / 28%); }
-.balanceCard .label { color: #bfe8cf; }
-.balanceCard .balance { color: #fff; }
-.balanceCard .value { color: #d9f2e3; }
-.balanceCard .coin { filter: drop-shadow(0 12px 22px rgb(0 0 0 / 30%)); }
-.balanceCard .note { color: #eafaf0; background: rgb(255 255 255 / 12%); }

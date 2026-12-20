@@ -164,5 +164,11 @@ export type AgencyUser = {
   created_at: string;
 };
 
+/** true solo per un utente collegato a un'agenzia: amministratori e operatori del backend non hanno l'area agenzie. */
+export function isAgencyUser(user: { agency?: unknown } | null | undefined): user is AgencyUser {
+  const agency = user?.agency as { id?: unknown } | null | undefined;
+  return !!agency && typeof agency === "object" && agency.id != null;
+}
+
 export type AuthResponse = { token: string; token_type: "Bearer"; user: AgencyUser };
 export type ValidationErrors = Record<string, string[]>;

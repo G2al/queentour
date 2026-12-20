@@ -1,6 +1,7 @@
 import "server-only";
 import { ApiError, getAgencyCoins, getAgencyProfile, getPackage, getPackageFilters, getPackages, type PackageQuery } from "@/lib/api";
 import { getAgencyToken } from "@/lib/session";
+import { isAgencyUser } from "@/app/data/travelPackages";
 
 export async function getServerPackages(params: PackageQuery = {}) {
   const token = await getAgencyToken();
@@ -24,7 +25,11 @@ export async function getCurrentAgency() {
 export async function getAgencySession() {
   const token = await getAgencyToken();
   if (!token) return { user: null, invalid: false };
-  try { return { user: await getAgencyProfile(token), invalid: false }; }
+  try {
+    const user = await getAgencyProfile(token);
+    // Un account senza agenzia (es. amministratore) non ha sessione nell'area agenzie: il cookie va tolto.
+    return isAgencyUser(user) ? { user, invalid: false } : { user: null, invalid: true };
+  }
   catch (error) { return { user: null, invalid: error instanceof ApiError && error.status === 401 }; }
 }
 

@@ -266,3 +266,14 @@
   .stayInfo { width: calc(100% - 24px); margin: 60px auto 70px; }
 }
 @media (prefers-reduced-motion: reduce) { .pageEnter .stayBooking, .pageEnter .stayInfo { animation: none; } .heroCta { transition: none; } }
+
+/* Politica e note dell'hotel: chiuse, si aprono con un clic */
+.policyDetails { max-width: 760px; margin-top: 14px; border: 1px solid #efe4df; border-radius: 14px; background: #fbf8f7; }
+.policyDetails summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 0 20px; color: #3e2a23; font-size: 15px; font-weight: 700; list-style: none; cursor: pointer; }
+.policyDetails summary::-webkit-details-marker { display: none; }
+.policyDetails summary::after { width: 9px; height: 9px; border-right: 2px solid #9a6d5b; border-bottom: 2px solid #9a6d5b; content: ""; transform: rotate(45deg) translateY(-3px); transition: transform 180ms cubic-bezier(.23, 1, .32, 1); }
+.policyDetails[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+.policyDetails summary:focus-visible { outline: 3px solid rgb(var(--brand-deep-rgb) / 30%); outline-offset: 2px; border-radius: 14px; }
+.policyDetails > p { margin: 0; padding: 0 20px 8px; color: #687278; font-size: 13.5px; line-height: 1.6; }
+.policyDetails > p:last-child { padding-bottom: 18px; }
+.policyIntro { color: #8a6e64 !important; font-style: italic; }

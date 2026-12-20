@@ -107,3 +107,18 @@
   .option, .quote, .radio, .extra { transition: none; }
   .added { animation: none; }
 }
+
+/* Date con lo stesso calendario della ricerca, ospiti accanto */
+.dates { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+.range { min-width: 0; }
+@media (max-width: 720px) { .dates { grid-template-columns: minmax(0, 1fr); } .range, .guests { grid-column: 1 / -1; } }
+/* Regole d'età: chiuse, si aprono con un clic (aperte se un ragazzo paga come adulto) */
+.rules { display: block; padding: 0; }
+.rules summary { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 16px; list-style: none; cursor: pointer; }
+.rules summary::-webkit-details-marker { display: none; }
+.rules summary::after { width: 8px; height: 8px; margin-left: auto; border-right: 2px solid #b08a76; border-bottom: 2px solid #b08a76; content: ""; transform: rotate(45deg) translateY(-3px); transition: transform 180ms cubic-bezier(.23, 1, .32, 1); }
+.rules[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+.rules summary:focus-visible { outline: 3px solid rgb(var(--brand-deep-rgb) / 30%); outline-offset: 2px; border-radius: 14px; }
+.rules > div { padding: 0 16px 14px 46px; }
+.rulesIcon { display: grid; }
+.sharedNote { margin: -2px 0 12px; padding: 10px 14px; border-radius: 10px; color: #7a4f0b; background: #fff6e2; font-size: 13px; line-height: 1.5; }

@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { localize } from "@/lib/localize";
 import { longDate, monthStart, monthTitle, monthWeeks, nightsBetween, shiftDays, shortDate } from "@/lib/calendar";
 import { useLocale } from "./LanguageProvider";
+import { revealBelow } from "@/lib/reveal";
 import styles from "./DateRangePicker.module.css";
 
 type Props = {
@@ -37,7 +38,8 @@ export default function DateRangePicker({ checkIn, checkOut, onChange, min, maxN
   const lastCheckOut = choosingEnd ? shiftDays(checkIn, maxNights) : "";
   const nights = checkIn && checkOut ? nightsBetween(checkIn, checkOut) : 0;
 
-  // Posizione sotto il campo; su telefono il calendario occupa la parte bassa dello schermo.
+  // Sempre sotto il campo: se non c'è spazio la pagina scorre quanto basta (revealBelow).
+  // Su telefono il calendario è un foglio a tutta larghezza dal basso.
   useEffect(() => {
     if (!open) return;
     const measure = () => {
@@ -46,14 +48,14 @@ export default function DateRangePicker({ checkIn, checkOut, onChange, min, maxN
       const rect = trigger.current?.getBoundingClientRect();
       if (!rect || !isWide) { setPosition({}); return; }
       const width = Math.min(680, window.innerWidth - 24);
-      const below = window.innerHeight - rect.bottom;
-      const top = below > 430 || rect.top < 430 ? rect.bottom + 8 : Math.max(12, rect.top - 438);
-      setPosition({ top, left: Math.max(12, Math.min(rect.left, window.innerWidth - width - 12)), width });
+      const top = rect.bottom + 8;
+      setPosition({ top, left: Math.max(12, Math.min(rect.left, window.innerWidth - width - 12)), width, maxHeight: Math.max(320, window.innerHeight - top - 12), overflowY: "auto" });
     };
     const outside = (event: PointerEvent) => { const target = event.target as Node; if (!panel.current?.contains(target) && !trigger.current?.contains(target)) onOpenChange(false); };
     measure();
+    const frame = requestAnimationFrame(() => { if (window.innerWidth > 720 && trigger.current && panel.current) revealBelow(trigger.current, panel.current.scrollHeight); });
     window.addEventListener("resize", measure); window.addEventListener("scroll", measure, true); document.addEventListener("pointerdown", outside);
-    return () => { window.removeEventListener("resize", measure); window.removeEventListener("scroll", measure, true); document.removeEventListener("pointerdown", outside); };
+    return () => { cancelAnimationFrame(frame); window.removeEventListener("resize", measure); window.removeEventListener("scroll", measure, true); document.removeEventListener("pointerdown", outside); };
   }, [open, onOpenChange]);
 
   // All'apertura il calendario parte dal mese dell'arrivo e mette il fuoco sul giorno scelto.

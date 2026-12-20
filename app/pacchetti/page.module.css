@@ -213,3 +213,10 @@
 .searchIssue svg{flex:none;width:20px;height:20px;margin-top:1px;fill:none;stroke:#c2541f;stroke-width:1.8;stroke-linecap:round}
 .searchIssue strong{display:block;margin-bottom:3px;font-size:14px}
 .searchIssue p{margin:0;color:#6d4c40;font-size:13.5px;line-height:1.5}
+
+/* Ricerca hotel: riepilogo, risultati, rimando al resto del catalogo */
+.staySearch > .searchIssue { width: min(calc(100% - 64px), 1360px); margin: 14px auto 0; }
+.otherOffers { width: min(calc(100% - 64px), 1360px); margin: 26px auto 0; padding: 16px 20px; border: 1px dashed #e8d3c8; border-radius: 14px; color: #6d4c40; font-size: 14px; text-align: center; }
+.otherOffers a { margin-left: 4px; color: var(--brand-deep-dark); font-weight: 750; text-underline-offset: 3px; }
+@media (max-width: 760px) { .staySearch > .searchIssue, .otherOffers { width: calc(100% - 24px); } }
+.staySearch > .customTrip { margin-top: 64px; }

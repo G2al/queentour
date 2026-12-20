@@ -14,7 +14,9 @@ import { isStayOffer, offerDuration, packageCover } from "@/lib/offers";
 import PackagePrice from "@/app/components/booking/PackagePrice";
 import BookingConfigurator from "@/app/components/booking/BookingConfigurator";
 import StayConfigurator from "@/app/components/booking/StayConfigurator";
-import { money, italianDate } from "@/lib/format";
+import { money, italianDate, todayRome } from "@/lib/format";
+import { nightsBetween, shortDate } from "@/lib/calendar";
+import { checkSearchDates } from "@/lib/search-validation";
 
 const formatPrice = money;
 const formatDate = italianDate;
@@ -58,6 +60,11 @@ export default async function PackageDetailPage({ params, searchParams }: PagePr
   const hotelBlock = hotel && hotelDetails && <section className={styles.block}><span className={styles.sectionEyebrow}>Il tuo hotel</span><h2>{hotel.name}</h2>{hotel.stars != null && hotel.stars > 0 && <p className={styles.hotelStars} aria-label={`${hotel.stars} stelle`}>{"★".repeat(Math.min(5, hotel.stars))}</p>}{hotel.address && <p className={styles.priceListIntro}>{hotel.address}</p>}{hotel.description && <p className={styles.priceListIntro}>{hotel.description}</p>}{hotel.amenities.length > 0 && <div className={styles.highlights}>{hotel.amenities.map((amenity) => <div key={amenity}><strong>{amenity}</strong></div>)}</div>}</section>;
   const gallery = travelPackage.gallery && travelPackage.gallery.length > 0 && <section className={styles.block}><span className={styles.sectionEyebrow}>La proposta in immagini</span><div className={styles.gallery}>{travelPackage.gallery.map((src, index) => <a href={src} key={`${src}-${index}`} target="_blank" rel="noreferrer"><Image src={src} alt={`${travelPackage.title} · foto ${index + 1}`} width={500} height={340} sizes="(max-width: 700px) 50vw, 300px" /></a>)}</div></section>;
 
+  // Date già scelte nella ricerca: in alto si mostrano quelle, non il prezzo "da … a notte".
+  const stayDates = rateSheet && read("check_in") && read("check_out") && checkSearchDates(read("check_in"), read("check_out"), todayRome()).ok ? { checkIn: read("check_in"), checkOut: read("check_out") } : null;
+  const stayNights = stayDates ? nightsBetween(stayDates.checkIn, stayDates.checkOut) : 0;
+  const ratePolicy = rateSheet && (travelPackage.cancellationPolicy || travelPackage.notes) && <section className={styles.block}><span className={styles.sectionEyebrow}>Informazioni utili</span><h2>Prima di partire</h2>{travelPackage.cancellationPolicy && <details className={styles.policyDetails}><summary>Politica di cancellazione dell’hotel</summary><p className={styles.policyIntro}>Testo originale del listino. Le penali calcolate per le tue date compaiono nel riepilogo, alla voce «Penali di cancellazione».</p>{travelPackage.cancellationPolicy.split("\n").filter((line) => line.trim()).map((line, index) => <p key={index}>{line}</p>)}</details>}{travelPackage.notes && <details className={styles.policyDetails}><summary>Note</summary><p>{travelPackage.notes}</p></details>}</section>;
+
   if (rateSheet) return localize(<main className={styles.pageEnter}>
     <section className={`${styles.hero} ${styles.heroCompact}`}>
       <div className={styles.imageWrap}>{cover ? <Image src={cover} alt={hotel?.name || travelPackage.title} fill priority sizes="(max-width: 760px) 92vw, 50vw" /> : <span className={styles.imagePlaceholder} aria-hidden="true">{(hotel?.name || travelPackage.title).slice(0, 1)}</span>}{travelPackage.badge && <span className={styles.imageBadge}>{travelPackage.badge}</span>}</div>
@@ -70,15 +77,14 @@ export default async function PackageDetailPage({ params, searchParams }: PagePr
         {descriptionParagraphs.length > 0 && <div className={styles.description}>{descriptionParagraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>}
         <div className={styles.quickFacts}>
           {travelPackage.board && <div><span>Trattamento</span><strong>{travelPackage.board}</strong></div>}
-          <div><span>Soggiorno</span><strong>Scegli tu le date</strong></div>
+          <div><span>Soggiorno</span><strong>{stayDates ? `${shortDate(stayDates.checkIn, renderLocale)} → ${shortDate(stayDates.checkOut, renderLocale)} · ${stayNights} ${stayNights === 1 ? "notte" : "notti"}` : "Scegli tu le date"}</strong></div>
         </div>
-        <div className={styles.packagePrice}><PackagePrice product={travelPackage} /></div>
-        <a href="#prenota" className={styles.heroCta}>Scegli date e camere<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg></a>
+        {!stayDates && <div className={styles.packagePrice}><PackagePrice product={travelPackage} /></div>}
+        <a href="#prenota" className={styles.heroCta}>{stayDates ? "Scegli la camera" : "Scegli date e camere"}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg></a>
       </div>
     </section>
     <section className={styles.stayBooking} id="prenota" aria-label="Prenota il soggiorno"><StayConfigurator product={travelPackage} initial={{ check_in: read("check_in"), check_out: read("check_out"), rooms: read("rooms") }} /></section>
-    {(gallery || hotelBlock || policy) && <div className={styles.stayInfo}>{gallery}{hotelBlock}{policy}</div>}
-    <section className={styles.morePackages}><div><span>Continua a esplorare</span><h2>Altre esperienze in Egitto</h2></div><Link href="/pacchetti">Torna a tutte le proposte <span>→</span></Link></section>
+    {(gallery || hotelBlock || ratePolicy) && <div className={styles.stayInfo}>{gallery}{hotelBlock}{ratePolicy}</div>}
   </main>, renderLocale);
 
   return localize(<main className={styles.pageEnter}>

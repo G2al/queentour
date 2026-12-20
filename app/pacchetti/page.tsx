@@ -1,6 +1,7 @@
 import { localize } from "@/lib/localize";
 import { getLocale } from "@/lib/server-locale";
 import type { Metadata } from "next";
+import Link from "next/link";
 import PackageCatalog from "./PackageCatalog";
 import { getServerPackageFilters } from "@/lib/server-api";
 import SearchTabs from "@/app/components/search/SearchTabs";
@@ -13,6 +14,8 @@ import { parseSearchRooms } from "@/lib/search-guests";
 import { canSearchStays } from "@/lib/stays";
 import { checkSearchDates } from "@/lib/search-validation";
 import { todayRome } from "@/lib/format";
+import { nightsBetween, shortDate } from "@/lib/calendar";
+import StaySearchBar from "@/app/components/StaySearchBar";
 
 export const metadata: Metadata = {
   title: "Hurghada: hotel, transfer ed escursioni | Queen Travel",
@@ -52,25 +55,43 @@ export default async function PackagesPage({ searchParams }: PageProps<"/pacchet
     getServerPackageFilters(),
     searchStaysNow ? searchStayHotels({ ...(stayQuery as Parameters<typeof searchStayHotels>[0]), stars: selectedFilters.stars, search: selectedFilters.search }, token) : null,
   ]);
+  const issueBox = issues.length > 0 && <div className={styles.searchIssue} role="alert"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7.5v5.5M12 16.5h.01" /></svg><div><strong>Controlla la ricerca</strong>{issues.map(issue => <p key={issue}>{issue}</p>)}<p>Intanto ti mostriamo tutte le proposte disponibili.</p></div></div>;
+  const customTrip = <section className={styles.customTrip} aria-label="Egitto su misura">
+    <div>
+      <span>La tua combinazione ideale</span>
+      <h2>Hotel, transfer, escursioni. Scegli tu.</h2>
+      <p>Dicci date, numero di ospiti e stile di soggiorno: creeremo una proposta chiara e personalizzata, con i servizi che scegli tu.</p>
+    </div>
+    <a href="https://wa.me/3908119348460?text=Ciao%20Queen%20Travel%2C%20vorrei%20creare%20un%20viaggio%20su%20misura." target="_blank" rel="noreferrer">
+      Parla con uno specialista Egitto
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg>
+    </a>
+  </section>;
+
+  // Ricerca hotel con date e ospiti: riepilogo compatto e subito i risultati, senza il catalogo con i filtri laterali.
+  if (stays && canSearchStays(stayQuery)) {
+    const nights = nightsBetween(stayQuery.check_in, stayQuery.check_out);
+    const guests = stayQuery.rooms.reduce((sum, room) => sum + room.adults + room.children.length, 0);
+    const where = filters?.destinations.find((item) => item.slug === stayQuery.destination)?.name ?? "Tutte le destinazioni";
+    const when = `${shortDate(stayQuery.check_in, renderLocale)} → ${shortDate(stayQuery.check_out, renderLocale)} · ${nights} ${nights === 1 ? "notte" : "notti"}`;
+    const who = `${stayQuery.rooms.length} ${stayQuery.rooms.length === 1 ? "camera" : "camere"} · ${guests} ${guests === 1 ? "ospite" : "ospiti"}`;
+    const params = { destination: selectedFilters.destination, check_in: selectedFilters.check_in, check_out: selectedFilters.check_out, rooms: selectedFilters.rooms, stars: selectedFilters.stars, search: selectedFilters.search };
+    return localize(<main className={styles.staySearch}>
+      <StaySearchBar where={where} when={when} who={who}><SearchTabs filterOptions={filters} initial={selectedFilters} compact defaultTab="hotel" /></StaySearchBar>
+      {issueBox}
+      <StayResults outcome={stays} query={stayQuery} params={params} stars={selectedFilters.stars} search={selectedFilters.search} />
+      <p className={styles.otherOffers}>Cerchi anche volo + hotel o esperienze? <Link href="/pacchetti">Vedi tutte le proposte in Egitto</Link></p>
+      {customTrip}
+    </main>, renderLocale);
+  }
+
   return localize((
     <main>
-      <section className={styles.searchIntro}><div><span className={styles.eyebrow}>Queen Travel · Egitto</span><h1>Il viaggio che stavi cercando.</h1><p>Modifica la ricerca e scopri le proposte disponibili.</p></div><SearchTabs filterOptions={filters} initial={selectedFilters} compact defaultTab={selectedFilters.mode === "flight_hotel" ? "pacchetti" : "hotel"} />{issues.length > 0 && <div className={styles.searchIssue} role="alert"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7.5v5.5M12 16.5h.01" /></svg><div><strong>Controlla la ricerca</strong>{issues.map(issue => <p key={issue}>{issue}</p>)}<p>Intanto ti mostriamo tutte le proposte disponibili.</p></div></div>}</section>
-
-      {stays && canSearchStays(stayQuery) && <StayResults outcome={stays} query={stayQuery} />}
+      <section className={styles.searchIntro}><div><span className={styles.eyebrow}>Queen Travel · Egitto</span><h1>Il viaggio che stavi cercando.</h1><p>Modifica la ricerca e scopri le proposte disponibili.</p></div><SearchTabs filterOptions={filters} initial={selectedFilters} compact defaultTab={selectedFilters.mode === "flight_hotel" ? "pacchetti" : "hotel"} />{issueBox}</section>
 
       <PackageCatalog key={JSON.stringify(selectedFilters)} initialData={packages} filterOptions={filters} selectedFilters={selectedFilters} />
 
-      <section className={styles.customTrip} aria-label="Egitto su misura">
-        <div>
-          <span>La tua combinazione ideale</span>
-          <h2>Hotel, transfer, escursioni. Scegli tu.</h2>
-          <p>Dicci date, numero di ospiti e stile di soggiorno: creeremo una proposta chiara e personalizzata, con i servizi che scegli tu.</p>
-        </div>
-        <a href="https://wa.me/3908119348460?text=Ciao%20Queen%20Travel%2C%20vorrei%20creare%20un%20viaggio%20su%20misura." target="_blank" rel="noreferrer">
-          Parla con uno specialista Egitto
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" /></svg>
-        </a>
-      </section>
+      {customTrip}
     </main>
   ), renderLocale);
 }

@@ -18,6 +18,7 @@ import { useStaySearch } from "./useStaySearch";
 import { ErrorSummary, FieldErrors } from "./BookingFields";
 import { CancellationList, StayStatusNotice } from "./StayInfo";
 import GuestSelector from "../GuestSelector";
+import DateRangePicker from "../DateRangePicker";
 import PlaneLoader from "../PlaneLoader";
 import styles from "./booking.module.css";
 import ui from "./StayConfigurator.module.css";
@@ -67,28 +68,27 @@ function AgeRules({ rules, rooms }: { rules: HotelAgeRules; rooms: SearchRoom[] 
   const renderLocale = useRenderLocale();
   const teens = rooms.flatMap((room, index) => room.children.filter((age): age is number => age != null && age >= rules.adultFromAge && age < GUEST_ADULT_FROM_AGE).map((age) => ({ room: index + 1, age })));
   const bands = childBandsText(rules);
-  return localize(<div className={ui.rules}>
-    <span className={ui.rulesIcon} aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></svg></span>
+  return localize(<details className={ui.rules} open={teens.length > 0 || undefined}>
+    <summary><span className={ui.rulesIcon} aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></svg></span><strong>Come contano le età in questo hotel</strong></summary>
     <div>
-      <strong>Come contano le età in questo hotel</strong>
       <p>Dai {rules.adultFromAge} anni si paga la quota adulto{bands ? `. Tariffe bambini fino a ${rules.childMaxAge} anni: ${bands}` : ""}. Il prezzo lo calcoliamo noi in base all’età che hai indicato.</p>
       {teens.length > 0 && <p className={ui.rulesHighlight}>{teens.map(({ room, age }) => `Camera ${room}: il ragazzo di ${age} anni paga come adulto`).join(" · ")}.</p>}
       {rules.provisional && <p className={ui.rulesNote}>Regole in attesa di conferma da parte dell’hotel.</p>}
     </div>
-  </div>, renderLocale);
+  </details>, renderLocale);
 }
 
-function OptionCard({ option, name, checked, disabled, nights, occupancy, onSelect, locale }: { option: StayOption; name: string; checked: boolean; disabled: boolean; nights: number; occupancy?: string; onSelect: () => void; locale: string }) {
+function OptionCard({ option, name, checked, disabled, nights, shared, onSelect, locale }: { option: StayOption; name: string; checked: boolean; disabled: boolean; nights: number; shared: string[]; onSelect: () => void; locale: string }) {
   const scarce = option.status === "available" && option.availableRooms > 0 && option.availableRooms <= 3;
   return <label className={ui.option} data-checked={checked} data-status={option.status} data-disabled={disabled}>
     <input type="radio" name={name} value={option.roomTypeId} checked={checked} disabled={disabled} onChange={onSelect} />
     <span className={ui.radio} aria-hidden="true" />
     <span className={ui.optionBody}>
       <span className={ui.optionHead}><strong>{option.name}</strong><span className={styles.statusBadge} data-status={option.status}>{stayStatusLabel[option.status]}</span></span>
-      <span className={ui.optionMeta}>{option.board}{occupancy ? ` · Ospita ${occupancy}` : ""}</span>
+      <span className={ui.optionMeta}>{option.board}</span>
       {scarce && <span className={ui.scarce}>{option.availableRooms === 1 ? "Ultima camera libera" : `Ancora ${option.availableRooms} camere libere`}</span>}
       {option.mandatorySupplements.length > 0 && <span className={ui.optionMeta}>Include {option.mandatorySupplements.map((item) => `${supplementLabel(item, locale)} del ${italianDate(item.date)} (${money(item.total, option.currency)})`).join(", ")}</span>}
-      {option.status !== "available" && option.reasons.map((reason) => <span className={styles.reason} key={reason}>{reason}</span>)}
+      {option.status !== "available" && option.reasons.filter((reason) => !shared.includes(reason)).map((reason) => <span className={styles.reason} key={reason}>{reason}</span>)}
     </span>
     <span className={ui.optionPrice}>{option.total != null ? <><strong>{money(option.total, option.currency)}</strong><small>totale {nightsText(nights)}</small></> : <small>—</small>}</span>
   </label>;
@@ -111,6 +111,7 @@ export default function StayConfigurator({ product, initial, editing, onSaved }:
     try { return parseSearchRooms(initial?.rooms) ?? defaultSearchRooms(); } catch { return defaultSearchRooms(); }
   });
   const [guestsOpen, setGuestsOpen] = useState(false);
+  const [datesOpen, setDatesOpen] = useState(false);
   const [choice, setChoice] = useState<(number | null)[]>(() => editing?.item.rooms?.map((room) => room.room_type_id) ?? []);
   const [optional, setOptional] = useState<string[]>(() => editing?.item.optional_supplements ?? []);
   const [sameTravellers, setSameTravellers] = useState(true);
@@ -186,8 +187,7 @@ export default function StayConfigurator({ product, initial, editing, onSaved }:
       <section className={ui.card} aria-labelledby="stay-step-1">
         <header className={ui.stepHead}><span className={ui.stepNumber}>1</span><div><h2 id="stay-step-1">Date e ospiti</h2><p>Solo hotel, volo escluso. Prezzi dal listino dell’hotel per le tue date.</p></div></header>
         <div className={ui.dates}>
-          <label className={styles.field}><span>Arrivo</span><input type="date" required min={firstCheckIn} max={lastCheckOut ? addDays(lastCheckOut, -1) : undefined} value={checkIn} onChange={(event) => { touch(); setCheckIn(event.target.value); if (checkOut && checkOut <= event.target.value) setCheckOut(""); }} /></label>
-          <label className={styles.field}><span>Partenza</span><input type="date" required min={checkIn ? addDays(checkIn, 1) : addDays(firstCheckIn, 1)} max={[checkIn ? addDays(checkIn, maxNights) : "", lastCheckOut ?? ""].filter(Boolean).sort()[0]} value={checkOut} onChange={(event) => { touch(); setCheckOut(event.target.value); }} /></label>
+          <div className={ui.range}><DateRangePicker checkIn={checkIn} checkOut={checkOut} min={firstCheckIn} maxNights={maxNights} open={datesOpen} onOpenChange={setDatesOpen} onChange={(nextIn, nextOut) => { touch(); setCheckIn(nextIn); setCheckOut(nextOut); }} /></div>
           <div className={ui.guests}><GuestSelector rooms={rooms} onChange={(next) => { touch(); setRooms(next); }} open={guestsOpen} onOpenChange={setGuestsOpen} error={missingAge} note={hotelRules ? `In questo hotel si paga come adulto dai ${hotelRules.adultFromAge} anni.` : undefined} /></div>
         </div>
         {dateError && <p className={styles.errorText} role="alert">{dateError}</p>}
@@ -209,11 +209,15 @@ export default function StayConfigurator({ product, initial, editing, onSaved }:
             {rooms.map((room, roomIndex) => {
               const { fitting, excluded } = roomOptions[roomIndex];
               const teens = teensAsAdults(room.children, hotelRules);
+              // Motivi uguali per tutte le camere (es. release superato): si scrivono una volta sola, sopra l'elenco.
+              const pending = fitting.filter((option) => option.status !== "available");
+              const shared = pending.length > 1 ? pending[0].reasons.filter((reason) => pending.every((option) => option.reasons.includes(reason))) : [];
               return <fieldset className={ui.roomGroup} key={roomIndex}>
                 <legend className={ui.roomLegend}>{rooms.length > 1 && <span>Camera {roomIndex + 1}</span>}{guestsText(room)}</legend>
                 {teens > 0 && <p className={ui.roomNote}>Per l’hotel {teens === 1 ? "il ragazzo conta" : `${teens} ragazzi contano`} come {teens === 1 ? "adulto" : "adulti"}: le camere qui sotto tengono già conto di questo.</p>}
+                {shared.length > 0 && <p className={ui.sharedNote}>{pending.length === fitting.length ? "Per queste date tutte le camere sono su richiesta: " : "Alcune camere sono su richiesta: "}{shared.join(" ")}</p>}
                 {fitting.length > 0 ? <div className={ui.options} role="radiogroup" aria-label={`Camera ${roomIndex + 1}`}>
-                  {fitting.map((option) => <OptionCard key={option.roomTypeId} option={option} name={`room-${roomIndex}`} checked={selected[roomIndex]?.roomTypeId === option.roomTypeId} disabled={option.status === "unavailable"} nights={nights} occupancy={occupancyText(option)} locale={renderLocale} onSelect={() => pick(roomIndex, option.roomTypeId)} />)}
+                  {fitting.map((option) => <OptionCard key={option.roomTypeId} option={option} name={`room-${roomIndex}`} checked={selected[roomIndex]?.roomTypeId === option.roomTypeId} disabled={option.status === "unavailable"} nights={nights} shared={shared} locale={renderLocale} onSelect={() => pick(roomIndex, option.roomTypeId)} />)}
                 </div> : <p className={styles.notice}>Nessuna camera di questo hotel può ospitare {guestsText(room)}. Prova a dividere gli ospiti in più camere.</p>}
                 {excluded.length > 0 && <details className={ui.excluded}><summary>{plural(excluded.length, "camera non adatta", "camere non adatte")} a questi ospiti</summary><ul>{excluded.map((option) => <li key={option.roomTypeId}><strong>{option.name}</strong><span>{option.reasons[0] ?? (occupancyText(option) ? `Ospita ${occupancyText(option)}.` : "")}</span></li>)}</ul></details>}
                 <FieldErrors errors={preview.error?.errors} path={`items.0.rooms.${roomIndex}`} /><FieldErrors errors={preview.error?.errors} path={`items.0.rooms.${roomIndex}.room_type_id`} />
@@ -261,7 +265,7 @@ export default function StayConfigurator({ product, initial, editing, onSaved }:
           {missing.length > 0 && !busy && <ul className={ui.missing}>{missing.map((item) => <li key={item}>{item}</li>)}</ul>}
           {matches && !editing && cart.passengers.length > 0 && <label className={styles.check}><input type="checkbox" checked={sameTravellers} onChange={(event) => setSameTravellers(event.target.checked)} /><span>Sono gli stessi viaggiatori già nel carrello</span></label>}
         </>}
-        {!editing && <ol className={ui.how}>
+        {!editing && !saved && <ol className={ui.how}>
           <li><strong>Scegli le camere</strong>: il prezzo è calcolato sul listino dell’hotel per le tue date.</li>
           <li><strong>Aggiungi al carrello</strong>: non paghi nulla e non blocchi ancora le camere.</li>
           <li><strong>Nel carrello</strong> inserisci i dati dei viaggiatori e chiedi un preventivo, un’opzione o la conferma.</li>

@@ -61,6 +61,6 @@
 @keyframes open { from { opacity: 0; transform: translateY(-4px) scale(.985); } }
 @keyframes sheet { from { transform: translateY(100%); } }
 @keyframes fade { from { opacity: 0; } }
-@media (max-width: 720px) { .part strong, .flexibleText { font-size: 15px; } .cell { height: 46px; } .cell button { width: 42px; height: 42px; font-size: 15px; } }
+@media (max-width: 720px) { .part strong, .flexibleText { font-size: 14px; } .value { gap: 6px; } .nights { padding: 3px 7px; font-size: 10.5px; } .cell { height: 46px; } .cell button { width: 42px; height: 42px; font-size: 15px; } }
 @media (prefers-reduced-motion: reduce) { .panel, .sheet, .backdrop { animation: none; } .cell::before, .cell button, .nav, .done, .trigger { transition: none; } }
 .labelRow { display: flex; min-height: 16px; align-items: center; justify-content: space-between; gap: 10px; }

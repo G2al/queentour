@@ -6,7 +6,7 @@
   padding: 24px;
   place-items: center;
   overflow-y: auto;
-  background: rgb(16 11 9 / 70%);
+  background: rgb(10 13 12 / 70%);
   backdrop-filter: blur(9px);
   animation: backdropIn 180ms ease both;
 }
@@ -35,9 +35,9 @@
   height: 42px;
   padding: 0;
   place-items: center;
-  border: 1px solid #ede8e6;
+  border: 1px solid #e7eae9;
   border-radius: 50%;
-  color: #1a1412;
+  color: #131715;
   background: #ffffff;
   box-shadow: 0 7px 18px rgb(0 0 0 / 8%);
   cursor: pointer;
@@ -46,7 +46,7 @@
 
 .close:hover {
   color: #ffffff;
-  background: var(--brand-bronze);
+  background: var(--brand-deep);
   transform: rotate(6deg);
 }
 
@@ -66,7 +66,7 @@
   color: #ffffff;
   background:
     radial-gradient(circle at 90% 12%, rgb(255 255 255 / 20%), transparent 30%),
-    linear-gradient(145deg, #c74211, #bb2b00 55%, #a33107);
+    linear-gradient(145deg, #13896e, #077a62 55%, #086e58);
 }
 
 .intro::after {
@@ -169,7 +169,7 @@
 
 .panelHeading h3 {
   margin: 8px 0 0;
-  color: #191311;
+  color: #121614;
   font-size: 24px;
   font-weight: 750;
   line-height: 1.15;
@@ -201,11 +201,11 @@
 .field select,
 .field textarea {
   width: 100%;
-  border: 1px solid #ece6e4;
+  border: 1px solid #e5e8e7;
   border-radius: 13px;
   outline: none;
-  color: #1c1715;
-  background: #fbf9f8;
+  color: #161918;
+  background: #f8faf9;
   font: inherit;
   font-size: 12px;
   transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
@@ -228,7 +228,7 @@
 .field textarea:focus {
   border-color: var(--brand-bronze);
   background: #ffffff;
-  box-shadow: 0 0 0 4px rgb(var(--brand-bronze-rgb) / 10%);
+  box-shadow: 0 0 0 4px rgb(var(--brand-deep-rgb) / 10%);
 }
 
 .actions {
@@ -261,7 +261,7 @@
   border: 0;
   color: #ffffff;
   background: var(--brand-action);
-  box-shadow: 0 10px 22px rgb(var(--brand-bronze-rgb) / 22%);
+  box-shadow: 0 10px 22px rgb(var(--brand-deep-rgb) / 22%);
   transition: box-shadow 180ms ease, transform 180ms ease, opacity 180ms ease;
 }
 
@@ -284,7 +284,7 @@
 
 .nextButton:hover:not(:disabled),
 .submitButton:hover {
-  box-shadow: 0 14px 28px rgb(var(--brand-bronze-rgb) / 32%);
+  box-shadow: 0 14px 28px rgb(var(--brand-deep-rgb) / 32%);
   transform: translateY(-2px);
 }
 
@@ -297,7 +297,7 @@
 .backButton {
   flex: 0 0 auto;
   padding: 0 18px;
-  border: 1px solid #eae4e2;
+  border: 1px solid #e3e6e5;
   color: #515a60;
   background: #ffffff;
 }
@@ -311,9 +311,9 @@
 
 .summary div {
   padding: 13px 14px;
-  border: 1px solid #efeae8;
+  border: 1px solid #e9eceb;
   border-radius: 13px;
-  background: #fbf9f8;
+  background: #f8faf9;
 }
 
 .summary dt {
@@ -327,7 +327,7 @@
 .summary dd {
   margin: 5px 0 0;
   overflow: hidden;
-  color: #1e1917;
+  color: #181b1a;
   font-size: 11px;
   font-weight: 650;
   text-overflow: ellipsis;

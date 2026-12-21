@@ -1,5 +1,5 @@
 .loading { width: min(calc(100% - clamp(32px,5vw,96px)),1500px); margin: 0 auto; padding-bottom: 100px; }
-.hero,.heading,.filters,.card { position: relative; overflow: hidden; background: #f2eeed; }
+.hero,.heading,.filters,.card { position: relative; overflow: hidden; background: #edf0ef; }
 .hero::after,.heading::after,.filters::after,.card::after { position:absolute; inset:0; background:linear-gradient(100deg,transparent 20%,rgb(255 255 255 / 75%) 50%,transparent 80%); content:""; animation:shine 1.25s infinite; transform:translateX(-100%); }
 .hero { height: 520px; border-radius: 34px; }
 .heading { width: 42%; height: 60px; margin: 80px 0 35px; border-radius: 14px; }
@@ -17,4 +17,4 @@
 
 /* L'aereo resta al centro dello schermo mentre lo scheletro occupa la pagina. */
 .searching { position: fixed; z-index: 50; inset: 0; display: grid; place-items: center; padding: 20px; pointer-events: none; }
-.searching > div { width: min(440px, 100%); box-shadow: 0 24px 60px rgb(66 34 22 / 14%); }
+.searching > div { width: min(440px, 100%); box-shadow: 0 24px 60px rgb(25 49 42 / 14%); }

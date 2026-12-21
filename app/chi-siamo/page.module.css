@@ -16,7 +16,7 @@
   background:
     radial-gradient(circle at 3% 5%, #fff, transparent 45%),
     radial-gradient(circle at 53% 108%, rgb(244 188 50 / 20%), transparent 33%),
-    linear-gradient(135deg, #fff3ee, #fbe1d8 52%, #fff0c7);
+    linear-gradient(135deg, #f0f8f5, #dbece6 52%, #fff0c7);
   animation: heroEnter 720ms cubic-bezier(.22, 1, .36, 1) both;
 }
 
@@ -73,7 +73,7 @@
 .heroCopy h1 {
   max-width: 680px;
   margin: 24px 0 0;
-  color: #160f0c;
+  color: #0d1210;
   font-size: clamp(46px, 5vw, 74px);
   font-weight: 730;
   line-height: 1.04;
@@ -88,7 +88,7 @@
 .heroCopy > p {
   max-width: 550px;
   margin: 30px 0 0;
-  color: rgb(45 31 26 / 70%);
+  color: rgb(28 37 34 / 70%);
   font-size: 16px;
   line-height: 1.72;
 }
@@ -117,7 +117,7 @@
   padding: 0 20px 0 24px;
   color: #fff;
   background: var(--brand-deep);
-  box-shadow: 0 13px 28px rgb(60 40 33 / 20%);
+  box-shadow: 0 13px 28px rgb(35 49 44 / 20%);
 }
 
 .heroActions a:last-child {
@@ -132,7 +132,7 @@
 }
 
 .heroActions a:first-child:hover {
-  box-shadow: 0 18px 35px rgb(60 40 33 / 27%);
+  box-shadow: 0 18px 35px rgb(35 49 44 / 27%);
 }
 
 .heroActions a:last-child:hover {
@@ -167,7 +167,7 @@
   border-radius: 50%;
   color: var(--brand-bronze);
   background: rgb(255 255 255 / 72%);
-  box-shadow: 0 8px 20px rgb(144 57 26 / 10%);
+  box-shadow: 0 8px 20px rgb(28 102 83 / 10%);
 }
 
 .locationIcon svg {
@@ -184,7 +184,7 @@
 }
 
 .locationLine strong {
-  color: #2c1f1a;
+  color: #1c2522;
   font-size: 13px;
 }
 
@@ -252,8 +252,8 @@
   border: 1px solid rgb(255 255 255 / 80%);
   border-radius: 50%;
   color: #fff;
-  background: var(--brand-bronze);
-  box-shadow: 0 18px 38px rgb(var(--brand-bronze-rgb) / 28%);
+  background: var(--brand-deep);
+  box-shadow: 0 18px 38px rgb(var(--brand-deep-rgb) / 28%);
   transform: rotate(-8deg);
 }
 
@@ -299,7 +299,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #755042;
+  color: #476158;
   font-size: 10px;
   font-weight: 740;
   letter-spacing: .08em;
@@ -344,7 +344,7 @@
 
 .manifestoStatement h2 {
   margin: 0;
-  color: #1a1310;
+  color: #111614;
   font-size: clamp(43px, 4.5vw, 68px);
   font-weight: 780;
   line-height: .99;
@@ -378,7 +378,7 @@
   align-items: center;
   gap: 18px;
   margin-top: 26px;
-  color: #1b1310;
+  color: #111615;
   font-size: 12px;
   font-weight: 760;
   text-decoration: none;
@@ -389,7 +389,7 @@
   margin: 0 auto;
   padding: clamp(60px, 7vw, 110px);
   border-radius: 34px;
-  background: #fff2ed;
+  background: #eff7f4;
 }
 
 .sectionHeading {
@@ -403,7 +403,7 @@
 .experienceCopy h2,
 .destinationHeading h2 {
   margin: 16px 0 0;
-  color: #1a1310;
+  color: #111614;
   font-size: clamp(40px, 4.2vw, 64px);
   font-weight: 790;
   line-height: .98;
@@ -432,7 +432,7 @@
   flex-direction: column;
   padding: 27px;
   overflow: hidden;
-  border: 1px solid #efe8e5;
+  border: 1px solid #e6ebe9;
   border-radius: 23px;
   background: #fff;
   transition: color 300ms ease, background-color 300ms ease, box-shadow 300ms ease, transform 300ms ease;
@@ -441,15 +441,15 @@
 .methodCard:first-child {
   color: #fff;
   border-color: var(--brand-bronze);
-  background: var(--brand-bronze);
-  box-shadow: 0 20px 42px rgb(var(--brand-bronze-rgb) / 20%);
+  background: var(--brand-deep);
+  box-shadow: 0 20px 42px rgb(var(--brand-deep-rgb) / 20%);
 }
 
 .methodCard:hover {
   color: #fff;
   border-color: var(--brand-deep);
   background: var(--brand-deep);
-  box-shadow: 0 22px 48px rgb(48 33 27 / 18%);
+  box-shadow: 0 22px 48px rgb(29 40 36 / 18%);
   transform: translateY(-8px);
 }
 
@@ -492,7 +492,7 @@
 .methodCard h3 {
   max-width: 220px;
   margin: auto 0 0;
-  color: #211815;
+  color: #161c1a;
   font-size: 22px;
   line-height: 1.08;
   letter-spacing: -.035em;
@@ -550,7 +550,7 @@
   height: 42%;
   border: 8px solid #fff;
   border-radius: 30px;
-  box-shadow: 0 24px 55px rgb(72 49 40 / 18%);
+  box-shadow: 0 24px 55px rgb(43 59 54 / 18%);
 }
 
 .experienceVisual img {
@@ -566,9 +566,9 @@
   margin: 0;
   padding: 26px 29px;
   border-radius: 0 20px 20px 0;
-  color: #1b1310;
+  color: #111615;
   background: rgb(255 255 255 / 94%);
-  box-shadow: 0 17px 42px rgb(75 51 42 / 14%);
+  box-shadow: 0 17px 42px rgb(45 62 56 / 14%);
   font-size: 20px;
   font-weight: 730;
   line-height: 1.25;
@@ -597,7 +597,7 @@
   grid-template-columns: 48px minmax(0, 1fr);
   gap: 16px;
   padding: 21px 0;
-  border-top: 1px solid #efe9e7;
+  border-top: 1px solid #e8ebea;
 }
 
 .experienceCopy li > span {
@@ -607,7 +607,7 @@
 }
 
 .experienceCopy li strong {
-  color: #211916;
+  color: #171c1b;
   font-size: 16px;
 }
 
@@ -631,8 +631,8 @@
   border-radius: 34px;
   color: #fff;
   background:
-    radial-gradient(circle at 82% 10%, rgb(188 74 32 / 50%), transparent 45%),
-    linear-gradient(135deg, #bb2b00, #b73708 65%, #a83207);
+    radial-gradient(circle at 82% 10%, rgb(34 133 109 / 50%), transparent 45%),
+    linear-gradient(135deg, #077a62, #0c7c63 65%, #06725b);
 }
 
 .valuesIntro {
@@ -781,7 +781,7 @@
 .destinationRail figure::after {
   position: absolute;
   inset: 45% 0 0;
-  background: linear-gradient(transparent, rgb(19 13 10 / 68%));
+  background: linear-gradient(transparent, rgb(11 16 14 / 68%));
   content: "";
 }
 
@@ -845,7 +845,7 @@
 
 .finalCtaContent h2 {
   margin: 20px 0 0;
-  color: #160f0c;
+  color: #0d1210;
   font-size: clamp(45px, 5vw, 76px);
   font-weight: 790;
   line-height: .95;
@@ -874,13 +874,13 @@
   gap: 25px;
   padding: 0 20px 0 24px;
   color: #fff;
-  background: var(--brand-bronze);
-  box-shadow: 0 13px 26px rgb(var(--brand-bronze-rgb) / 24%);
+  background: var(--brand-deep);
+  box-shadow: 0 13px 26px rgb(var(--brand-deep-rgb) / 24%);
 }
 
 .finalCtaContent a:last-child {
   padding: 0 23px;
-  color: #1b1310;
+  color: #111615;
   background: rgb(255 255 255 / 72%);
 }
 

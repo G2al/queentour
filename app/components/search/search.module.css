@@ -1,18 +1,18 @@
 /* Schede sopra il riquadro di ricerca */
 /* Una sola card bianca: schede in alto, sotto i campi della scheda attiva (il form interno perde la sua card). */
-.tabsSearch { display: grid; gap: 16px; width: 100%; padding: 14px 20px 20px; border: 1px solid #fff9; border-radius: 16px; background: rgb(255 255 255 / 96%); box-shadow: 0 12px 40px rgb(56 38 31 / 12%); backdrop-filter: blur(16px); }
+.tabsSearch { display: grid; gap: 16px; width: 100%; padding: 14px 20px 20px; border: 1px solid #fff9; border-radius: 16px; background: rgb(255 255 255 / 96%); box-shadow: 0 12px 40px rgb(34 46 42 / 12%); backdrop-filter: blur(16px); }
 .panel > form, .panel > div { padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; backdrop-filter: none !important; }
-.tabs { display: flex; gap: 6px; margin: 0 -6px; padding: 4px 6px 14px; border-bottom: 1px solid #f3ebe7; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; }
+.tabs { display: flex; gap: 6px; margin: 0 -6px; padding: 4px 6px 14px; border-bottom: 1px solid #e9eeec; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; }
 .tabs::-webkit-scrollbar { display: none; }
-.tab { position: relative; display: inline-flex; flex: none; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 13px; border: 1px solid #eadcd5; border-radius: 999px; color: #5f463c; background: #fff; font: inherit; font-size: 13.5px; font-weight: 700; white-space: nowrap; cursor: pointer; scroll-snap-align: start; transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 120ms cubic-bezier(.23, 1, .32, 1); }
+.tab { position: relative; display: inline-flex; flex: none; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 13px; border: 1px solid #d8e2de; border-radius: 999px; color: #40514b; background: #fff; font: inherit; font-size: 13.5px; font-weight: 700; white-space: nowrap; cursor: pointer; scroll-snap-align: start; transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 120ms cubic-bezier(.23, 1, .32, 1); }
 .tab svg { flex: none; width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.tab small { padding: 2px 7px; border-radius: 999px; color: #8a6d61; background: #f6eeea; font-size: 10px; font-weight: 750; letter-spacing: .01em; }
-.tab[data-soon=true] { color: #8b766d; }
+.tab small { padding: 2px 7px; border-radius: 999px; color: #667a73; background: #ecf1ef; font-size: 10px; font-weight: 750; letter-spacing: .01em; }
+.tab[data-soon=true] { color: #717f7a; }
 .tab[aria-selected=true] { border-color: var(--brand-deep); color: #fff; background: var(--brand-deep); box-shadow: 0 8px 20px rgb(var(--brand-deep-rgb) / 22%); }
 .tab[aria-selected=true] small { color: #fff; background: rgb(255 255 255 / 20%); }
 .tab:active { transform: scale(.97); }
 .tab:focus-visible { outline: 3px solid rgb(var(--brand-deep-rgb) / 30%); outline-offset: 2px; }
-@media (hover: hover) and (pointer: fine) { .tab:not([aria-selected=true]):hover { border-color: #e0c3b6; background: #fff7f2; } }
+@media (hover: hover) and (pointer: fine) { .tab:not([aria-selected=true]):hover { border-color: #bccfc8; background: #f4faf8; } }
 
 /* Righe dei form delle schede (stessa card e stessi campi del modulo Hotel) */
 .row { display: grid; align-items: end; gap: 12px; }
@@ -21,17 +21,17 @@
 .row[data-columns=transfer] { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, .8fr) auto; }
 .row[data-columns=excursion] { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) auto; }
 .cell { display: flex; min-width: 0; flex-direction: column; gap: 7px; }
-.label { color: #7e6258; font-size: 10px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+.label { color: #5b6e68; font-size: 10px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
 .cell [role=combobox] { min-height: 44px; border-radius: 8px; background: #fff; }
 
 /* Schede non ancora attive */
-.soon { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-bottom: 16px; padding: 14px 16px; border: 1px solid #f3d9c9; border-radius: 12px; background: #fff6f0; }
-.soon strong { display: block; color: #4e3128; font-size: 14px; }
-.soon p { margin: 3px 0 0; color: #6d4c40; font-size: 13px; line-height: 1.5; }
+.soon { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-bottom: 16px; padding: 14px 16px; border: 1px solid #d1e4dd; border-radius: 12px; background: #f3faf7; }
+.soon strong { display: block; color: #2a3e38; font-size: 14px; }
+.soon p { margin: 3px 0 0; color: #445b53; font-size: 13px; line-height: 1.5; }
 .soonActions { display: flex; flex-wrap: wrap; gap: 8px; }
 .whatsapp, .contact { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 8px; font-size: 13px; font-weight: 750; text-decoration: none; white-space: nowrap; transition: transform 120ms cubic-bezier(.23, 1, .32, 1), background-color 150ms ease; }
 .whatsapp { color: #fff; background: #1f8f4e; }
-.contact { border: 1px solid #e6cfc4; color: #5f3a2c; background: #fff; }
+.contact { border: 1px solid #c9d9d3; color: #314b42; background: #fff; }
 .whatsapp:active, .contact:active { transform: scale(.97); }
 .whatsapp:focus-visible, .contact:focus-visible { outline: 3px solid rgb(var(--brand-deep-rgb) / 30%); outline-offset: 2px; }
 .preview { min-width: 0; margin: 0; padding: 0; border: 0; opacity: .55; }

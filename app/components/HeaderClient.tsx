@@ -4,6 +4,7 @@ import { useLocale as useRenderLocale } from "@/app/components/LanguageProvider"
 
 
 import Image from "next/image";
+import logo from "@/public/images/queen-travel-colori.png";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
@@ -67,7 +68,7 @@ export default function HeaderClient({ agencyName, coins = null, clearInvalidSes
 
   return localize(<>
     <header className={styles.header}><div className={styles.inner}>
-      <Link className={styles.logoLink} href="/" aria-label="Queen Travel - Home"><Image className={styles.logo} src="/images/queen-travel-colori.png" alt="Queen Travel" width={1956} height={804} sizes="(max-width: 1100px) 195px, 270px" priority /></Link>
+      <Link className={styles.logoLink} href="/" aria-label="Queen Travel - Home"><Image className={styles.logo} src={logo} alt="Queen Travel" sizes="(max-width: 1100px) 195px, 270px" priority /></Link>
       <nav className={styles.desktopNav} aria-label="Navigazione principale">{mainLinks}</nav>
       <div className={styles.headerActions}>
         <LanguagePicker />

@@ -1,23 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fffaf5;
-  --foreground: #342a25;
-  --brand-deep: #bb2b00;
-  --brand-deep-dark: #8e2507;
-  --brand-deep-soft: #e88138;
-  --brand-bronze: #ae7211;
-  --brand-bronze-dark: #895b12;
-  --brand-gold: #e89518;
-  --brand-gold-light: #ffe5a0;
+  --background: #f8fcfa;
+  --foreground: #272e2c;
+  --brand-deep: #077a62;
+  --brand-deep-dark: #045e4b;
+  --brand-deep-soft: #5bb399;
+  --brand-bronze: #86691f;
+  --brand-bronze-dark: #675016;
+  --brand-gold: #c9a53a;
+  --brand-gold-light: #f3e5b5;
   --brand-cream: #fff3d7;
   --brand-cream-soft: #fffaf0;
-  --brand-bronze-rgb: 174 114 17;
-  --brand-deep-rgb: 187 43 0;
-  --brand-aqua: #e89518;
-  --brand-sky: #fff5ed;
-  --brand-ink: #342a25;
-  --brand-action: linear-gradient(135deg, #d3450b, #bb2b00);
+  --brand-bronze-rgb: 134 105 31;
+  --brand-deep-rgb: 7 122 98;
+  --brand-aqua: #c9a53a;
+  --brand-sky: #f1f9f6;
+  --brand-ink: #272e2c;
+  --brand-action: linear-gradient(135deg, #0f836b, #077a62);
 }
 
 * {
@@ -47,11 +47,11 @@ img {
   max-width: 100%;
 }
 
-::selection { color: #342a25; background: #ffe5a0; }
+::selection { color: #272e2c; background: #ffe5a0; }
 
 [data-ocean-card] { rotate:var(--ocean-axis-x, 0) var(--ocean-axis-y, 1) 0 var(--ocean-angle, 0deg); transition:rotate 350ms cubic-bezier(.22,1,.36,1),box-shadow 250ms ease; }
 [data-ocean-card]::after { position:absolute; z-index:2; inset:0; border-radius:inherit; background:radial-gradient(circle at var(--ocean-x, 50%) var(--ocean-y, 50%),rgb(255 255 255 / 30%),transparent 62%); content:""; opacity:var(--ocean-glow, 0); pointer-events:none; transition:opacity 250ms ease; }
-.oceanRipple { position:fixed; z-index:2500; width:12px; height:12px; border:2px solid rgb(188 74 32 / 70%); border-radius:50%; background:rgb(188 74 32 / 12%); pointer-events:none; animation:oceanRipple 650ms ease-out forwards; }
+.oceanRipple { position:fixed; z-index:2500; width:12px; height:12px; border:2px solid rgb(34 133 109 / 70%); border-radius:50%; background:rgb(34 133 109 / 12%); pointer-events:none; animation:oceanRipple 650ms ease-out forwards; }
 @keyframes oceanRipple { from{opacity:.75;transform:translate(-50%,-50%) scale(1)}to{opacity:0;transform:translate(-50%,-50%) scale(9)} }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}[data-ocean-card]{rotate:none;transition:none}.oceanRipple{display:none}}
 

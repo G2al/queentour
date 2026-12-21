@@ -1,6 +1,7 @@
 import { localize } from "@/lib/localize";
 import { getLocale } from "@/lib/server-locale";
 import Image from "next/image";
+import logo from "@/public/images/queen-travel-bianco.png";
 import Link from "next/link";
 import styles from "./Footer.module.css";
 import { getLegalPages } from "@/lib/api";
@@ -21,10 +22,8 @@ export default async function Footer() {
           <Link href="/" className={styles.logoLink} aria-label="Queen Travel - Home">
             <Image
               className={styles.logo}
-              src="/images/queen-travel-bianco.png"
+              src={logo}
               alt="Queen Travel"
-              width={1956}
-              height={804}
               sizes="(max-width: 650px) 225px, 250px"
             />
           </Link>
